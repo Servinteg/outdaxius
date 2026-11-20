@@ -19,6 +19,14 @@ dist/
 .env.local
 .env.*.local
 
+# Vercel CLI link (per machine)
+.vercel/
+
+# Local working notes and database dumps (may hold real data — never publish)
+scratchpad/
+*.dump
+.claude/settings.local.json
+
 # IDE
 .idea/
 

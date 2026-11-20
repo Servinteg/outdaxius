@@ -1,5 +1,8 @@
 // frontend/src/lib/api.js
-export const API = (import.meta.env.VITE_API ?? "http://127.0.0.1:8000/api").replace(/\/+$/, "");
+// On Vercel the backend is served from the same domain under /api (see vercel.json), so a
+// production build needs no VITE_API; local dev falls back to uvicorn on its default port.
+const DEFAULT_API = import.meta.env.DEV ? "http://127.0.0.1:8000/api" : "/api";
+export const API = (import.meta.env.VITE_API ?? DEFAULT_API).replace(/\/+$/, "");
 
 function join(path) {
   if (/^https?:\/\//i.test(path)) return path; // already-absolute URL (legacy callers)

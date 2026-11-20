@@ -10,8 +10,9 @@ from app.db.config import DATABASE_URL
 # application log. Opt in explicitly with SQL_ECHO=1 when debugging a query.
 SQL_ECHO = os.getenv("SQL_ECHO", "").strip().lower() in {"1", "true", "yes"}
 
-# Create engine
-engine = create_engine(DATABASE_URL, echo=SQL_ECHO, future=True)
+# Create engine. pool_pre_ping: on Vercel a warm function can hold a pooled connection that Neon
+# closed while its compute was suspended; ping before use instead of failing the request.
+engine = create_engine(DATABASE_URL, echo=SQL_ECHO, future=True, pool_pre_ping=True)
 
 # SessionLocal factory
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
