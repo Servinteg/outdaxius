@@ -430,6 +430,15 @@ def seed_customers(db: Session, password_hash: str, count: int) -> list[User]:
 # ------------------------------------------------------------------------------------------
 # Catalogue
 # ------------------------------------------------------------------------------------------
+def gallery_of(photos: list[tuple[str, str]], tag: str) -> list[dict]:
+    """The {url, tag, position} shape the frontend's normalizeGallery expects; position 0 is the
+    cover. `credit` is extra, carrying the licence attribution alongside the photo."""
+    return [
+        {"url": url, "tag": tag, "position": i, "credit": credit}
+        for i, (url, credit) in enumerate(photos)
+    ]
+
+
 def seed_catalogue(db: Session, ctx: dict, types: dict, locations: list[Location]) -> dict:
     """Activities and programs, created by each tenant's own senior staff so the historical usage
     queries in app.services.company_usage (which join through company_members.userid) attribute
@@ -453,7 +462,7 @@ def seed_catalogue(db: Session, ctx: dict, types: dict, locations: list[Location
                 guide_leader=leader.id,
                 team_id=team.id,
                 is_shared=False,
-                gallery=[],
+                gallery=gallery_of(D.ACTIVITY_GALLERIES.get(title, []), title),
             )
             db.add(activity)
             db.flush()
@@ -466,6 +475,11 @@ def seed_catalogue(db: Session, ctx: dict, types: dict, locations: list[Location
         catalogue["programs"][company_key] = []
 
         for title, type_name, activity_idxs, price, min_p, max_p, description in specs:
+            covers = [
+                D.ACTIVITY_GALLERIES[D.ACTIVITIES[company_key][i][0]][0]
+                for i in activity_idxs
+                if D.ACTIVITY_GALLERIES.get(D.ACTIVITIES[company_key][i][0])
+            ]
             program = Program(
                 title=title,
                 description=description,
@@ -474,7 +488,7 @@ def seed_catalogue(db: Session, ctx: dict, types: dict, locations: list[Location
                 guide_leader=random.choice(staff).id,
                 team_id=team.id,
                 is_shared=False,
-                gallery=[],
+                gallery=gallery_of(covers, title),
                 min_activities=max(2, len(activity_idxs)),
             )
             db.add(program)

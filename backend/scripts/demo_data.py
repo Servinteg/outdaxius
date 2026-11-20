@@ -300,6 +300,160 @@ ACTIVITIES = {
 }
 
 # --------------------------------------------------------------------------------------------
+# Activity photos
+# --------------------------------------------------------------------------------------------
+# activity title -> [(url, credit)], first entry is the cover. All free-licence photos hotlinked
+# from Wikimedia Commons (1280px renditions), so the demo needs internet access to show them.
+# CC BY / BY-SA require attribution: the credit travels with each gallery item as `credit`.
+# Programs reuse the cover of each activity they include rather than carrying their own photos.
+ACTIVITY_GALLERIES = {
+    'Ascenso Cerro El Plomo (5.424 m)': [
+        ('https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Cerro_del_Plomo_from_the_south-west.jpeg/1280px-Cerro_del_Plomo_from_the_south-west.jpeg',
+         'Tijs Michels / CC BY-SA 3.0 via Wikimedia Commons'),
+        ('https://upload.wikimedia.org/wikipedia/commons/1/17/Cerro_El_Plomo_2013.jpg',
+         'chripell / CC BY-SA 2.0 via Wikimedia Commons'),
+        ('https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/El_Plomo_Laguna_de_la_Cumbre.jpg/1280px-El_Plomo_Laguna_de_la_Cumbre.jpg',
+         'Camptocamp-Association (user:chil) / CC BY-SA 3.0 via Wikimedia Commons'),
+    ],
+    'Trekking Glaciar El Morado': [
+        ('https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Monumento_Nacional_El_Morado-Glaciar_El_Morado.jpg/1280px-Monumento_Nacional_El_Morado-Glaciar_El_Morado.jpg',
+         'Chang Hyon Lee / CC BY-SA 4.0 via Wikimedia Commons'),
+        ('https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Laguna_del_Morado%2C_con_el_glaciar_de_fondo.jpg/1280px-Laguna_del_Morado%2C_con_el_glaciar_de_fondo.jpg',
+         'Ratolibre1 / CC BY-SA 4.0 via Wikimedia Commons'),
+        ('https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Glaciar_El_Morado.JPG/1280px-Glaciar_El_Morado.JPG',
+         'Nd0806 / CC BY-SA 3.0 via Wikimedia Commons'),
+    ],
+    'Curso de Glaciar — Nivel I': [
+        ('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Rope_team.JPG/1280px-Rope_team.JPG',
+         'Prissantenbär / CC BY-SA 3.0 via Wikimedia Commons'),
+        ('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Nigardsbreen-Norway-glacier-hiking.jpg/1280px-Nigardsbreen-Norway-glacier-hiking.jpg',
+         'Pjacklam / CC BY 2.5 via Wikimedia Commons'),
+        ('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/EC_Cotopaxi_NRouteGlacier_2012.jpg/1280px-EC_Cotopaxi_NRouteGlacier_2012.jpg',
+         'Bbb-Commons / CC BY-SA 3.0 via Wikimedia Commons'),
+    ],
+    'Escalada en Roca — Cajón del Maipo': [
+        ('https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Chile_-_Cocham%C3%B3_climbing_42_-_climbing_Nerviosismo_%286873728260%29.jpg/1280px-Chile_-_Cocham%C3%B3_climbing_42_-_climbing_Nerviosismo_%286873728260%29.jpg',
+         'McKay Savage / CC BY 2.0 via Wikimedia Commons'),
+        ('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Chile_-_Cocham%C3%B3_climbing_41_-_climbing_Nerviosismo_%286873724428%29.jpg/1280px-Chile_-_Cocham%C3%B3_climbing_41_-_climbing_Nerviosismo_%286873724428%29.jpg',
+         'McKay Savage / CC BY 2.0 via Wikimedia Commons'),
+        ('https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Escalada_En_Roca_%28144602781%29.jpeg/1280px-Escalada_En_Roca_%28144602781%29.jpeg',
+         'José Arturo Parés Lamas / CC BY 3.0 via Wikimedia Commons'),
+    ],
+    'Travesía Cajón del Maipo': [
+        ('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Caj%C3%B3n_del_Maipo_%2826313502878%29.jpg/1280px-Caj%C3%B3n_del_Maipo_%2826313502878%29.jpg',
+         'Deensel / CC BY 2.0 via Wikimedia Commons'),
+        ('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Laguna_Negra%2C_Chile_%28Caj%C3%B3n_del_Maipo%29.JPG/1280px-Laguna_Negra%2C_Chile_%28Caj%C3%B3n_del_Maipo%29.JPG',
+         'Andesnahuel / CC BY-SA 3.0 via Wikimedia Commons'),
+        ('https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Embalse_El_Yeso%2C_Caj%C3%B3n_del_Maipo_%2840186598701%29.jpg/1280px-Embalse_El_Yeso%2C_Caj%C3%B3n_del_Maipo_%2840186598701%29.jpg',
+         'Deensel / CC BY 2.0 via Wikimedia Commons'),
+    ],
+    'Ascenso Volcán Villarrica': [
+        ('https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Volcan_Villarrica.JPG/1280px-Volcan_Villarrica.JPG',
+         'Elemaki / CC BY 3.0 via Wikimedia Commons'),
+        ('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/J25_271_Volc%C3%A1n_Villarrica%2C_Gipfel.jpg/1280px-J25_271_Volc%C3%A1n_Villarrica%2C_Gipfel.jpg',
+         'Falk2 / CC BY-SA 4.0 via Wikimedia Commons'),
+        ('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Volc%C3%A1n_Villarrica_nevado.jpg/1280px-Volc%C3%A1n_Villarrica_nevado.jpg',
+         'Yaniriss.p / CC BY-SA 4.0 via Wikimedia Commons'),
+    ],
+    'Trekking Torres del Paine — Base Torres': [
+        ('https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Cuernos_y_Torres_del_Paine%2C_Parque_Nacional_Torres_del_Paine%2C_Chile2.jpg/1280px-Cuernos_y_Torres_del_Paine%2C_Parque_Nacional_Torres_del_Paine%2C_Chile2.jpg',
+         'Diego Delso / CC BY-SA 3.0 via Wikimedia Commons'),
+        ('https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Cuernos_del_Paine%2C_Parque_Nacional_Torres_del_Paine%2C_Chile5.jpg/1280px-Cuernos_del_Paine%2C_Parque_Nacional_Torres_del_Paine%2C_Chile5.jpg',
+         'Diego Delso / CC BY-SA 3.0 via Wikimedia Commons'),
+        ('https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Guanacos%2C_Parque_Nacional_Torres_del_Paine%2C_Chile5.jpg/1280px-Guanacos%2C_Parque_Nacional_Torres_del_Paine%2C_Chile5.jpg',
+         'Diego Delso / CC BY-SA 3.0 via Wikimedia Commons'),
+    ],
+    'Expedición Fotográfica Alta Montaña': [
+        ('https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/A_volcanic_sunrise_%28potw2519a%29.jpg/1280px-A_volcanic_sunrise_%28potw2519a%29.jpg',
+         'F. Millour/ESO / CC BY 4.0 via Wikimedia Commons'),
+        ('https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Panoramic_view_Andes-Chile.jpg/1280px-Panoramic_view_Andes-Chile.jpg',
+         'Diego Delso / CC BY-SA 3.0 via Wikimedia Commons'),
+        ('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Warm_embrace_of_the_Andes_mountains.jpg/1280px-Warm_embrace_of_the_Andes_mountains.jpg',
+         'AndesInvierno / CC BY-SA 4.0 via Wikimedia Commons'),
+    ],
+    'Kayak Capillas de Mármol': [
+        ('https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Lago_General_Carrera_-_Capillas_de_M%C3%A1rmol_4.jpg/1280px-Lago_General_Carrera_-_Capillas_de_M%C3%A1rmol_4.jpg',
+         'Jpmorenosanchez / CC BY-SA 4.0 via Wikimedia Commons'),
+        ('https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Capilla_de_M%C3%A1rmol_14.jpg/1280px-Capilla_de_M%C3%A1rmol_14.jpg',
+         'LBM1948 / CC BY-SA 4.0 via Wikimedia Commons'),
+        ('https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Lago_General_Carrera_-_Capillas_de_M%C3%A1rmol_2.jpg/1280px-Lago_General_Carrera_-_Capillas_de_M%C3%A1rmol_2.jpg',
+         'Jpmorenosanchez / CC BY-SA 4.0 via Wikimedia Commons'),
+    ],
+    'Kayak Fiordo Queulat': [
+        ('https://upload.wikimedia.org/wikipedia/commons/a/a9/Ventisquero_colgante_Queulat._Parque_nacional_Queulat_%28Chile%29.jpg',
+         'Huincul / CC BY-SA 4.0 via Wikimedia Commons'),
+        ('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Ventisquero_Queulat_desde_la_laguna_T%C3%A9mpanos.jpg/1280px-Ventisquero_Queulat_desde_la_laguna_T%C3%A9mpanos.jpg',
+         'Lin linao / CC BY-SA 4.0 via Wikimedia Commons'),
+        ('https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Ventisquero_Colgante_at_sunset.jpg/1280px-Ventisquero_Colgante_at_sunset.jpg',
+         'Florencia Gehrung / CC BY-SA 4.0 via Wikimedia Commons'),
+    ],
+    'Packraft Río Futaleufú — Tramo Bajo': [
+        ('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/R%C3%ADo_Futaleuf%C3%BA_-_Chile.JPG/1280px-R%C3%ADo_Futaleuf%C3%BA_-_Chile.JPG',
+         'Kaaty.7 / CC BY-SA 3.0 via Wikimedia Commons'),
+        ('https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Futaleufu_River_in_Reserva_nacional_Futaleuf%C3%BA.jpg/1280px-Futaleufu_River_in_Reserva_nacional_Futaleuf%C3%BA.jpg',
+         'Ignacio Mendía / CC BY-SA 4.0 via Wikimedia Commons'),
+        ('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/IMG_0920_-_R%C3%ADo_Futaleuf%C3%BA%2C_X_regi%C3%B3n%2C_Chile_-_Flickr_-_v.requesens.jpg/1280px-IMG_0920_-_R%C3%ADo_Futaleuf%C3%BA%2C_X_regi%C3%B3n%2C_Chile_-_Flickr_-_v.requesens.jpg',
+         'Valentina Requesens / CC BY 2.0 via Wikimedia Commons'),
+    ],
+    'Travesía Laguna San Rafael': [
+        ('https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Glaciar_San_Rafael_y_t%C3%A9mpano_en_la_laguna.jpg/1280px-Glaciar_San_Rafael_y_t%C3%A9mpano_en_la_laguna.jpg',
+         'Javiercamposg7 / CC BY-SA 4.0 via Wikimedia Commons'),
+        ('https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/T%C3%A9mpanos_y_glaciar_San_Rafael.jpg/1280px-T%C3%A9mpanos_y_glaciar_San_Rafael.jpg',
+         'Kenov66 / CC BY-SA 4.0 via Wikimedia Commons'),
+        ('https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Glaciar_San_Rafael.jpg/1280px-Glaciar_San_Rafael.jpg',
+         'Kenov66 / CC BY-SA 4.0 via Wikimedia Commons'),
+    ],
+    'Clase Particular de Esquí': [
+        ('https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Vista_de_Valle_Nevado.jpg/1280px-Vista_de_Valle_Nevado.jpg',
+         'Jimmy Baikovicius / CC BY-SA 2.0 via Wikimedia Commons'),
+        ('https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Lo_Barnechea_-Valle_Nevado_-_2009_-_02.jpg/1280px-Lo_Barnechea_-Valle_Nevado_-_2009_-_02.jpg',
+         'José Joaquín Cortes / CC BY-SA 4.0 via Wikimedia Commons'),
+        ('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Valle_nevado_gondola.jpg/1280px-Valle_nevado_gondola.jpg',
+         'Juankbmw / CC BY-SA 4.0 via Wikimedia Commons'),
+    ],
+    'Curso AIARE Nivel 1': [
+        ('https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Avalanche-security_search_and_rescue_equipment.jpg/1280px-Avalanche-security_search_and_rescue_equipment.jpg',
+         'User:Nolispanmo / CC BY-SA 3.0 via Wikimedia Commons'),
+        ('https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Skitourenausruestung.jpg/1280px-Skitourenausruestung.jpg',
+         'Haneburger / Public domain via Wikimedia Commons'),
+        ('https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Off-piste_skiers_ready_for_takeoff_from_Storebj%C3%B8rn_peak_in_Jotunheimen.jpg/1280px-Off-piste_skiers_ready_for_takeoff_from_Storebj%C3%B8rn_peak_in_Jotunheimen.jpg',
+         'Frankemann / CC BY-SA 4.0 via Wikimedia Commons'),
+    ],
+    'Ski Touring La Parva — Día Completo': [
+        ('https://upload.wikimedia.org/wikipedia/commons/0/02/La_Parva.jpg',
+         'Alfredo Cofré / CC BY-SA 2.0 via Wikimedia Commons'),
+        ('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Atardecer_en_La_Parva.jpg/1280px-Atardecer_en_La_Parva.jpg',
+         'Nbendersky / CC BY-SA 4.0 via Wikimedia Commons'),
+        ('https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Skitouring_in_Krasnya_Polyana.JPG/1280px-Skitouring_in_Krasnya_Polyana.JPG',
+         'SKas / CC BY-SA 4.0 via Wikimedia Commons'),
+    ],
+    'Splitboard Backcountry — El Colorado': [
+        ('https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Tim_on_splitboard_%283074735226%29.jpg/1280px-Tim_on_splitboard_%283074735226%29.jpg',
+         'Ruth Hartnup / CC BY 2.0 via Wikimedia Commons'),
+        ('https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Cesare_Pisoni_Artic_Splitboard_Challenge.jpg/1280px-Cesare_Pisoni_Artic_Splitboard_Challenge.jpg',
+         'Cepisoni / CC BY-SA 4.0 via Wikimedia Commons'),
+        ('https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Splitboarding_Arctic_to_Indian._Chugach_State_Park%2C_Alaska_%2851213638602%29.jpg/1280px-Splitboarding_Arctic_to_Indian._Chugach_State_Park%2C_Alaska_%2851213638602%29.jpg',
+         'Paxson Woelber / CC BY 2.0 via Wikimedia Commons'),
+    ],
+    'Travesía Nevados de Chillán': [
+        ('https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Nevados_de_Chill%C3%A1n_volcanic_group.jpg/1280px-Nevados_de_Chill%C3%A1n_volcanic_group.jpg',
+         'Gerard Prins / CC BY-SA 3.0 via Wikimedia Commons'),
+        ('https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Nevados-de-chillan-from-the-nw-chile-bio-bio-region.jpg/1280px-Nevados-de-chillan-from-the-nw-chile-bio-bio-region.jpg',
+         'Gerard Prins / CC BY-SA 4.0 via Wikimedia Commons'),
+        ('https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Nevados_de_Chillan_banner.jpg/1280px-Nevados_de_Chillan_banner.jpg',
+         'Dropus / CC BY-SA 4.0 via Wikimedia Commons'),
+    ],
+    'Rescate en Grietas — Taller': [
+        ('https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Crevasse_rescue_training_04.jpg/1280px-Crevasse_rescue_training_04.jpg',
+         'North Shore Rescue / CC BY 2.0 via Wikimedia Commons'),
+        ('https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Crevasse_Self-Rescue.jpg/1280px-Crevasse_Self-Rescue.jpg',
+         'moms / CC BY 3.0 via Wikimedia Commons'),
+        ('https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Crevasse_rescue_training_06.jpg/1280px-Crevasse_rescue_training_06.jpg',
+         'Robbie Shade / CC BY 2.0 via Wikimedia Commons'),
+    ],
+}
+
+# --------------------------------------------------------------------------------------------
 # Programs (multi-activity packages)
 # --------------------------------------------------------------------------------------------
 # (title, type_name, [activity indices into ACTIVITIES[company]], price_clp, min_p, max_p, description)

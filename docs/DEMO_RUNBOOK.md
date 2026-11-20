@@ -33,19 +33,42 @@ full pay → confirm → refund cycle through the *same* code paths a real provi
 can therefore show real money movement semantics without a Flow or Stripe account. You are not
 building a demo mode — you are populating and exposing one that exists.
 
-Verified gaps that block a demo:
+Verified gaps that block a demo — **as assessed when this runbook was written.** Several have
+since closed; the list is kept as written, annotated, rather than rewritten:
 
-- **No seed data whatsoever.** `faker` sits in `requirements-dev.txt` unused. An empty app
-  demos as a broken app.
+- ~~**No seed data whatsoever.**~~ **CLOSED** by Phase 1. `scripts/seed_demo.py` builds three
+  tenants; see [DEMO_SETUP.md](./DEMO_SETUP.md).
 - **`Reports.jsx` is a 6-line placeholder** — literally `<p>This is where admins can view and
   manage reports.</p>`. This is the exact feature the $299 Professional tier is sold on.
-- **Nothing is deployed.** `vercel.json` and `render.yaml` both exist and describe *different*
-  topologies. One must win.
-- **No `.github/`, no CI.**
-- **One test file** (`backend/tests/test_companies.py`, 139 lines).
-- **No `frontend/.env.example`**, so `VITE_API` is tribal knowledge.
+  **Still open** (verified 2026-08-16: 7 lines).
+- ~~**Nothing is deployed.**~~ **CLOSED — see the note below.** The app is live on
+  **Vercel + Neon**.
+- **No `.github/`, no CI.** Still open.
+- ~~**One test file.**~~ **CLOSED.** `tests/conftest.py` plus five suites; requires a real
+  Postgres via `TEST_DATABASE_URL`.
+- ~~**No `frontend/.env.example`**~~ **CLOSED.** It exists.
 - `app/api/payment_stripe.py` is intentionally unmounted dead code — leave it, but do not let a
-  technical evaluator find it without explanation.
+  technical evaluator find it without explanation. Still true.
+
+### Deployment status — updated 2026-08-16
+
+**The app is deployed and live on Vercel + Neon**, not on Render. §2.1 below recommends Render;
+that recommendation was **not** followed, and the reasoning there is preserved for the record
+rather than as instruction. `vercel.json` is the live config; `render.yaml` is dead weight.
+
+Two things this changed, both verified by connecting to the database:
+
+- **Neon is the online database** (`neondb`). Its connection string lives in Vercel's environment
+  variables, never in the repo. Use the **unpooled** endpoint for `pg_dump`/`psql`/Alembic.
+- **Migrations to Neon are manual, and one had already been missed.** Neon sat at
+  `0005_team_is_active` while the deployed code expected `0006_demo_payment_provider`, so the
+  demo payment provider — the whole point of §Phase 0's "you are not building a demo mode" —
+  failed in the one environment where a prospect would see it. Applied and verified on
+  2026-08-16. **Check `alembic current` against Neon after every push carrying a migration.**
+
+The deployment is a **preview** environment: no real users, no third-party data. That lowers the
+cost of intervening, but it is still the only copy of that state unless someone takes a dump, and
+it is what a client sees.
 
 ---
 
@@ -169,10 +192,16 @@ never resolves, no `[]`.
 
 ---
 
-## Phase 2 — Get it live (≈10 h)
+## Phase 2 — Get it live (≈10 h) — ⚠️ PARTIALLY DONE
 
 A demo on `localhost` over a screenshare is a prototype. A demo at a URL the prospect can open
 on their phone the next morning is a product.
+
+**Status as of 2026-08-16:** the app **is live on Vercel + Neon**. What remains open from this
+phase: cold-start mitigation (§2.3), the nightly reset job (§2.4), and a reliable way to keep
+Neon's schema in step with the code — §2.2 step 3 (`alembic upgrade head`) is manual and was
+already missed once. §2.1's recommendation of Render was not followed; it is kept below as the
+record of a decision made differently, not as a pending instruction.
 
 ### 2.1 Pick one deployment target and delete the other config
 

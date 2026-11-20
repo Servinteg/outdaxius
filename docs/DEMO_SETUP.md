@@ -86,6 +86,26 @@ cp .env.example .env                              # VITE_API defaults to the loc
 npm install && npm run dev                        # frontend on :5173
 ```
 
+### One-click test environment (Windows)
+
+Once steps 1–3 are done (Postgres running, `venv` at the repo root, `backend/.env` filled in),
+double-click **`Start-TestEnv.cmd`** at the repo root. It installs missing dependencies, builds
+`outdaxius_sandbox` as an exact copy of your project database (the one `backend/.env` names, left
+untouched) with the demo dataset seeded on top, starts the backend on `:8100` and the frontend on
+`:5180` in their own windows, and opens the browser. The sandbox is reused between runs, so what
+you do while testing persists until you reset it.
+
+```bash
+Start-TestEnv.cmd -Reset   # throw the sandbox away and copy the project database afresh
+Start-TestEnv.cmd -Stop    # stop both servers
+```
+
+Copying needs nothing else connected to the project database: stop the dev backend (`:8000`)
+first. The public catalogue only lists offerings with an upcoming departure from a company that
+can take payments; log in as `admin@outdaxius.demo` to see everything, project data included.
+
+The redirection is done with environment variables only; neither `.env` file is modified.
+
 ---
 
 ## Demo logins
@@ -113,6 +133,10 @@ Three tenants, so multi-tenancy is visible rather than asserted:
 | Andes Expeditions | `pro` | The hero. 8 activities, 5 programs, 92 departures. |
 | Patagonia Kayak Co. | `basic` | Parked at **48 / 50** schedules — the upgrade moment. |
 | Cordillera Ski School | `enterprise` | Unlimited tier, second data shape. |
+
+Every activity has three free-licence photos hotlinked from Wikimedia Commons (attribution in
+each gallery item's `credit`; programs reuse their activities' covers), so showing them needs
+internet access.
 
 Plus roughly 600 bookings across every terminal state, ~530 payments on the demo provider,
 ~180 guide assignments, and an inbox of pending membership requests and open invitations.
