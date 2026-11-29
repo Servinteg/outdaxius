@@ -121,7 +121,8 @@ Reglas de la arquitectura a respetar:
 
 - **Equipo nuevo:** `Setup.cmd` (→ `tools/setup.ps1`) revisa herramientas, copia los `.env` desde
   la carpeta de secretos, crea el venv e instala dependencias; es re-ejecutable. Dónde vive cada
-  cosa (GitHub, Personal Vault de OneDrive, Vercel, Neon) y el flujo entre equipos está en
+  cosa (GitHub, Almacén personal / Personal Vault de OneDrive en `outdaxius-secretos`, Vercel,
+  Neon) y el flujo entre equipos está en
   `docs/NUEVO_EQUIPO.md`. El clon de trabajo debe estar **fuera de OneDrive**.
 - El **venv de Python vive en la raíz del repo** (`outdaxius/venv`), no dentro de `backend/`.
   Los comandos de backend (`uvicorn`, `alembic`, `pip`) deben ejecutarse con cwd = `backend/`

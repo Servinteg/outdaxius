@@ -124,7 +124,7 @@ else { Warn "GitHub CLI no esta instalado (opcional, recomendado): winget instal
 # --- Secrets -------------------------------------------------------------------------------
 if ($SecretsFrom) {
     Step "Copiando secretos desde $SecretsFrom"
-    if (-not (Test-Path $SecretsFrom)) { Fail "No existe la carpeta $SecretsFrom (si esta en Personal Vault, desbloquealo primero)." }
+    if (-not (Test-Path $SecretsFrom)) { Fail "No existe la carpeta $SecretsFrom (si esta en el Almacen personal / Personal Vault, desbloquealo desde el icono de OneDrive)." }
     foreach ($name in $SecretFiles.Keys) {
         $src  = Join-Path $SecretsFrom $name
         $dest = Join-Path $Root $SecretFiles[$name]

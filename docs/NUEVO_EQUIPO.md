@@ -10,7 +10,7 @@ perder trabajo. Unos 15 minutos en un equipo limpio.
 | Qué | Dónde | Notas |
 |---|---|---|
 | Código | GitHub `Servinteg/outdaxius`, rama `main` | Única fuente de verdad. Clon local **fuera de OneDrive**, p. ej. `C:\dev\outdaxius`. |
-| Secretos (`backend\.env`, `frontend\.env`, `scratchpad\vercel.env`) | **OneDrive → Personal Vault**, carpeta `outdaxius-secretos` | Nunca en git ni por correo. `Setup.cmd` los copia al repo. |
+| Secretos (`backend\.env`, `frontend\.env`, `scratchpad\vercel.env`) | **OneDrive → Almacén personal** (Personal Vault), carpeta `outdaxius-secretos` | Nunca en git ni por correo. `Setup.cmd` los copia al repo. |
 | Especificación y documentos Word (`contex for prompts\`, `TDL MVP.docx`) | OneDrive, en una carpeta aparte del código | Están excluidos de git a propósito. |
 | Sitio en línea | Vercel, proyecto `outdaxius` (equipo `jreyes2`) → https://outdaxius-chi.vercel.app | Se actualiza solo con cada `git push` a `main`. |
 | Base de datos en línea | Neon, proyecto `outdaxius`, rama `production` | La del sitio demo. No la uses para desarrollar. |
@@ -25,16 +25,23 @@ activa la verificación en dos pasos en Gmail, GitHub, Vercel y Neon.
 
 ---
 
-## 2. Una sola vez: guardar los secretos en el Vault
+## 2. Guardar los secretos en el Almacén personal
 
-Desde el equipo que ya funciona, con Personal Vault **desbloqueado**:
+**Ya hecho** el 2026-11-29: los tres archivos están en
+`OneDrive\Almacén personal\outdaxius-secretos`. Repite este paso cada vez que cambies una clave
+o la URL de la base, desde el equipo que tenga la versión buena.
 
-```powershell
-.\Setup.cmd -ExportSecretsTo "$env:OneDrive\Personal Vault\outdaxius-secretos"
-```
+1. **Desbloquear el Almacén personal.** Se bloquea solo tras unos 20 minutos sin uso. Desde el
+   icono de OneDrive en la barra de tareas → engranaje → *Desbloquear Almacén personal*. (En
+   algunos equipos el acceso directo `Almacén personal` del Explorador falla con "no hay una
+   aplicación asociada"; el icono de la barra funciona siempre.)
+2. Exportar:
 
-Crea `backend.env`, `frontend.env` y `vercel.env` en esa carpeta. Repítelo cada vez que cambies
-una clave o la URL de la base.
+   ```powershell
+   .\Setup.cmd -ExportSecretsTo "$env:OneDrive\Almacén personal\outdaxius-secretos"
+   ```
+
+   Con Windows en inglés la carpeta se llama `Personal Vault` en lugar de `Almacén personal`.
 
 ---
 
@@ -43,7 +50,10 @@ una clave o la URL de la base.
 1. **Instalar herramientas** (PowerShell):
 
    ```powershell
-   winget install Git.Git Python.Python.3.13 OpenJS.NodeJS.LTS GitHub.cli
+   winget install Git.Git
+   winget install Python.Python.3.13
+   winget install OpenJS.NodeJS.LTS
+   winget install GitHub.cli
    ```
 
    El proyecto usa Python 3.13 y Node 22. Cierra y abre la terminal después.
@@ -56,10 +66,10 @@ una clave o la URL de la base.
    cd C:\dev\outdaxius
    ```
 
-3. **Preparar todo** (desbloquea antes el Personal Vault):
+3. **Preparar todo** (desbloquea antes el Almacén personal, como en el paso 2):
 
    ```powershell
-   .\Setup.cmd -SecretsFrom "$env:OneDrive\Personal Vault\outdaxius-secretos"
+   .\Setup.cmd -SecretsFrom "$env:OneDrive\Almacén personal\outdaxius-secretos"
    ```
 
    Revisa las herramientas, copia los `.env`, crea el `venv` en la raíz del repo e instala las
@@ -108,6 +118,8 @@ una clave o la URL de la base.
 | Síntoma | Causa y solución |
 |---|---|
 | `Setup.cmd` dice que el venv está roto | Borra la carpeta `venv` y vuelve a ejecutar `Setup.cmd`. |
-| No encuentra la carpeta de secretos | Personal Vault se bloquea solo tras unos minutos: desbloquéalo y repite. |
+| No encuentra la carpeta de secretos | El Almacén personal se bloquea solo tras unos minutos: desbloquéalo desde el icono de OneDrive y repite. |
+| "No hay una aplicación asociada" al abrir el Almacén personal | El acceso directo del Explorador está roto; desbloquéalo desde el icono de OneDrive en la barra de tareas. |
+| Aviso "Could not find platform independent libraries" | La instalación de Python está incompleta: `winget install --force Python.Python.3.13`. |
 | El login falla en el sitio | Usa https://outdaxius-chi.vercel.app (con `-chi`); `outdaxius.vercel.app` es el despliegue antiguo. |
 | `git push` rechazado | Otro equipo subió cambios antes: `git pull` y vuelve a hacer `push`. |
