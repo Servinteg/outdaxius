@@ -56,25 +56,93 @@
 .role-card--guide .cta{ color:var(--guide); }
 .role-card--client  .cta{ color:var(--user);  }
 
-/* Shell layout básico */
-.app-shell{display:flex;min-height:100vh}
-.app-sidebar{width:280px;background:#fff;border-right:1px solid #e5e7eb}
-.app-main{flex:1;padding:24px}
+/* ========================
+   Dashboard shell
+   ======================== */
+/* Black, white and gray are shared by every role; only the accent changes. The sidebar is
+   dark, so each accent is tuned to stay readable there (the landing-page --admin navy is
+   nearly invisible on black, which is what made the admin menu unreadable). */
+.app-shell{
+  --ink:#0f1115;          /* sidebar background */
+  --ink-raised:#1a1d23;   /* nav item box */
+  --ink-line:#2a2e36;     /* nav item border */
+  --paper:#ffffff;
+  --paper-muted:#c9ced6;  /* nav item text */
+  --gray-soft:#8b93a1;    /* secondary text */
+  --surface:#f4f5f7;      /* main area */
 
-/* Colores por rol en Sidebar */
-.app-shell.role-admin .role-heading,
-.app-shell.role-admin .role-link{color:var(--admin)}
-.app-shell.role-admin .role-underline{height:6px;border-radius:999px;background:var(--admin);margin:6px 0 16px;width:75%}
+  /* accent: fills and lines · accent-ink: text on an accent fill · accent-text: accent-coloured
+     text on the black sidebar. Every text pairing clears WCAG AA (4.5:1). */
+  --accent:#4f7398; --accent-ink:#ffffff; --accent-text:#9db7d4; --accent-soft:rgba(79,115,152,.22);
+}
+.app-shell.role-admin { --accent:#4f7398; --accent-ink:#ffffff; --accent-text:#9db7d4; --accent-soft:rgba(79,115,152,.22); }
+.app-shell.role-guide { --accent:#f59e0b; --accent-ink:#111111; --accent-text:#f59e0b; --accent-soft:rgba(245,158,11,.16); }
+.app-shell.role-client{ --accent:#2da8ff; --accent-ink:#0b1220; --accent-text:#2da8ff; --accent-soft:rgba(45,168,255,.16); }
 
-.app-shell.role-guide .role-heading,
-.app-shell.role-guide .role-link{color:var(--guide)}
-.app-shell.role-guide .role-underline{height:6px;border-radius:999px;background:var(--guide);margin:6px 0 16px;width:75%}
+.app-shell .app-sidebar{
+  background:var(--ink);
+  color:var(--paper);
+  padding:24px 16px;
+  gap:8px;
+}
+/* The menu scrolls instead of squeezing: without this, flex shrinks the thin accent line to 0. */
+.app-shell .app-sidebar > *{ flex-shrink:0; }
+.app-shell .app-main{ background:var(--surface); }
 
-.app-shell.role-client .role-heading,
-.app-shell.role-client .role-link{color:var(--user)}
-.app-shell.role-client .role-underline{height:6px;border-radius:999px;background:var(--user);margin:6px 0 16px;width:75%}
+/* Brand block */
+.app-sidebar .role-heading{ color:var(--paper); margin:0; text-align:center; }
+.app-sidebar .role-underline{
+  height:4px; width:56px; border-radius:999px;
+  background:var(--accent);
+  margin:10px auto 8px;
+}
+.app-sidebar .role-badge{
+  align-self:center;
+  margin-bottom:16px;
+  padding:2px 12px;
+  border-radius:999px;
+  background:var(--accent-soft);
+  color:var(--accent-text);
+  font-size:.75rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+}
 
-/* Enlaces del sidebar */
-.app-sidebar .nav-link.role-link{font-weight:600}
-.app-sidebar .nav-link.role-link:hover{text-decoration:underline}
+/* Nav items: each one is its own box with the label centered in it */
+.app-sidebar .role-link{
+  display:flex; align-items:center; justify-content:center;
+  min-height:44px;
+  padding:8px 12px;
+  border:1px solid var(--ink-line);
+  border-radius:10px;
+  background:var(--ink-raised);
+  color:var(--paper-muted);
+  font-weight:600; text-align:center; text-decoration:none;
+  transition:background .15s ease, border-color .15s ease, color .15s ease;
+}
+.app-sidebar .role-link:hover{
+  background:var(--accent-soft);
+  border-color:var(--accent);
+  color:var(--paper);
+}
+.app-sidebar .role-link.active{
+  background:var(--accent);
+  border-color:var(--accent);
+  color:var(--accent-ink);
+}
+.app-sidebar .role-link:focus-visible,
+.app-sidebar .sidebar-signout:focus-visible{
+  outline:2px solid var(--accent); outline-offset:2px;
+}
+
+/* Sign out: same box shape, kept apart at the bottom */
+.app-sidebar .sidebar-signout{
+  display:flex; align-items:center; justify-content:center;
+  min-height:44px;
+  margin-top:auto;
+  border:1px solid #e5484d;
+  border-radius:10px;
+  background:transparent;
+  color:#ff8589;
+  font-weight:600;
+}
+.app-sidebar .sidebar-signout:hover{ background:#c62f35; border-color:#c62f35; color:var(--paper); }
 

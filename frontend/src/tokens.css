@@ -84,13 +84,10 @@ body { margin:0;}
 }
 
 .app-sidebar {
-  background: #12171d;
-  color: #fff;
-  overflow-y: auto;           /* sidebar scrolls independently */
+  overflow-y: auto;           /* sidebar scrolls independently; colours live in role-theme.css */
 }
 
 .app-main {
-  background: #f7f7f9;
   overflow: auto;             /* page content scrolls here */
   padding: 24px;
 }

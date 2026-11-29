@@ -4,6 +4,23 @@ import { useAuth } from "../context/AuthContext";
 import { useNavigate, Outlet, useParams, Link, useLocation, Navigate } from "react-router-dom";
 import "../styles/role-theme.css";
 
+const ROLE_LABELS = { admin: "Admin", guide: "Guide", client: "Traveler" };
+
+// Sidebar entry, highlighted while its page is open. Matched by hand rather than with NavLink:
+// the redirect above puts the email in the URL as %40 while these links carry a literal @, and
+// NavLink treats the two as different paths. `end` keeps a home link from staying highlighted
+// on every sub-page.
+function SideLink({ to, end, children }) {
+  const { pathname } = useLocation();
+  const current = decodeURIComponent(pathname);
+  const target = to.split("?")[0];
+  const active = end ? current === target : current === target || current.startsWith(`${target}/`);
+  return (
+    <Link to={to} className={`role-link${active ? " active" : ""}`} aria-current={active ? "page" : undefined}>
+      {children}
+    </Link>
+  );
+}
 
 export default function MainLayout() {
   const { logout, user, loading } = useAuth();
@@ -44,59 +61,60 @@ export default function MainLayout() {
 
   return (
     <div className={`app-shell role-${role || "client"}`}>
-      <aside className="app-sidebar d-flex flex-column p-3">
-        <h1 className="text-h1 mb-1 role-heading">Outdaxius</h1>
+      <aside className="app-sidebar d-flex flex-column">
+        <h1 className="text-h1 role-heading">Outdaxius</h1>
         <div className="role-underline" />
+        <span className="role-badge">{ROLE_LABELS[role] || ROLE_LABELS.client}</span>
 
         {role === "admin" && (
           <>
-            <Link to={`/main/${email}/admin-home`} className="nav-link mb-2 role-link">Admin Home</Link>
-            <Link to={activitiesLink} className="nav-link mb-2 role-link">View Activities</Link>
-            <Link to={programsLink} className="nav-link mb-2 role-link">View Programs</Link>
-            <Link to={schedulesLink} className="nav-link mb-2 role-link">View Schedules</Link>
-            <Link to={bookingsLink} className="nav-link mb-2 role-link">View Bookings</Link>
-            <Link to={`/main/${email}/create-activity`} className="nav-link mb-2 role-link">Create Activity</Link>
-            <Link to={`/main/${email}/create-program`} className="nav-link mb-2 role-link">Create Program</Link>
-            <Link to={`/main/${email}/create-schedule`} className="nav-link mb-2 role-link">Create Schedule</Link>
-            <Link to={`/main/${email}/users`} className="nav-link mb-2 role-link">Manage Users</Link>
-            <Link to={`/main/${email}/reports`} className="nav-link mb-2 role-link">Reports</Link>
-            <Link to={`/main/${email}/refunds`} className="nav-link mb-2 role-link">Refund Queue</Link>
-
+            <SideLink to={`/main/${email}/admin-home`}>Admin Home</SideLink>
+            <SideLink to={activitiesLink}>View Activities</SideLink>
+            <SideLink to={programsLink}>View Programs</SideLink>
+            <SideLink to={schedulesLink}>View Schedules</SideLink>
+            <SideLink to={bookingsLink}>View Bookings</SideLink>
+            <SideLink to={`/main/${email}/create-activity`}>Create Activity</SideLink>
+            <SideLink to={`/main/${email}/create-program`}>Create Program</SideLink>
+            <SideLink to={`/main/${email}/create-schedule`}>Create Schedule</SideLink>
+            <SideLink to={`/main/${email}/users`}>Manage Users</SideLink>
+            <SideLink to={`/main/${email}/reports`}>Reports</SideLink>
+            <SideLink to={`/main/${email}/refunds`}>Refund Queue</SideLink>
           </>
         )}
 
         {role === "guide" && (
           <>
-            <Link to={`/main/${email}/guide-home`} className="nav-link mb-2 role-link">Guide Home</Link>
-            <Link to={activitiesLink} className="nav-link mb-2 role-link">View Activities</Link>
-            <Link to={programsLink} className="nav-link mb-2 role-link">View Programs</Link>
-            <Link to={`/main/${email}/create-activity`} className="nav-link mb-2 role-link">Create Activity</Link>
-            <Link to={`/main/${email}/create-program`} className="nav-link mb-2 role-link">Create Program</Link>
-            <Link to={`/main/${email}/create-schedule`} className="nav-link mb-2 role-link">Create Schedule</Link>
-            <Link to={schedulesLink} className="nav-link mb-2 role-link">View Schedules</Link>
-            <Link to={bookingsLink} className="nav-link mb-2 role-link">View Bookings</Link>
-            <Link to={`/main/${email}/profile`} className="nav-link mb-2 role-link">My Profile</Link>
-            <Link to={`/main/${email}/users`} className="nav-link mb-2 role-link">Manage Users</Link>
-            <Link to={`/main/${email}/companies`} className="nav-link mb-2 role-link">My Companies</Link>
-            <Link to={`/main/${email}/membership-requests`} className="nav-link mb-2 role-link">Team Membership</Link>
-            <Link to={`/main/${email}/assignments`} className="nav-link mb-2 role-link">My Assignments</Link>
+            <SideLink to={`/main/${email}/guide-home`}>Guide Home</SideLink>
+            <SideLink to={activitiesLink}>View Activities</SideLink>
+            <SideLink to={programsLink}>View Programs</SideLink>
+            <SideLink to={`/main/${email}/create-activity`}>Create Activity</SideLink>
+            <SideLink to={`/main/${email}/create-program`}>Create Program</SideLink>
+            <SideLink to={`/main/${email}/create-schedule`}>Create Schedule</SideLink>
+            <SideLink to={schedulesLink}>View Schedules</SideLink>
+            <SideLink to={bookingsLink}>View Bookings</SideLink>
+            <SideLink to={`/main/${email}/profile`}>My Profile</SideLink>
+            <SideLink to={`/main/${email}/users`}>Manage Users</SideLink>
+            <SideLink to={`/main/${email}/companies`}>My Companies</SideLink>
+            <SideLink to={`/main/${email}/membership-requests`}>Team Membership</SideLink>
+            <SideLink to={`/main/${email}/assignments`}>My Assignments</SideLink>
           </>
         )}
 
         {role === "client" && (
           <>
-            <Link to={`/main/${email}`} className="nav-link mb-2 role-link">Home</Link>
-            <Link to={activitiesLink} className="nav-link mb-2 role-link">Search Activities</Link>
-            <Link to={programsLink} className="nav-link mb-2 role-link">Search Programs</Link>
-            <Link to={bookingsLink} className="nav-link mb-2 role-link">My Bookings</Link>
-            <Link to={`/main/${email}/trips`} className="nav-link mb-2 role-link">Search Trips</Link>
-            <Link to={`/main/${email}/profile`} className="nav-link mb-2 role-link">My Profile</Link>
+            <SideLink to={`/main/${email}`} end>Home</SideLink>
+            <SideLink to={activitiesLink}>Search Activities</SideLink>
+            <SideLink to={programsLink}>Search Programs</SideLink>
+            <SideLink to={bookingsLink}>My Bookings</SideLink>
+            <SideLink to={`/main/${email}/trips`}>Search Trips</SideLink>
+            <SideLink to={`/main/${email}/profile`}>My Profile</SideLink>
           </>
         )}
 
         <button
+          type="button"
           onClick={() => { logout(); navigate("/"); }}
-          className="btn btn-danger mt-auto"
+          className="btn sidebar-signout"
         >
           Sign Out
         </button>
