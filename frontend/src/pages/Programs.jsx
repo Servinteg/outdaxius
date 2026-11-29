@@ -7,6 +7,7 @@ import ViewProgramModal from "./ViewProgramModal";
 import SearchBar from "../components/SearchBar";
 import CancellationRateBadge from "../components/CancellationRateBadge";
 import { api } from "../lib/api";
+import { useI18n } from "../i18n/I18nContext";
 
 // normaliza y ordena galería por position
 function normalizeGallery(g) {
@@ -29,6 +30,7 @@ function coverOf(gallery) {
 }
 
 export default function Programs() {
+  const { t } = useI18n();
   const { user, loading } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
@@ -157,7 +159,7 @@ export default function Programs() {
             onSearch={runSearch}
             onClear={clearSearch}
             loading={searching}
-            placeholder="Search programs… (title or description)"
+            placeholder={t("catalog.searchPrograms")}
             className="flex-grow-1"
           />
           {inDashboard && user && (user.role === "admin" || user.role === "guide") && (
@@ -202,7 +204,7 @@ export default function Programs() {
                         setMode("edit");
                       }}
                       className="btn btn-light btn-sm position-absolute top-0 start-0 m-2 shadow-card rounded-circle"
-                      title="Edit program"
+                      title={t("catalog.editProgram")}
                       type="button"
                     >
                       ✎
@@ -217,7 +219,7 @@ export default function Programs() {
                         setMode("view");
                       }}
                       className="btn btn-light btn-sm position-absolute top-0 start-50 translate-middle-x m-2 shadow-card rounded-circle"
-                      title="View program"
+                      title={t("catalog.viewProgram")}
                       type="button"
                     >
                       👁
@@ -229,11 +231,11 @@ export default function Programs() {
                   <p className="text-body text-truncate">{p.description}</p>
                   {!!scheduleCounts[p.id] && (
                     <span className="badge bg-success-subtle text-success-emphasis mt-2">
-                      {scheduleCounts[p.id]} upcoming schedule{scheduleCounts[p.id] === 1 ? "" : "s"}
+                      {t(scheduleCounts[p.id] === 1 ? "catalog.upcomingOne" : "catalog.upcomingMany", { n: scheduleCounts[p.id] })}
                     </span>
                   )}
                   <div className="small text-muted mt-2 border-top pt-2 d-flex justify-content-between align-items-center gap-2">
-                    <span>By {p.creator?.display_name || p.creator?.email || "Unknown"}</span>
+                    <span>{t("common.by", { name: p.creator?.display_name || p.creator?.email || t("common.unknown") })}</span>
                     <CancellationRateBadge companyId={p.company_id} />
                   </div>
                 </div>

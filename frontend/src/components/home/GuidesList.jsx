@@ -1,11 +1,13 @@
 // frontend/src/components/home/GuidesList.jsx
 import React from "react";
 import useApiList from "./useApiList";
+import { useI18n } from "../../i18n/I18nContext";
 
 export default function GuidesList() {
+  const { t } = useI18n();
   const { data, loading } = useApiList("/users?role=guide");
 
-  if (loading) return <p className="text-muted">Loading…</p>;
+  if (loading) return <p className="text-muted">{t("common.loading")}</p>;
   const guides = Array.isArray(data) ? data : [];
 
   return (
@@ -17,7 +19,7 @@ export default function GuidesList() {
               <div className="mb-3">
                 <img
                   src={g.profile?.avatar_url || g.profile_picture || "/placeholder-avatar.svg"}
-                  alt={g.display_name || g.first_name || "Guide"}
+                  alt={g.display_name || g.first_name || t("catalog.guide")}
                   className="rounded-circle"
                   style={{ width: 80, height: 80, objectFit: "cover" }}
                 />
@@ -28,13 +30,13 @@ export default function GuidesList() {
               </h5>
               
               <div className="small text-muted mb-2">
-                <span className="badge bg-primary">Guide</span>
+                <span className="badge bg-primary">{t("catalog.guide")}</span>
               </div>
 
               {/* Company Info */}
               {g.company_name && (
                 <div className="mt-2 mb-2">
-                  <div className="small text-muted">Member of</div>
+                  <div className="small text-muted">{t("catalog.memberOf")}</div>
                   <div className="fw-semibold small">{g.company_name}</div>
                 </div>
               )}
@@ -56,7 +58,7 @@ export default function GuidesList() {
           </div>
         </div>
       ))}
-      {guides.length === 0 && <p className="text-muted mb-0">No guides found.</p>}
+      {guides.length === 0 && <p className="text-muted mb-0">{t("catalog.noGuidesFound")}</p>}
     </div>
   );
 }

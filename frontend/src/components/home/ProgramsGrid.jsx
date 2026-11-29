@@ -3,8 +3,10 @@
 // ===============================
 import React, { useEffect, useMemo, useState } from "react";
 import useApiList, { normalizeGallery } from "./useApiList";
+import { useI18n } from "../../i18n/I18nContext";
 
 export default function ProgramsGrid({ asCarousel = false }) {
+  const { t } = useI18n();
   const { data, loading } = useApiList("/programs/");
   const items = useMemo(() => (Array.isArray(data) ? data : []), [data]);
 
@@ -23,13 +25,13 @@ export default function ProgramsGrid({ asCarousel = false }) {
     return g.find((x) => x.position === 0)?.url || g[0]?.url;
   };
 
-  if (loading) return <p className="text-muted">Loading…</p>;
+  if (loading) return <p className="text-muted">{t("common.loading")}</p>;
 
   if (asCarousel) {
     if (!n) {
       return (
         <div className="ratio ratio-21x9 bg-body-tertiary rounded-3 d-flex align-items-center justify-content-center">
-          <div className="text-muted">No programs available</div>
+          <div className="text-muted">{t("catalog.noProgramsAvailable")}</div>
         </div>
       );
     }
@@ -59,7 +61,7 @@ export default function ProgramsGrid({ asCarousel = false }) {
               style={{ background: "linear-gradient(180deg,transparent,rgba(0,0,0,0.55))", borderBottomLeftRadius: 16, borderBottomRightRadius: 16 }}
             >
               <div className="fw-semibold text-truncate">{items[idx]?.title}</div>
-              <div className="small text-truncate">{items[idx]?.type?.type_name || "Program"}</div>
+              <div className="small text-truncate">{items[idx]?.type?.type_name || t("catalog.program")}</div>
             </div>
           </div>
           <img
@@ -70,10 +72,10 @@ export default function ProgramsGrid({ asCarousel = false }) {
           />
         </div>
 
-        <button className="btn btn-light position-absolute top-50 start-0 translate-middle-y" onClick={prev} aria-label="Prev">
+        <button className="btn btn-light position-absolute top-50 start-0 translate-middle-y" onClick={prev} aria-label={t("common.prev")}>
           ‹
         </button>
-        <button className="btn btn-light position-absolute top-50 end-0 translate-middle-y" onClick={next} aria-label="Next">
+        <button className="btn btn-light position-absolute top-50 end-0 translate-middle-y" onClick={next} aria-label={t("common.next")}>
           ›
         </button>
       </div>
@@ -91,7 +93,7 @@ export default function ProgramsGrid({ asCarousel = false }) {
             )}
             <div className="p-2">
               <div className="fw-semibold text-truncate">{p.title}</div>
-              <div className="small text-muted text-truncate">{p.type?.type_name || "Program"}</div>
+              <div className="small text-muted text-truncate">{p.type?.type_name || t("catalog.program")}</div>
               <div className="small text-truncate" style={{ lineHeight: "1.25" }}>
                 {p.description || "—"}
               </div>
@@ -99,7 +101,7 @@ export default function ProgramsGrid({ asCarousel = false }) {
           </div>
         </div>
       ))}
-      {items.length === 0 && <p className="text-muted mb-0">No programs found.</p>}
+      {items.length === 0 && <p className="text-muted mb-0">{t("catalog.noProgramsFound")}</p>}
     </div>
   );
 }

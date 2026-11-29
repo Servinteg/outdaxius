@@ -4,8 +4,10 @@ import { useParams, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { useToast } from "../context/ToastContext";
 import { api } from "../lib/api";
+import { useI18n } from "../i18n/I18nContext";
 
 export default function DemoCheckout() {
+  const { t } = useI18n();
   const { providerRef } = useParams();
   const navigate = useNavigate();
   const { user } = useAuth();
@@ -22,7 +24,7 @@ export default function DemoCheckout() {
     api
       .get(`/payments/demo/${providerRef}`)
       .then((d) => alive && setPayment(d))
-      .catch((e) => alive && setError(e.message || "Payment not found"))
+      .catch((e) => alive && setError(e.message || t("checkout.notFound")))
       .finally(() => alive && setLoading(false));
     return () => {
       alive = false;
@@ -34,12 +36,12 @@ export default function DemoCheckout() {
     try {
       const result = await api.post(`/payments/demo/${providerRef}/complete`, { outcome });
       toast[outcome === "succeeded" ? "success" : "error"](
-        outcome === "succeeded" ? "Payment successful — booking confirmed" : "Payment declined"
+        outcome === "succeeded" ? t("checkout.success") : t("checkout.declined")
       );
       if (user?.email) navigate(`/main/${encodeURIComponent(user.email)}/bookings`);
       void result;
     } catch (e) {
-      toast.error(e.message || "Could not complete payment");
+      toast.error(e.message || t("checkout.couldNotComplete"));
     } finally {
       setSubmitting(false);
     }
@@ -48,7 +50,7 @@ export default function DemoCheckout() {
   if (loading) {
     return (
       <div className="container py-5 text-center">
-        <p className="text-muted">Loading checkout…</p>
+        <p className="text-muted">{t("checkout.loading")}</p>
       </div>
     );
   }
@@ -56,7 +58,7 @@ export default function DemoCheckout() {
   if (error || !payment) {
     return (
       <div className="container py-5">
-        <div className="alert alert-danger">{error || "Payment not found"}</div>
+        <div className="alert alert-danger">{error || t("checkout.notFound")}</div>
       </div>
     );
   }
@@ -66,8 +68,8 @@ export default function DemoCheckout() {
       <div className="container py-5" style={{ maxWidth: 480 }}>
         <div className="card shadow-card">
           <div className="card-body text-center">
-            <h5 className="card-title">This payment is already {payment.status}</h5>
-            <p className="text-muted small">Nothing more to do here.</p>
+            <h5 className="card-title">{t("checkout.already", { status: t("payStatus")?.[payment.status] || payment.status })}</h5>
+            <p className="text-muted small">{t("checkout.nothingMore")}</p>
           </div>
         </div>
       </div>
@@ -79,10 +81,10 @@ export default function DemoCheckout() {
       <div className="card shadow-card">
         <div className="card-body">
           <div className="d-flex align-items-center gap-2 mb-3">
-            <span className="badge bg-secondary">DEMO CHECKOUT</span>
-            <span className="small text-muted">Simulated payment — no real money moves</span>
+            <span className="badge bg-secondary">{t("checkout.badge")}</span>
+            <span className="small text-muted">{t("checkout.simulated")}</span>
           </div>
-          <h4 className="card-title">{payment.schedule_title || "Booking payment"}</h4>
+          <h4 className="card-title">{payment.schedule_title || t("checkout.bookingPayment")}</h4>
           <p className="display-6 fw-bold mb-4">
             {payment.currency} {payment.amount}
           </p>
@@ -92,14 +94,14 @@ export default function DemoCheckout() {
               disabled={submitting}
               onClick={() => resolve("succeeded")}
             >
-              {submitting ? "Processing…" : "Pay now"}
+              {submitting ? t("checkout.processing") : t("checkout.payNow")}
             </button>
             <button
               className="btn btn-outline-danger"
               disabled={submitting}
               onClick={() => resolve("failed")}
             >
-              Simulate declined payment
+              {t("checkout.simulateDecline")}
             </button>
           </div>
         </div>

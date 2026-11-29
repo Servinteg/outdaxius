@@ -1,9 +1,11 @@
 import React from "react";
 import useApiList from "./home/useApiList";
+import { useI18n } from "../i18n/I18nContext";
 
 export default function LocationsList() {
+  const { t } = useI18n();
   const { data, loading } = useApiList("/locations/");
-  if (loading) return <p className="text-muted">Loading…</p>;
+  if (loading) return <p className="text-muted">{t("common.loading")}</p>;
 
   const rows = Array.isArray(data) ? data : [];
 
@@ -21,7 +23,7 @@ export default function LocationsList() {
             </div>
           </div>
         ))}
-        {rows.length === 0 && <p className="text-muted mb-0">No locations found.</p>}
+        {rows.length === 0 && <p className="text-muted mb-0">{t("catalog.noLocationsFound")}</p>}
       </div>
     </>
   );

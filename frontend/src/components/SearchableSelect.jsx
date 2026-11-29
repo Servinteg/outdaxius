@@ -2,16 +2,18 @@
 // src/components/home/SearchableSelect.jsx
 // ===============================
 import { useState, useRef, useEffect } from "react";
+import { useI18n } from "../i18n/I18nContext";
 
 export default function SearchableSelect({ 
   options = [], 
   value, 
   onChange, 
-  placeholder = "Select...",
+  placeholder,
   loading = false,
   disabled = false,
   className = ""
 }) {
+  const { t } = useI18n();
   const [isOpen, setIsOpen] = useState(false);
   const [search, setSearch] = useState("");
   const containerRef = useRef(null);
@@ -41,7 +43,7 @@ export default function SearchableSelect({
         style={{ cursor: disabled ? 'not-allowed' : 'pointer' }}
       >
         <span className={selected ? "" : "text-muted"}>
-          {loading ? "Loading..." : (selected ? selected.label : placeholder)}
+          {loading ? t("common.loading") : (selected ? selected.label : (placeholder ?? t("common.selectPlaceholder")))}
         </span>
         <span>▼</span>
       </div>
@@ -53,7 +55,7 @@ export default function SearchableSelect({
             <input
               type="text"
               className="form-control form-control-sm"
-              placeholder="Search..."
+              placeholder={t("common.searchPlaceholder")}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               autoFocus
@@ -61,7 +63,7 @@ export default function SearchableSelect({
           </div>
           <div>
             {filtered.length === 0 ? (
-              <div className="p-3 text-muted text-center">No results</div>
+              <div className="p-3 text-muted text-center">{t("common.noResults")}</div>
             ) : (
               filtered.map(opt => (
                 <div

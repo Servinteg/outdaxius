@@ -7,6 +7,7 @@ import ViewActivityModal from "./ViewActivityModal";
 import SearchBar from "../components/SearchBar";
 import CancellationRateBadge from "../components/CancellationRateBadge";
 import { api } from "../lib/api";
+import { useI18n } from "../i18n/I18nContext";
 
 function normalizeGallery(g) {
   if (!Array.isArray(g)) return [];
@@ -26,6 +27,7 @@ function coverOf(gallery) {
 }
 
 export default function Activities() {
+  const { t } = useI18n();
   const { user, token, loading } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
@@ -164,7 +166,7 @@ const runSearch = async ({ query }) => {
             onSearch={runSearch}
             onClear={clearSearch}
             loading={searching}
-            placeholder="Search activities… (title, type, location or program name)"
+            placeholder={t("catalog.searchActivities")}
             className="flex-grow-1"
           />
 
@@ -210,7 +212,7 @@ const runSearch = async ({ query }) => {
                         setMode("edit");
                       }}
                       className="btn btn-light btn-sm position-absolute top-0 start-0 m-2 shadow-card rounded-circle"
-                      title="Edit activity"
+                      title={t("catalog.editActivity")}
                       type="button"
                     >
                       ✎
@@ -225,7 +227,7 @@ const runSearch = async ({ query }) => {
                         setMode("view");
                       }}
                       className="btn btn-light btn-sm position-absolute top-0 start-50 translate-middle-x m-2 shadow-card rounded-circle"
-                      title="View activity"
+                      title={t("catalog.viewActivity")}
                       type="button"
                     >
                       👁
@@ -240,11 +242,11 @@ const runSearch = async ({ query }) => {
                   <p className="text-body text-truncate mt-1 mb-0">{a.description}</p>
                   {!!scheduleCounts[a.id] && (
                     <span className="badge bg-success-subtle text-success-emphasis mt-2">
-                      {scheduleCounts[a.id]} upcoming schedule{scheduleCounts[a.id] === 1 ? "" : "s"}
+                      {t(scheduleCounts[a.id] === 1 ? "catalog.upcomingOne" : "catalog.upcomingMany", { n: scheduleCounts[a.id] })}
                     </span>
                   )}
                   <div className="small text-muted mt-2 border-top pt-2 d-flex justify-content-between align-items-center gap-2">
-                    <span>By {a.creator?.display_name || a.creator?.email || "Unknown"}</span>
+                    <span>{t("common.by", { name: a.creator?.display_name || a.creator?.email || t("common.unknown") })}</span>
                     <CancellationRateBadge companyId={a.company_id} />
                   </div>
                 </div>

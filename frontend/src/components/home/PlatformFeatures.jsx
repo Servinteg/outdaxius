@@ -1,16 +1,11 @@
 // src/components/Home/PlatformFeatures.jsx
 import React from "react";
 
-const features = [
-  { title: "Freemium → Premium", desc: "Empieza gratis. Escala cuando vendas más." },
-  { title: "7% comisión", desc: "Modelo claro y competitivo para reservas." },
-  { title: "GDPR & privacidad", desc: "Borrado/portabilidad de datos desde el MVP." },
-  { title: "Gestión de reservas", desc: "Programas, actividades, cupos y asistentes." },
-  { title: "Roles y permisos", desc: "Admin, guía y viajero listos para operar." },
-  { title: "Mapa & ‘Near me’", desc: "PostGIS listo para búsquedas geoespaciales." },
-];
+import { useI18n } from "../../i18n/I18nContext";
 
 export default function PlatformFeatures() {
+  const { t } = useI18n();
+  const features = t("features"); // array por idioma, ver locales/*.js
   return (
     <div className="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
       {features.map((f, i) => (

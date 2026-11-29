@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { useI18n } from "../i18n/I18nContext";
 
 export default function SearchBar({
   value,
@@ -6,9 +7,10 @@ export default function SearchBar({
   onSearch,
   onClear,
   loading = false,
-  placeholder = "Search…",
+  placeholder,
   className = "",
 }) {
+  const { t } = useI18n();
   const [local, setLocal] = useState(value || "");
 
   const fire = () => {
@@ -28,7 +30,7 @@ export default function SearchBar({
           onChange?.(e.target.value);
         }}
         onKeyDown={(e) => e.key === "Enter" && fire()}
-        placeholder={placeholder}
+        placeholder={placeholder ?? t("common.searchPlaceholder")}
       />
       {local ? (
         <button
@@ -39,7 +41,7 @@ export default function SearchBar({
             onChange?.("");
             onClear?.();
           }}
-          title="Clear"
+          title={t("common.clear")}
         >
           ✕
         </button>
@@ -50,7 +52,7 @@ export default function SearchBar({
         onClick={fire}
         disabled={loading}
       >
-        {loading ? "Searching…" : "Search"}
+        {loading ? t("common.searching") : t("common.search")}
       </button>
     </div>
   );
