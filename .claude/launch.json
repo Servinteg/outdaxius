@@ -6,7 +6,7 @@
       "runtimeExecutable": "cmd",
       "runtimeArgs": [
         "/c",
-        "cd /d \"C:\\Users\\reyes\\OneDrive\\Documents\\Proyectos Propios\\outdaxius\\backend\" && \"C:\\Users\\reyes\\OneDrive\\Documents\\Proyectos Propios\\outdaxius\\venv\\Scripts\\python.exe\" -m uvicorn app.main:app --port 8000"
+        "cd /d backend && ..\\venv\\Scripts\\python.exe -m uvicorn app.main:app --port 8000"
       ],
       "port": 8000
     },
@@ -15,7 +15,7 @@
       "runtimeExecutable": "cmd",
       "runtimeArgs": [
         "/c",
-        "cd /d \"C:\\Users\\reyes\\OneDrive\\Documents\\Proyectos Propios\\outdaxius\\frontend\" && npm run dev"
+        "cd /d frontend && npm run dev"
       ],
       "port": 5173
     }

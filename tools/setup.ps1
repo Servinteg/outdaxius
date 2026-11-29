@@ -1,0 +1,165 @@
+# tools/setup.ps1
+# Prepares a fresh clone of Outdaxius on any Windows computer. Launched by Setup.cmd at the repo
+# root. Safe to re-run: it only installs what is missing or out of date. See docs/NUEVO_EQUIPO.md.
+#
+#   Setup.cmd                              check tools, create venv, install deps, check .env files
+#   Setup.cmd -SecretsFrom <folder>        same, copying the .env files in from <folder> first
+#   Setup.cmd -ExportSecretsTo <folder>    copy this computer's .env files out to <folder> and stop
+#
+# The secrets folder holds three files: backend.env, frontend.env and vercel.env. Keep it in
+# OneDrive Personal Vault (or a password manager), never in the repository or in email.
+param(
+    [string]$SecretsFrom,
+    [string]$ExportSecretsTo
+)
+
+$ErrorActionPreference = "Stop"
+$Root     = Split-Path -Parent $PSScriptRoot
+$Backend  = Join-Path $Root "backend"
+$Frontend = Join-Path $Root "frontend"
+$Venv     = Join-Path $Root "venv"
+$Python   = Join-Path $Venv "Scripts\python.exe"
+
+# Versions this project is developed and deployed with. Others may work; these are known to.
+$PythonVersion = "3.13"
+$NodeMajor     = 22
+
+# secrets-folder file name -> location inside the repo
+$SecretFiles = [ordered]@{
+    "backend.env"  = "backend\.env"
+    "frontend.env" = "frontend\.env"
+    "vercel.env"   = "scratchpad\vercel.env"
+}
+# backend\.env keys the app cannot run without (app/db/config.py, scripts/seed_demo.py)
+$RequiredBackendKeys = @("DATABASE_URL", "SECRET_KEY", "CREDENTIALS_ENCRYPTION_KEY", "APP_ENV")
+
+function Step($msg) { Write-Host "`n==> $msg" -ForegroundColor Cyan }
+function Ok($msg)   { Write-Host "    $msg" -ForegroundColor Green }
+function Warn($msg) { Write-Host "    AVISO: $msg" -ForegroundColor Yellow }
+function Fail($msg) { Write-Host "`nERROR: $msg" -ForegroundColor Red; exit 1 }
+
+# Hash of the given files, stored next to what they produced so reinstalls only happen on change.
+function Get-Stamp($files) { ($files | ForEach-Object { (Get-FileHash $_).Hash }) -join "" }
+
+# --- Export mode: take this computer's secrets out to the vault ----------------------------
+if ($ExportSecretsTo) {
+    Step "Exportando secretos a $ExportSecretsTo"
+    New-Item -ItemType Directory -Force -Path $ExportSecretsTo | Out-Null
+    foreach ($name in $SecretFiles.Keys) {
+        $src = Join-Path $Root $SecretFiles[$name]
+        if (Test-Path $src) { Copy-Item $src (Join-Path $ExportSecretsTo $name) -Force; Ok "$($SecretFiles[$name]) -> $name" }
+        else { Warn "$($SecretFiles[$name]) no existe en este equipo; se omite." }
+    }
+    Write-Host "`n    Listo. Esa carpeta contiene claves reales: no la compartas ni la subas a git."
+    exit 0
+}
+
+# --- Location ------------------------------------------------------------------------------
+Step "Revisando la ubicacion del proyecto"
+$cloudRoots = @($env:OneDrive, $env:OneDriveConsumer, $env:OneDriveCommercial) | Where-Object { $_ }
+if ($cloudRoots | Where-Object { $Root.StartsWith($_, [StringComparison]::OrdinalIgnoreCase) }) {
+    Warn "El proyecto esta dentro de OneDrive ($Root)."
+    Warn "OneDrive sincroniza venv, node_modules y .git, que no sirven en otro equipo y pueden corromperse. Clona en C:\dev\outdaxius."
+} else { Ok $Root }
+
+# --- Tools ---------------------------------------------------------------------------------
+Step "Revisando herramientas"
+if (-not (Get-Command git -ErrorAction SilentlyContinue)) { Fail "Git no esta instalado: winget install Git.Git" }
+Ok (git --version)
+
+# Prefer the py launcher so the right version is picked even with several Pythons installed.
+$pyExe = $null; $pyArgs = @()
+if (Get-Command py -ErrorAction SilentlyContinue) {
+    & py "-$PythonVersion" -c "import sys" 2>$null
+    if (-not $LASTEXITCODE) { $pyExe = "py"; $pyArgs = @("-$PythonVersion") }
+}
+if (-not $pyExe -and (Get-Command python -ErrorAction SilentlyContinue)) { $pyExe = "python" }
+if (-not $pyExe) { Fail "Python no esta instalado: winget install Python.Python.$PythonVersion" }
+$foundPython = (& $pyExe @pyArgs -c "import sys; print('%d.%d' % sys.version_info[:2])").Trim()
+if ($foundPython -ne $PythonVersion) { Warn "Python $foundPython encontrado; el proyecto usa $PythonVersion (winget install Python.Python.$PythonVersion)." }
+else { Ok "Python $foundPython" }
+
+if (-not (Get-Command node -ErrorAction SilentlyContinue)) { Fail "Node.js no esta instalado: winget install OpenJS.NodeJS.LTS" }
+$foundNode = (node --version).Trim()
+if ([int]($foundNode.TrimStart("v").Split(".")[0]) -ne $NodeMajor) { Warn "Node $foundNode encontrado; el proyecto usa Node $NodeMajor." }
+else { Ok "Node $foundNode" }
+
+if (Get-Command gh -ErrorAction SilentlyContinue) { Ok "GitHub CLI instalado" }
+else { Warn "GitHub CLI no esta instalado (opcional, recomendado): winget install GitHub.cli" }
+
+# --- Secrets -------------------------------------------------------------------------------
+if ($SecretsFrom) {
+    Step "Copiando secretos desde $SecretsFrom"
+    if (-not (Test-Path $SecretsFrom)) { Fail "No existe la carpeta $SecretsFrom (si esta en Personal Vault, desbloquealo primero)." }
+    foreach ($name in $SecretFiles.Keys) {
+        $src  = Join-Path $SecretsFrom $name
+        $dest = Join-Path $Root $SecretFiles[$name]
+        if (-not (Test-Path $src)) { Warn "$name no esta en la carpeta; se omite."; continue }
+        if (Test-Path $dest) { Ok "$($SecretFiles[$name]) ya existe; se conserva el de este equipo."; continue }
+        New-Item -ItemType Directory -Force -Path (Split-Path $dest) | Out-Null
+        Copy-Item $src $dest
+        Ok "$name -> $($SecretFiles[$name])"
+    }
+}
+
+Step "Revisando archivos .env"
+$backendEnv = Join-Path $Backend ".env"
+if (-not (Test-Path $backendEnv)) {
+    Warn "backend\.env no existe. Usa -SecretsFrom <carpeta>, o copia backend\.env.example y completalo."
+} else {
+    # Only key names are checked; values are never printed.
+    $present = Get-Content $backendEnv | Where-Object { $_ -match '^\s*([A-Z_]+)\s*=\s*\S' } | ForEach-Object { $Matches[1] }
+    $missing = $RequiredBackendKeys | Where-Object { $_ -notin $present }
+    if ($missing) { Warn "backend\.env no tiene valor para: $($missing -join ', ')" }
+    else { Ok "backend\.env completo ($($RequiredBackendKeys -join ', '))" }
+}
+$frontendEnv = Join-Path $Frontend ".env"
+if (-not (Test-Path $frontendEnv)) {
+    # Holds no secrets: just the local API address.
+    Copy-Item (Join-Path $Frontend ".env.example") $frontendEnv
+    Ok "frontend\.env creado desde .env.example"
+} else { Ok "frontend\.env presente" }
+
+# --- Backend dependencies ------------------------------------------------------------------
+Step "Preparando el entorno de Python (venv en la raiz del repo)"
+if (Test-Path $Python) {
+    & $Python -c "import sys" 2>$null
+    if ($LASTEXITCODE) { Fail "El venv existente esta roto. Borra la carpeta venv y vuelve a ejecutar Setup.cmd." }
+} else {
+    & $pyExe @pyArgs -m venv $Venv
+    if ($LASTEXITCODE) { Fail "No se pudo crear el venv." }
+    Ok "venv creado"
+}
+# Same stamp file as tools/test-env.ps1, so the two scripts agree on when to reinstall.
+$reqFiles = @("requirements.txt", "requirements-dev.txt") | ForEach-Object { Join-Path $Backend $_ }
+$reqStamp = Join-Path $Venv ".outdaxius-requirements"
+if (-not (Test-Path $reqStamp) -or (Get-Content $reqStamp) -ne (Get-Stamp $reqFiles)) {
+    Write-Host "    Instalando requirements del backend ..."
+    & $Python -m pip install -q --upgrade pip
+    & $Python -m pip install -q -r (Join-Path $Backend "requirements-dev.txt")
+    if ($LASTEXITCODE) { Fail "pip install fallo." }
+    Set-Content $reqStamp (Get-Stamp $reqFiles)
+}
+Ok "Dependencias del backend al dia"
+
+# --- Frontend dependencies -----------------------------------------------------------------
+Step "Preparando el frontend"
+$lock      = Join-Path $Frontend "package-lock.json"
+$nodeStamp = Join-Path $Frontend "node_modules\.outdaxius-lock"
+if (-not (Test-Path $nodeStamp) -or (Get-Content $nodeStamp) -ne (Get-Stamp @($lock))) {
+    Write-Host "    Instalando paquetes npm ..."
+    Push-Location $Frontend
+    try { npm ci --no-audit --no-fund; if ($LASTEXITCODE) { Fail "npm ci fallo." } } finally { Pop-Location }
+    Set-Content $nodeStamp (Get-Stamp @($lock))
+}
+Ok "Dependencias del frontend al dia"
+
+# --- Done ----------------------------------------------------------------------------------
+Step "Listo"
+Write-Host @"
+    Para trabajar:
+      git pull                                  (siempre al empezar)
+      cd backend;  ..\venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8000
+      cd frontend; npm run dev                  (http://localhost:5173)
+      git add ...; git commit; git push         (siempre al terminar)
+"@
