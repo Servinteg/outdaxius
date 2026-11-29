@@ -4,6 +4,7 @@ import { useAuth } from "../context/AuthContext";
 import { useToast } from "../context/ToastContext";
 import { api } from "../lib/api";
 import { fetchScheduleAssignments, selfAssign, proposeAssignment, cancelAssignment } from "../hooks/useAssignments";
+import { useI18n } from "../i18n/I18nContext";
 
 const STATUS_BADGE = {
   proposed: "bg-warning",
@@ -13,6 +14,7 @@ const STATUS_BADGE = {
 };
 
 export default function AssignmentsModal({ schedule, onClose }) {
+  const { t } = useI18n();
   const { user } = useAuth();
   const toast = useToast();
   const [assignments, setAssignments] = useState([]);
@@ -34,7 +36,7 @@ export default function AssignmentsModal({ schedule, onClose }) {
       setAssignments(a);
       setMembers(m);
     } catch (e) {
-      setError(e.message || "Could not load staffing for this schedule");
+      setError(e.message || t("panel.AssignmentsModal.couldNotLoadStaffingFor"));
     } finally {
       setLoading(false);
     }
@@ -60,27 +62,27 @@ export default function AssignmentsModal({ schedule, onClose }) {
       if (successMsg) toast.success(successMsg);
       await load();
     } catch (e) {
-      toast.error(e.message || "Something went wrong");
+      toast.error(e.message || t("panel.AssignmentsModal.somethingWentWrong"));
     } finally {
       setBusy(false);
     }
   };
 
   const handleSelfAssign = (asLeader) =>
-    runAction(() => selfAssign(schedule.id, asLeader), asLeader ? "Assigned as leader" : "Self-assigned");
+    runAction(() => selfAssign(schedule.id, asLeader), asLeader ? t("panel.AssignmentsModal.assignedAsLeader") : t("panel.AssignmentsModal.selfAssigned"));
 
   const handlePropose = () => {
     if (!selectedUserId) return;
     return runAction(
       () => proposeAssignment(schedule.id, selectedUserId, proposeAsLeader),
-      "Proposal sent"
+      t("panel.AssignmentsModal.proposalSent")
     ).then(() => {
       setSelectedUserId("");
       setProposeAsLeader(false);
     });
   };
 
-  const handleCancel = (assignmentId) => runAction(() => cancelAssignment(assignmentId), "Cancelled");
+  const handleCancel = (assignmentId) => runAction(() => cancelAssignment(assignmentId), t("panel.AssignmentsModal.cancelled"));
 
   return (
     <div className="modal d-block" tabIndex="-1" role="dialog" style={{ background: "rgba(0,0,0,.3)" }}>
@@ -91,14 +93,14 @@ export default function AssignmentsModal({ schedule, onClose }) {
             <button className="btn-close" onClick={onClose} />
           </div>
           <div className="modal-body">
-            {loading && <p className="text-muted">Loading…</p>}
+            {loading && <p className="text-muted">{t("panel.AssignmentsModal.loading")}</p>}
             {error && <div className="alert alert-danger">{error}</div>}
 
             {!loading && !error && (
               <>
-                <h6>Current assignments</h6>
+                <h6>{t("panel.AssignmentsModal.currentAssignments")}</h6>
                 {assignments.length === 0 ? (
-                  <p className="text-muted small">No one assigned yet.</p>
+                  <p className="text-muted small">{t("panel.AssignmentsModal.noOneAssignedYet")}</p>
                 ) : (
                   <ul className="list-group mb-3">
                     {assignments.map((a) => (
@@ -106,7 +108,7 @@ export default function AssignmentsModal({ schedule, onClose }) {
                         <div>
                           {a.user_display_name}
                           {a.is_leader ? " · Leader" : ""}{" "}
-                          <span className={`badge ${STATUS_BADGE[a.status] || "bg-secondary"}`}>{a.status}</span>
+                          <span className={`badge ${STATUS_BADGE[a.status] || "bg-secondary"}`}>{(t("panel.status")?.[a.status] || a.status)}</span>
                         </div>
                         {canStaff && (a.status === "proposed" || a.status === "accepted") && (
                           <button
@@ -114,7 +116,7 @@ export default function AssignmentsModal({ schedule, onClose }) {
                             disabled={busy}
                             onClick={() => handleCancel(a.id)}
                           >
-                            Cancel
+                            {t("panel.AssignmentsModal.cancel")}
                           </button>
                         )}
                       </li>
@@ -124,34 +126,34 @@ export default function AssignmentsModal({ schedule, onClose }) {
 
                 {canStaff ? (
                   <div className="border-top pt-3">
-                    <h6>Staff this schedule</h6>
+                    <h6>{t("panel.AssignmentsModal.staffThisSchedule")}</h6>
                     <div className="d-flex flex-wrap gap-2 mb-3">
                       <button
                         className="btn btn-sm btn-outline-primary"
                         disabled={busy || assignedUserIds.has(user.id)}
                         onClick={() => handleSelfAssign(false)}
                       >
-                        Self-assign
+                        {t("panel.AssignmentsModal.selfAssign")}
                       </button>
                       <button
                         className="btn btn-sm btn-outline-primary"
                         disabled={busy || assignedUserIds.has(user.id) || !!activeLeader}
                         onClick={() => handleSelfAssign(true)}
-                        title={activeLeader ? "This schedule already has a leader" : undefined}
+                        title={activeLeader ? t("panel.AssignmentsModal.alreadyLeader") : undefined}
                       >
-                        Self-assign as leader
+                        {t("panel.AssignmentsModal.selfAssignAsLeader")}
                       </button>
                     </div>
 
                     <div className="row g-2 align-items-end">
                       <div className="col-12 col-md-6">
-                        <label className="form-label small">Propose a teammate</label>
+                        <label className="form-label small">{t("panel.AssignmentsModal.proposeATeammate")}</label>
                         <select
                           className="form-select"
                           value={selectedUserId}
                           onChange={(e) => setSelectedUserId(e.target.value)}
                         >
-                          <option value="">Select a guide…</option>
+                          <option value="">{t("panel.AssignmentsModal.selectAGuide")}</option>
                           {availableMembers.map((m) => (
                             <option key={m.user_id} value={m.user_id}>
                               {m.user_name || m.user_email} (level {m.role_level})
@@ -170,7 +172,7 @@ export default function AssignmentsModal({ schedule, onClose }) {
                             onChange={(e) => setProposeAsLeader(e.target.checked)}
                           />
                           <label className="form-check-label small" htmlFor="proposeAsLeader">
-                            As leader
+                            {t("panel.AssignmentsModal.asLeader")}
                           </label>
                         </div>
                       </div>
@@ -180,14 +182,14 @@ export default function AssignmentsModal({ schedule, onClose }) {
                           disabled={busy || !selectedUserId}
                           onClick={handlePropose}
                         >
-                          Propose
+                          {t("panel.AssignmentsModal.propose")}
                         </button>
                       </div>
                     </div>
                   </div>
                 ) : (
                   <p className="text-muted small mb-0">
-                    Only this team's leadership can staff a schedule.
+                    {t("panel.AssignmentsModal.onlyThisTeamSLeadership")}
                   </p>
                 )}
               </>
@@ -195,7 +197,7 @@ export default function AssignmentsModal({ schedule, onClose }) {
           </div>
           <div className="modal-footer">
             <button className="btn btn-light" onClick={onClose}>
-              Close
+              {t("panel.AssignmentsModal.close")}
             </button>
           </div>
         </div>

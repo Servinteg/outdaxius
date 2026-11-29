@@ -2,8 +2,10 @@
 import { useCallback, useEffect, useState } from "react";
 import { useAuth } from "../context/AuthContext";
 import { api } from "../lib/api";
+import { useI18n } from "../i18n/I18nContext";
 
 export function useAssignments() {
+  const { t } = useI18n();
   const { token } = useAuth();
   const [incoming, setIncoming] = useState([]);
   const [mine, setMine] = useState([]);
@@ -19,7 +21,7 @@ export function useAssignments() {
       setIncoming(data.incoming || []);
       setMine(data.mine || []);
     } catch (e) {
-      setError(e.message || "Error loading assignments");
+      setError(e.message || t("panel.useAssignments.errorLoadingAssignments"));
     } finally {
       setLoading(false);
     }

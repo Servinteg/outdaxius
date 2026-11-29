@@ -3,9 +3,11 @@ import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { useToast } from "../context/ToastContext";
 import { api } from "../lib/api";
+import { useI18n } from "../i18n/I18nContext";
 
 /* --- Modal para subir voucher --- */
 function PayModal({ booking, onClose, onDone }) {
+  const { t } = useI18n();
   const [amount, setAmount] = useState("");
   const [currency, setCurrency] = useState("USD");
   const [voucherUrl, setVoucherUrl] = useState("");
@@ -16,7 +18,7 @@ function PayModal({ booking, onClose, onDone }) {
   const submit = async () => {
     setErr("");
     if (!amount) {
-      setErr("Amount required");
+      setErr(t("panel.Bookings.amountRequired"));
       return;
     }
     setSubmitting(true);
@@ -46,12 +48,12 @@ function PayModal({ booking, onClose, onDone }) {
       <div className="modal-dialog">
         <div className="modal-content">
           <div className="modal-header">
-            <h5 className="modal-title">Payment voucher</h5>
+            <h5 className="modal-title">{t("panel.Bookings.paymentVoucher")}</h5>
             <button className="btn-close" onClick={onClose} />
           </div>
           <div className="modal-body">
             <div className="mb-2">
-              <label className="form-label">Amount</label>
+              <label className="form-label">{t("panel.Bookings.amount")}</label>
               <input
                 className="form-control"
                 type="number"
@@ -62,7 +64,7 @@ function PayModal({ booking, onClose, onDone }) {
               />
             </div>
             <div className="mb-2">
-              <label className="form-label">Currency</label>
+              <label className="form-label">{t("panel.Bookings.currency")}</label>
               <input
                 className="form-control"
                 value={currency}
@@ -70,7 +72,7 @@ function PayModal({ booking, onClose, onDone }) {
               />
             </div>
             <div className="mb-2">
-              <label className="form-label">Voucher image URL</label>
+              <label className="form-label">{t("panel.Bookings.voucherImageUrl")}</label>
               <input
                 className="form-control"
                 placeholder="https://..."
@@ -79,7 +81,7 @@ function PayModal({ booking, onClose, onDone }) {
               />
             </div>
             <div className="mb-2">
-              <label className="form-label">Reference</label>
+              <label className="form-label">{t("panel.Bookings.reference")}</label>
               <input
                 className="form-control"
                 value={reference}
@@ -90,10 +92,10 @@ function PayModal({ booking, onClose, onDone }) {
           </div>
           <div className="modal-footer">
             <button className="btn btn-light" onClick={onClose} disabled={submitting}>
-              Close
+              {t("panel.Bookings.close")}
             </button>
             <button className="btn btn-primary" onClick={submit} disabled={submitting}>
-              Submit
+              {t("panel.Bookings.submit")}
             </button>
           </div>
         </div>
@@ -111,6 +113,7 @@ const REFUND_BADGE = {
 
 /* --- Modal de confirmación de cancelación --- */
 function CancelModal({ booking, onClose, onDone }) {
+  const { t } = useI18n();
   const [reason, setReason] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [err, setErr] = useState("");
@@ -124,15 +127,14 @@ function CancelModal({ booking, onClose, onDone }) {
       const fee = Number(data.cancellation_fee || 0);
       toast.success(
         fee > 0
-          ? `Cancelled. Fee: $${data.cancellation_fee} — refund: $${data.refund_amount}${
-              data.refund_status === "manual" ? " (to be returned by the vendor)" : ""
-            }`
-          : "Cancelled with no fee — full refund."
+          ? t("panel.Bookings.cancelledFee", { fee: data.cancellation_fee, refund: data.refund_amount }) +
+            (data.refund_status === "manual" ? t("panel.Bookings.refundByVendor") : "")
+          : t("panel.Bookings.cancelledNoFee")
       );
       onDone();
       onClose();
     } catch (e) {
-      setErr(e.message || "Could not cancel this booking");
+      setErr(e.message || t("panel.Bookings.couldNotCancelThisBooking"));
     } finally {
       setSubmitting(false);
     }
@@ -143,30 +145,28 @@ function CancelModal({ booking, onClose, onDone }) {
       <div className="modal-dialog">
         <div className="modal-content">
           <div className="modal-header">
-            <h5 className="modal-title">Cancel booking</h5>
+            <h5 className="modal-title">{t("panel.Bookings.cancelBooking")}</h5>
             <button className="btn-close" onClick={onClose} disabled={submitting} />
           </div>
           <div className="modal-body">
             <p className="text-muted small mb-3">
-              Cancellation fees depend on how close to the start date you cancel (full refund 7+
-              days out, 70% fee 1-7 days out, 100% fee under 24 hours). You'll see the exact fee
-              and refund amount once you confirm.
+              {t("panel.Bookings.cancellationFeesDependOnHow")}
             </p>
-            <label className="form-label small">Reason (optional)</label>
+            <label className="form-label small">{t("panel.Bookings.reasonOptional")}</label>
             <input
               className="form-control"
               value={reason}
               onChange={(e) => setReason(e.target.value)}
-              placeholder="Let us know why you're cancelling"
+              placeholder={t("panel.Bookings.letUsKnowWhyYou")}
             />
             {err && <div className="text-danger small mt-2">{err}</div>}
           </div>
           <div className="modal-footer">
             <button className="btn btn-light" onClick={onClose} disabled={submitting}>
-              Keep booking
+              {t("panel.Bookings.keepBooking")}
             </button>
             <button className="btn btn-danger" onClick={submit} disabled={submitting}>
-              {submitting ? "Cancelling…" : "Confirm cancellation"}
+              {submitting ? t("panel.Bookings.cancelling") : t("panel.Bookings.confirmCancellation")}
             </button>
           </div>
         </div>
@@ -177,6 +177,7 @@ function CancelModal({ booking, onClose, onDone }) {
 
 /* --- Página principal --- */
 export default function Bookings() {
+  const { t } = useI18n();
   const { token, loading } = useAuth();
   const navigate = useNavigate();
   const toast = useToast();
@@ -209,7 +210,7 @@ export default function Bookings() {
       setActivities(actData);
     } catch (err) {
       console.error(err);
-      setError("Error fetching bookings");
+      setError(t("panel.Bookings.errorFetchingBookings"));
     }
   };
 
@@ -223,7 +224,7 @@ export default function Bookings() {
         navigate(data.redirect_url);
       }
     } catch (e) {
-      toast.error(e.message || "Could not start payment");
+      toast.error(e.message || t("panel.Bookings.couldNotStartPayment"));
       setPayingNow(null);
     }
   };
@@ -256,7 +257,7 @@ export default function Bookings() {
     <div className="min-vh-100 d-flex flex-column bg-surface-light">
       <main className="flex-grow-1 container-lg px-3 py-4">
         <div className="d-flex justify-content-between align-items-center mb-4">
-          <h2 className="text-h1">My Bookings</h2>
+          <h2 className="text-h1">{t("panel.Bookings.myBookings")}</h2>
         </div>
 
         {error && <p className="text-state-danger">{error}</p>}
@@ -265,14 +266,14 @@ export default function Bookings() {
           <table className="table table-striped align-middle">
             <thead>
               <tr>
-                <th>Schedule</th>
-                <th>Status</th>
-                <th>Attendance</th>
-                <th>Updated</th>
-                <th>Cancelled</th>
-                <th>Fee</th>
-                <th>Refund</th>
-                <th className="d-flex gap-2 text-nowrap">Actions</th>
+                <th>{t("panel.Bookings.schedule")}</th>
+                <th>{t("panel.Bookings.status")}</th>
+                <th>{t("panel.Bookings.attendance")}</th>
+                <th>{t("panel.Bookings.updated")}</th>
+                <th>{t("panel.Bookings.cancelled")}</th>
+                <th>{t("panel.Bookings.fee")}</th>
+                <th>{t("panel.Bookings.refund")}</th>
+                <th className="d-flex gap-2 text-nowrap">{t("panel.Bookings.actions")}</th>
               </tr>
             </thead>
             <tbody>
@@ -280,8 +281,8 @@ export default function Bookings() {
                 return (
                   <tr key={b.id}>
                     <td>{resolveTitle(b)}</td>
-                    <td>{b.status}</td>
-                    <td>{b.attendance_status || "-"}</td>
+                    <td>{(t("panel.status")?.[b.status] || b.status)}</td>
+                    <td>{b.attendance_status ? (t("panel.status")?.[b.attendance_status] || b.attendance_status) : "-"}</td>
                     <td>{b.updated_at ? new Date(b.updated_at).toLocaleString() : "-"}</td>
                     <td>{b.cancelled_at ? new Date(b.cancelled_at).toLocaleString() : "-"}</td>
                     <td>{b.cancellation_fee != null ? `$${b.cancellation_fee}` : "-"}</td>
@@ -290,7 +291,7 @@ export default function Bookings() {
                         <>
                           {b.refund_amount != null && `$${b.refund_amount} `}
                           <span className={`badge ${REFUND_BADGE[b.refund_status] || "bg-secondary"}`}>
-                            {b.refund_status}
+                            {(t("panel.status")?.[b.refund_status] || b.refund_status)}
                           </span>
                         </>
                       ) : (
@@ -300,7 +301,7 @@ export default function Bookings() {
                     <td className="d-flex gap-2">
                       {b.status !== "cancelled" ? (
                         <>
-                        <button onClick={() => setEditingParticipant(participant)}>Editar</button>
+                        <button onClick={() => setEditingParticipant(participant)}>{t("panel.Bookings.editar")}</button>
 
                                     {editingParticipant &&
                                       <ParticipantEditModal
@@ -315,7 +316,7 @@ export default function Bookings() {
                                     }
 
                           <button className="btn btn-sm btn-outline-primary" onClick={() => setPaying(b)}>
-                            Pay (voucher)
+                            {t("panel.Bookings.payVoucher")}
                           </button>
                           {b.status === "pending" && (
                             <button
@@ -323,19 +324,19 @@ export default function Bookings() {
                               disabled={payingNow === b.id}
                               onClick={() => payNow(b)}
                             >
-                              {payingNow === b.id ? "Starting…" : "Pay Now"}
+                              {payingNow === b.id ? t("panel.Bookings.starting") : t("panel.Bookings.payNow")}
                             </button>
                           )}
                           <button
                             className="btn btn-sm btn-outline-danger"
                             onClick={() => setCancelling(b)}
                           >
-                            Cancel
+                            {t("panel.Bookings.cancel")}
                           </button>
 
                         </>
                       ) : (
-                        <span className="text-muted">Cancelled</span>
+                        <span className="text-muted">{t("panel.Bookings.cancelled")}</span>
                       )}
                     </td>
                   </tr>

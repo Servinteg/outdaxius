@@ -1,8 +1,10 @@
 // frontend/src/pages/RefundQueue.jsx
 import { useCallback, useEffect, useState } from "react";
 import { api } from "../lib/api";
+import { useI18n } from "../i18n/I18nContext";
 
 export default function RefundQueue() {
+  const { t } = useI18n();
   const [bookings, setBookings] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -23,7 +25,7 @@ export default function RefundQueue() {
   useEffect(() => { loadQueue(); }, [loadQueue]);
 
   const resolve = async (bookingId, outcome) => {
-    const note = window.prompt(`Note for marking this refund as "${outcome}" (optional):`) || "";
+    const note = window.prompt(t("panel.RefundQueue.notePrompt", { outcome: t("panel.status")?.[outcome] || outcome })) || "";
     setResolvingId(bookingId);
     try {
       await api.post(`/admin/refunds/${bookingId}/resolve`, { outcome, note });
@@ -37,10 +39,9 @@ export default function RefundQueue() {
 
   return (
     <div className="container py-4">
-      <h2 className="text-h2 mb-3">Manual Refund Queue</h2>
+      <h2 className="text-h2 mb-3">{t("panel.RefundQueue.manualRefundQueue")}</h2>
       <p className="text-muted">
-        Bookings where the vendor's payment gateway could not process an automatic refund
-        (e.g. insufficient balance) land here for manual resolution.
+        {t("panel.RefundQueue.bookingsWhereTheVendorS")}
       </p>
 
       {error && <div className="alert alert-danger">{error}</div>}
@@ -50,16 +51,16 @@ export default function RefundQueue() {
           <div className="spinner-border" role="status" />
         </div>
       ) : bookings.length === 0 ? (
-        <div className="alert alert-info">No refunds pending manual resolution.</div>
+        <div className="alert alert-info">{t("panel.RefundQueue.noRefundsPendingManualResolution")}</div>
       ) : (
         <div className="table-responsive">
           <table className="table">
             <thead>
               <tr>
-                <th>Booking</th>
-                <th>Cancelled at</th>
-                <th>Refund amount</th>
-                <th>Reason</th>
+                <th>{t("panel.RefundQueue.booking")}</th>
+                <th>{t("panel.RefundQueue.cancelledAt")}</th>
+                <th>{t("panel.RefundQueue.refundAmount")}</th>
+                <th>{t("panel.RefundQueue.reason")}</th>
                 <th></th>
               </tr>
             </thead>
@@ -76,14 +77,14 @@ export default function RefundQueue() {
                       disabled={resolvingId === b.booking_id}
                       onClick={() => resolve(b.booking_id, "succeeded")}
                     >
-                      Mark resolved
+                      {t("panel.RefundQueue.markResolved")}
                     </button>
                     <button
                       className="btn btn-sm btn-outline-danger"
                       disabled={resolvingId === b.booking_id}
                       onClick={() => resolve(b.booking_id, "failed")}
                     >
-                      Mark failed
+                      {t("panel.RefundQueue.markFailed")}
                     </button>
                   </td>
                 </tr>

@@ -2,8 +2,10 @@
 import { useCallback, useEffect, useState } from "react";
 import { useAuth } from "../context/AuthContext";
 import { api } from "../lib/api";
+import { useI18n } from "../i18n/I18nContext";
 
 export function useMembershipRequests() {
+  const { t } = useI18n();
   const { token } = useAuth();
   const [incoming, setIncoming] = useState([]);
   const [outgoing, setOutgoing] = useState([]);
@@ -26,7 +28,7 @@ export function useMembershipRequests() {
       setTeamPending(mine.team_pending || []);
       setDeparture(dep || { can_leave: true, reason: null });
     } catch (e) {
-      setError(e.message || "Error loading membership requests");
+      setError(e.message || t("panel.useMembershipRequests.errorLoadingMembershipRequests"));
     } finally {
       setLoading(false);
     }

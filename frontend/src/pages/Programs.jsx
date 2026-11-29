@@ -168,7 +168,7 @@ export default function Programs() {
               className="btn btn-primary ms-auto"
               type="button"
             >
-              + New Program
+              + {t("catalog.newProgram")}
             </button>
           )}
         </div>

@@ -3,6 +3,7 @@ import { useAuth } from "../context/AuthContext";
 import { useToast } from "../context/ToastContext";
 import { useNavigate } from "react-router-dom";
 import { api } from "../lib/api";
+import { useI18n } from "../i18n/I18nContext";
 
 // Helper para normalizar roles
 function normalizeRole(role) {
@@ -19,6 +20,7 @@ function normalizeRole(role) {
 }
 
 export default function ManageUsers() {
+  const { t } = useI18n();
   const { user } = useAuth();
   const toast = useToast();
   const navigate = useNavigate();
@@ -79,7 +81,7 @@ export default function ManageUsers() {
 
   // Platform admins: activate/deactivate the user's platform account (users.is_active).
   const handleToggleActive = async (userId, currentActive) => {
-    if (!window.confirm(`Are you sure you want to ${currentActive ? "deactivate" : "activate"} this user?`)) return;
+    if (!window.confirm(currentActive ? t("panel.ManageUsers.confirmDeactivate") : t("panel.ManageUsers.confirmActivate"))) return;
 
     try {
       setRefreshing(true);
@@ -98,7 +100,7 @@ export default function ManageUsers() {
   // PUT /companymembers/{id} requires position (no default), so it must be resent unchanged;
   // is_admin is resent too so removal doesn't silently reset a fellow admin's commercial role.
   const handleRemoveFromCompany = async (targetUser) => {
-    if (!window.confirm("Remove this person from the company? They can be re-invited later.")) return;
+    if (!window.confirm(t("panel.ManageUsers.removeThisPersonFromThe"))) return;
 
     try {
       setRefreshing(true);
@@ -117,7 +119,7 @@ export default function ManageUsers() {
 
   // Manejar asignación de roles
   const handleAssignRole = async (userId, newRole) => {
-    if (!window.confirm(`Are you sure you want to assign role "${newRole}" to this user?`)) return;
+    if (!window.confirm(t("panel.ManageUsers.confirmRole", { role: t("panel.roles")?.[newRole] || newRole }))) return;
     
     try {
       setRefreshing(true);
@@ -126,7 +128,7 @@ export default function ManageUsers() {
       // Recargar la lista de usuarios
       await fetchUsers();
     } catch (e) {
-      toast.error(`Error asignando rol: ${e.message}`);
+      toast.error(t("panel.ManageUsers.roleError", { msg: e.message }));
       setError(String(e.message || e));
       setRefreshing(false);
     }
@@ -134,13 +136,12 @@ export default function ManageUsers() {
 
   return (
     <div className="container py-4">
-      <h2 className="text-h2 mb-3">Manage Users</h2>
+      <h2 className="text-h2 mb-3">{t("panel.ManageUsers.manageUsers")}</h2>
       <p className="mb-3">
         {user?.role === "admin"
-          ? "Platform admins can view, search, modify roles, and activate/deactivate every user."
+          ? t("panel.ManageUsers.platformAdminsHelp")
           : isCompanyAdmin
-          ? "Showing yourself and your company's members. As a company admin, you can remove members from the company."
-          : "Showing yourself and your company's members."}
+          ? t("panel.ManageUsers.showingYourselfAndYourCompany") : t("panel.ManageUsers.showingYourselfAndYourCompany2")}
       </p>
       
       {/* Barra de búsqueda */}
@@ -148,7 +149,7 @@ export default function ManageUsers() {
         <input
           type="text"
           className="form-control"
-          placeholder="Search by name, email..."
+          placeholder={t("panel.ManageUsers.searchByNameEmail")}
           value={q}
           onChange={e => setQ(e.target.value)}
           onKeyDown={e => e.key === "Enter" && fetchUsers()}
@@ -162,10 +163,10 @@ export default function ManageUsers() {
           {loading || refreshing ? (
             <>
               <span className="spinner-border spinner-border-sm me-2" role="status"></span>
-              Searching...
+              {t("panel.ManageUsers.searching")}
             </>
           ) : (
-            "Search"
+            t("panel.ManageUsers.search")
           )}
         </button>
         <button 
@@ -176,7 +177,7 @@ export default function ManageUsers() {
           }}
           disabled={loading || refreshing}
         >
-          Clear
+          {t("panel.ManageUsers.clear")}
         </button>
       </div>
       
@@ -192,17 +193,17 @@ export default function ManageUsers() {
       {loading && (
         <div className="text-center py-4">
           <div className="spinner-border text-primary" role="status">
-            <span className="visually-hidden">Loading users...</span>
+            <span className="visually-hidden">{t("panel.ManageUsers.loadingUsers")}</span>
           </div>
-          <p className="text-muted mt-2">Loading users...</p>
+          <p className="text-muted mt-2">{t("panel.ManageUsers.loadingUsers")}</p>
         </div>
       )}
       
       {/* Sin resultados */}
       {!loading && users.length === 0 && !error && (
         <div className="text-center py-4">
-          <p className="text-muted">No users found.</p>
-          {q && <p className="text-muted">Try adjusting your search terms.</p>}
+          <p className="text-muted">{t("panel.ManageUsers.noUsersFound")}</p>
+          {q && <p className="text-muted">{t("panel.ManageUsers.tryAdjustingYourSearchTerms")}</p>}
         </div>
       )}
       
@@ -212,12 +213,12 @@ export default function ManageUsers() {
           <table className="table table-striped align-middle">
             <thead className="table-light">
               <tr>
-                <th>Display Name</th>
-                <th>Email</th>
-                <th>Role</th>
-                <th>Status</th>
-                <th>First / Last Name</th>
-                <th>Actions</th>
+                <th>{t("panel.ManageUsers.displayName")}</th>
+                <th>{t("panel.ManageUsers.email")}</th>
+                <th>{t("panel.ManageUsers.role")}</th>
+                <th>{t("panel.ManageUsers.status")}</th>
+                <th>{t("panel.ManageUsers.firstLastName")}</th>
+                <th>{t("panel.ManageUsers.actions")}</th>
               </tr>
             </thead>
             <tbody>
@@ -232,12 +233,12 @@ export default function ManageUsers() {
                       u.role === "admin" ? "bg-danger" : 
                       u.role === "guide" ? "bg-warning" : "bg-secondary"
                     }`}>
-                      {normalizeRole(u.role)}
+                      {t("panel.roles")?.[u.role] || u.role}
                     </span>
                   </td>
                   <td>
                     <span className={`badge ${u.is_active ? "bg-success" : "bg-danger"}`}>
-                      {u.is_active ? "Active" : "Inactive"}
+                      {u.is_active ? t("panel.ManageUsers.active") : t("panel.ManageUsers.inactive")}
                     </span>
                   </td>
                   <td>
@@ -252,25 +253,25 @@ export default function ManageUsers() {
                           value={u.role}
                           onChange={(e) => handleAssignRole(u.id, e.target.value)}
                           disabled={refreshing}
-                          title="Change user role"
+                          title={t("panel.ManageUsers.changeUserRole")}
                         >
-                          <option value="client">Traveler</option>
-                          <option value="guide">Guide</option>
-                          <option value="admin">Admin</option>
+                          <option value="client">{t("panel.ManageUsers.traveler")}</option>
+                          <option value="guide">{t("panel.ManageUsers.guide")}</option>
+                          <option value="admin">{t("panel.ManageUsers.admin")}</option>
                         </select>
 
                         <button
                           className={`btn btn-sm ${u.is_active ? "btn-outline-warning" : "btn-outline-success"}`}
                           onClick={() => handleToggleActive(u.id, u.is_active)}
                           disabled={refreshing}
-                          title={u.is_active ? "Deactivate user" : "Activate user"}
+                          title={u.is_active ? t("panel.ManageUsers.deactivateUser") : t("panel.ManageUsers.activateUser")}
                         >
                           {refreshing ? (
                             <span className="spinner-border spinner-border-sm" role="status"></span>
                           ) : u.is_active ? (
-                            "Deactivate"
+                            t("panel.ManageUsers.deactivate")
                           ) : (
-                            "Activate"
+                            t("panel.ManageUsers.activate")
                           )}
                         </button>
                       </div>
@@ -283,18 +284,18 @@ export default function ManageUsers() {
                         className="btn btn-sm btn-outline-danger"
                         onClick={() => handleRemoveFromCompany(u)}
                         disabled={refreshing}
-                        title="Remove from company"
+                        title={t("panel.ManageUsers.removeFromCompany")}
                       >
                         {refreshing ? (
                           <span className="spinner-border spinner-border-sm" role="status"></span>
                         ) : (
-                          "Remove from company"
+                          t("panel.ManageUsers.removeFromCompany")
                         )}
                       </button>
                     )}
 
                     {!canManage && (
-                      <span className="text-muted">View only</span>
+                      <span className="text-muted">{t("panel.ManageUsers.viewOnly")}</span>
                     )}
                   </td>
                 </tr>

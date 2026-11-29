@@ -3,8 +3,10 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { api } from "../lib/api";
+import { useI18n } from "../i18n/I18nContext";
 
 export default function MyCompanies() {
+  const { t } = useI18n();
   const { token, user } = useAuth();
   const navigate = useNavigate();
   const [companies, setCompanies] = useState([]);
@@ -33,7 +35,7 @@ export default function MyCompanies() {
       <div className="container py-4">
         <div className="text-center">
           <div className="spinner-border" role="status">
-            <span className="visually-hidden">Loading...</span>
+            <span className="visually-hidden">{t("panel.MyCompanies.loading")}</span>
           </div>
         </div>
       </div>
@@ -43,13 +45,13 @@ export default function MyCompanies() {
   return (
     <div className="container py-4">
       <div className="d-flex justify-content-between align-items-center mb-4">
-        <h2 className="text-h2 mb-0">My Companies</h2>
+        <h2 className="text-h2 mb-0">{t("panel.MyCompanies.myCompanies")}</h2>
         {user?.role === "guide" && (
           <button
             className="btn btn-primary"
             onClick={() => navigate(`/main/${encodeURIComponent(user.email)}/create-company`)}
           >
-            + Create Company
+            + {t("panel.MyCompanies.createCompany")}
           </button>
         )}
       </div>
@@ -59,13 +61,13 @@ export default function MyCompanies() {
       {companies.length === 0 ? (
         <div className="card shadow-card">
           <div className="card-body text-center py-5">
-            <p className="text-muted mb-3">You are not a member of any companies yet.</p>
+            <p className="text-muted mb-3">{t("panel.MyCompanies.youAreNotAMember")}</p>
             {user?.role === "guide" && (
               <button
                 className="btn btn-primary"
                 onClick={() => navigate(`/main/${encodeURIComponent(user.email)}/create-company`)}
               >
-                Create Your First Company
+                {t("panel.MyCompanies.createYourFirstCompany")}
               </button>
             )}
           </div>
@@ -78,7 +80,7 @@ export default function MyCompanies() {
                 <div className="card-body">
                   <h5 className="card-title">{company.name}</h5>
                   <p className="card-text text-muted small">
-                    {company.description || "No description"}
+                    {company.description || t("panel.MyCompanies.noDescription")}
                   </p>
                   
                   <div className="d-flex justify-content-between align-items-center mt-3">
@@ -97,7 +99,7 @@ export default function MyCompanies() {
                       navigate(`/main/${encodeURIComponent(user.email)}/company/${company.id}`)
                     }
                   >
-                    View Dashboard
+                    {t("panel.MyCompanies.viewDashboard")}
                   </button>
                 </div>
               </div>

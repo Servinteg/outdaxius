@@ -7,11 +7,12 @@ import InviteGuideModal from "../components/InviteGuideModal";
 import CompanyPaymentSettings from "../components/CompanyPaymentSettings";
 import { useToast } from "../context/ToastContext";
 import { api } from "../lib/api";
+import { useI18n } from "../i18n/I18nContext";
 
 // Cascading hierarchy, lower number = more power (see app/core/permissions.py).
-const ROLE_LEVEL_LABELS = { 1: "Master guide", 2: "Planner", 3: "Coordinator", 4: "Field guide" };
 
 export default function CompanyDashboard() {
+  const { t } = useI18n();
   const { companyId } = useParams();
   const navigate = useNavigate();
   const { user, token } = useAuth();
@@ -100,7 +101,7 @@ export default function CompanyDashboard() {
     e.preventDefault();
     setTeamsError("");
     if (!newTeamName.trim()) {
-      setTeamsError("Team name is required");
+      setTeamsError(t("panel.CompanyDashboard.teamNameRequired"));
       return;
     }
     setCreatingTeam(true);
@@ -141,7 +142,7 @@ export default function CompanyDashboard() {
   };
 
   const handleRemoveMember = async (memberId) => {
-    if (!window.confirm("Remove this member from the team?")) return;
+    if (!window.confirm(t("panel.CompanyDashboard.removeThisMemberFromThe"))) return;
     
     try {
       await api.delete(`/companies/${companyId}/teams/${selectedTeam.id}/members/${memberId}`);
@@ -163,7 +164,7 @@ export default function CompanyDashboard() {
         offered_level: Number(inviteExternalLevel),
         message: inviteExternalMessage.trim() || null,
       });
-      toast.success(`Invitation sent to ${inviteExternalEmail.trim()}`);
+      toast.success(t("panel.CompanyDashboard.invitationSentTo", { email: inviteExternalEmail.trim() }));
       setShowInviteExternalModal(false);
       setInviteExternalEmail("");
       setInviteExternalLevel(4);
@@ -202,7 +203,7 @@ export default function CompanyDashboard() {
   };
 
   const handleRemoveCompanyMember = async (userId) => {
-    if (!window.confirm("Are you sure you want to remove this member?")) return;
+    if (!window.confirm(t("panel.CompanyDashboard.areYouSureYouWant"))) return;
     try {
       await removeMember(userId);
       setActionError("");
@@ -224,7 +225,7 @@ export default function CompanyDashboard() {
       <div className="container py-4">
         <div className="text-center">
           <div className="spinner-border" role="status">
-            <span className="visually-hidden">Loading...</span>
+            <span className="visually-hidden">{t("panel.CompanyDashboard.loading")}</span>
           </div>
         </div>
       </div>
@@ -254,7 +255,7 @@ export default function CompanyDashboard() {
                 className="btn btn-outline-primary"
                 onClick={() => navigate(`/main/${user.email}/company/${companyId}/edit`)}
               >
-                Edit Company
+                {t("panel.CompanyDashboard.editCompany")}
               </button>
             )}
           </div>
@@ -262,27 +263,27 @@ export default function CompanyDashboard() {
           {/* License Info */}
           {license && (
             <div className="mt-3 p-3 bg-light rounded">
-              <h6 className="fw-semibold mb-2">License Information</h6>
+              <h6 className="fw-semibold mb-2">{t("panel.CompanyDashboard.licenseInformation")}</h6>
               <div className="row g-3">
                 <div className="col-md-3">
-                  <div className="small text-muted">Tier</div>
+                  <div className="small text-muted">{t("panel.CompanyDashboard.tier")}</div>
                   <div className="fw-semibold text-capitalize">{license.tier}</div>
                 </div>
                 <div className="col-md-3">
-                  <div className="small text-muted">Guides</div>
+                  <div className="small text-muted">{t("panel.CompanyDashboard.guides")}</div>
                   <div className="fw-semibold">
                     {license.current_guides} / {license.max_guides || '∞'}
                   </div>
                 </div>
                 <div className="col-md-3">
-                  <div className="small text-muted">Status</div>
+                  <div className="small text-muted">{t("panel.CompanyDashboard.status")}</div>
                   <div className={`badge ${license.can_add_guides ? 'bg-success' : 'bg-warning'}`}>
                     {license.can_add_guides ? 'Can Add Guides' : 'Limit Reached'}
                   </div>
                 </div>
                 {license.expires_at && (
                   <div className="col-md-3">
-                    <div className="small text-muted">Expires</div>
+                    <div className="small text-muted">{t("panel.CompanyDashboard.expires")}</div>
                     <div className="fw-semibold">
                       {new Date(license.expires_at).toLocaleDateString()}
                     </div>
@@ -303,46 +304,46 @@ export default function CompanyDashboard() {
                   <table className="table">
                     <thead>
                       <tr>
-                        <th>Metric</th>
-                        <th>Usage</th>
-                        <th>Limit</th>
+                        <th>{t("panel.CompanyDashboard.metric")}</th>
+                        <th>{t("panel.CompanyDashboard.usage")}</th>
+                        <th>{t("panel.CompanyDashboard.limit")}</th>
                       </tr>
                     </thead>
                     <tbody>
                       <tr>
-                        <td>Guides</td>
+                        <td>{t("panel.CompanyDashboard.guides")}</td>
                         <td>{license?.current_guides ?? "-"}</td>
                         <td>{limitsData.limits.guides_max ?? "∞"}</td>
                       </tr>
                       <tr>
-                        <td>Total activities (historical)</td>
+                        <td>{t("panel.CompanyDashboard.totalActivitiesHistorical")}</td>
                         <td>{limitsData.usage_historical.activities}</td>
                         <td>{limitsData.limits.max_activities ?? "∞"}</td>
                       </tr>
                       <tr>
-                        <td>Total programs (historical)</td>
+                        <td>{t("panel.CompanyDashboard.totalProgramsHistorical")}</td>
                         <td>{limitsData.usage_historical.programs}</td>
                         <td>{limitsData.limits.max_programs ?? "∞"}</td>
                       </tr>
                       <tr>
-                        <td>Total schedules (historical)</td>
+                        <td>{t("panel.CompanyDashboard.totalSchedulesHistorical")}</td>
                         <td>{limitsData.usage_historical.schedules_total}</td>
                         <td>{limitsData.limits.max_schedules_total ?? "∞"}</td>
                       </tr>
                       <tr>
-                        <td>Monthly bookings (current month)</td>
+                        <td>{t("panel.CompanyDashboard.monthlyBookingsCurrentMonth")}</td>
                         <td>{limitsData.usage_current_month.bookings}</td>
                         <td>{limitsData.limits.max_monthly_bookings ?? "∞"}</td>
                       </tr>
                       <tr>
-                        <td>Monthly participants (current month)</td>
+                        <td>{t("panel.CompanyDashboard.monthlyParticipantsCurrentMonth")}</td>
                         <td>{limitsData.usage_current_month.participants}</td>
                         <td>{limitsData.limits.max_monthly_participants ?? "∞"}</td>
                       </tr>
                     </tbody>
                   </table>
                 </div>
-                <small className="text-muted">Historical usage includes ex-members (no is_active filter).</small>
+                <small className="text-muted">{t("panel.CompanyDashboard.historicalUsageIncludesExMembers")}</small>
               </div>
             </div>
           )}
@@ -357,7 +358,7 @@ export default function CompanyDashboard() {
       {/* Teams Section */}
       <div className="card shadow-card mb-4">
         <div className="card-body">
-          <h4 className="mb-3">Teams</h4>
+          <h4 className="mb-3">{t("panel.CompanyDashboard.teams")}</h4>
           
           {isAdmin && (
             <form onSubmit={handleCreateTeam} className="mb-3">
@@ -367,7 +368,7 @@ export default function CompanyDashboard() {
                     className="form-control"
                     value={newTeamName}
                     onChange={e => setNewTeamName(e.target.value)}
-                    placeholder="Team name *"
+                    placeholder={t("panel.CompanyDashboard.teamName")}
                     disabled={creatingTeam}
                   />
                 </div>
@@ -376,13 +377,13 @@ export default function CompanyDashboard() {
                     className="form-control"
                     value={newTeamDescription}
                     onChange={e => setNewTeamDescription(e.target.value)}
-                    placeholder="Description (optional)"
+                    placeholder={t("panel.CompanyDashboard.descriptionOptional")}
                     disabled={creatingTeam}
                   />
                 </div>
                 <div className="col-md-3">
                   <button type="submit" className="btn btn-primary w-100" disabled={creatingTeam}>
-                    {creatingTeam ? "Creating..." : "Create Team"}
+                    {creatingTeam ? t("panel.CompanyDashboard.creating") : t("panel.CompanyDashboard.createTeam")}
                   </button>
                 </div>
               </div>
@@ -395,7 +396,7 @@ export default function CompanyDashboard() {
             <div className="col-md-4">
               <div className="list-group">
                 {teams.length === 0 && (
-                  <div className="list-group-item">No teams created yet</div>
+                  <div className="list-group-item">{t("panel.CompanyDashboard.noTeamsCreatedYet")}</div>
                 )}
                 {teams.map(team => (
                   <button
@@ -432,14 +433,14 @@ export default function CompanyDashboard() {
                           className="btn btn-sm btn-outline-primary"
                           onClick={() => setShowInviteExternalModal(true)}
                         >
-                          + Invite External Guide
+                          + {t("panel.CompanyDashboard.inviteExternalGuide")}
                         </button>
                         <button
                           className="btn btn-sm btn-primary"
                           onClick={() => setShowAddMemberModal(true)}
                           disabled={availableGuides.length === 0}
                         >
-                          + Add Member
+                          + {t("panel.CompanyDashboard.addMember")}
                         </button>
                       </div>
                     )}
@@ -450,16 +451,16 @@ export default function CompanyDashboard() {
                       <div className="spinner-border spinner-border-sm" role="status"></div>
                     </div>
                   ) : teamMembers.length === 0 ? (
-                    <p className="text-muted">No members in this team yet</p>
+                    <p className="text-muted">{t("panel.CompanyDashboard.noMembersInThisTeam")}</p>
                   ) : (
                     <div className="table-responsive">
                       <table className="table table-hover">
                         <thead>
                           <tr>
-                            <th>Name</th>
-                            <th>Email</th>
-                            <th>Role</th>
-                            {isAdmin && <th>Actions</th>}
+                            <th>{t("panel.CompanyDashboard.name")}</th>
+                            <th>{t("panel.CompanyDashboard.email")}</th>
+                            <th>{t("panel.CompanyDashboard.role")}</th>
+                            {isAdmin && <th>{t("panel.CompanyDashboard.actions")}</th>}
                           </tr>
                         </thead>
                         <tbody>
@@ -474,13 +475,13 @@ export default function CompanyDashboard() {
                                     value={member.role_level}
                                     onChange={(e) => handleRoleChange(member.id, e.target.value)}
 >
-<option value={1}>{ROLE_LEVEL_LABELS[1]}</option>
-<option value={2}>{ROLE_LEVEL_LABELS[2]}</option>
-<option value={3}>{ROLE_LEVEL_LABELS[3]}</option>
-<option value={4}>{ROLE_LEVEL_LABELS[4]}</option>
+<option value={1}>{t("panel.roleLevels.1")}</option>
+<option value={2}>{t("panel.roleLevels.2")}</option>
+<option value={3}>{t("panel.roleLevels.3")}</option>
+<option value={4}>{t("panel.roleLevels.4")}</option>
 </select>
 ) : (
-<span className="badge bg-secondary">{ROLE_LEVEL_LABELS[member.role_level] || member.role_level}</span>
+<span className="badge bg-secondary">{t("panel.roleLevels")?.[member.role_level] || member.role_level}</span>
 )}
 </td>
 {isAdmin && (
@@ -489,7 +490,7 @@ export default function CompanyDashboard() {
 className="btn btn-sm btn-outline-danger"
 onClick={() => handleRemoveMember(member.id)}
 >
-Remove
+{t("panel.CompanyDashboard.remove")}
 </button>
 </td>
 )}
@@ -502,7 +503,7 @@ Remove
 </>
 ) : (
 <div className="text-center text-muted py-5">
-Select a team to view members
+{t("panel.CompanyDashboard.selectATeamToView")}
 </div>
 )}
 </div>
@@ -515,7 +516,7 @@ Select a team to view members
       <h5 className="mb-0">Company Members ({members.length})</h5>
       {isAdmin && license?.can_add_guides && (
         <button className="btn btn-primary btn-sm" onClick={() => setShowInviteModal(true)}>
-          + Invite Guide
+          + {t("panel.CompanyDashboard.inviteGuide")}
         </button>
       )}
     </div>
@@ -524,10 +525,10 @@ Select a team to view members
         <table className="table table-hover">
           <thead>
             <tr>
-              <th>User</th>
-              <th>Position</th>
-              <th>Admin</th>
-              {isAdmin && <th>Actions</th>}
+              <th>{t("panel.CompanyDashboard.user")}</th>
+              <th>{t("panel.CompanyDashboard.position")}</th>
+              <th>{t("panel.CompanyDashboard.admin")}</th>
+              {isAdmin && <th>{t("panel.CompanyDashboard.actions")}</th>}
             </tr>
           </thead>
           <tbody>
@@ -537,9 +538,9 @@ Select a team to view members
                 <td>{m.position}</td>
                 <td>
                   {m.is_admin ? (
-                    <span className="badge bg-primary">Admin</span>
+                    <span className="badge bg-primary">{t("panel.CompanyDashboard.admin")}</span>
                   ) : (
-                    <span className="badge bg-secondary">Member</span>
+                    <span className="badge bg-secondary">{t("panel.CompanyDashboard.member")}</span>
                   )}
                 </td>
                 {isAdmin && (
@@ -549,7 +550,7 @@ Select a team to view members
                         className="btn btn-danger btn-sm"
                         onClick={() => handleRemoveCompanyMember(m.userid)}
                       >
-                        Remove
+                        {t("panel.CompanyDashboard.remove")}
                       </button>
                     )}
                   </td>
@@ -566,17 +567,17 @@ Select a team to view members
   {isAdmin && invitations.length > 0 && (
     <div className="card shadow-card">
       <div className="card-header">
-        <h5 className="mb-0">Pending Invitations</h5>
+        <h5 className="mb-0">{t("panel.CompanyDashboard.pendingInvitations")}</h5>
       </div>
       <div className="card-body">
         <div className="table-responsive">
           <table className="table table-hover">
             <thead>
               <tr>
-                <th>Email</th>
-                <th>Status</th>
-                <th>Created</th>
-                <th>Expires</th>
+                <th>{t("panel.CompanyDashboard.email")}</th>
+                <th>{t("panel.CompanyDashboard.status")}</th>
+                <th>{t("panel.CompanyDashboard.created")}</th>
+                <th>{t("panel.CompanyDashboard.expires")}</th>
               </tr>
             </thead>
             <tbody>
@@ -585,7 +586,7 @@ Select a team to view members
                 .map((inv) => (
                   <tr key={inv.id}>
                     <td>{inv.invited_email}</td>
-                    <td><span className="badge bg-warning">Pending</span></td>
+                    <td><span className="badge bg-warning">{t("panel.CompanyDashboard.pending")}</span></td>
                     <td>{new Date(inv.created_at).toLocaleDateString()}</td>
                     <td>{new Date(inv.expires_at).toLocaleDateString()}</td>
                   </tr>
@@ -626,7 +627,7 @@ Select a team to view members
             value={selectedMemberToAdd}
             onChange={(e) => setSelectedMemberToAdd(e.target.value)}
           >
-            <option value="">Select a guide...</option>
+            <option value="">{t("panel.CompanyDashboard.selectAGuide")}</option>
             {availableGuides.map(guide => (
               <option key={guide.userid} value={guide.userid}>
                 {/* 🔥 CAMBIO: Mostrar display_name en el dropdown */}
@@ -641,20 +642,20 @@ Select a team to view members
           </select>
           {availableGuides.length === 0 && (
             <div className="alert alert-info mt-2">
-              All company guides are already in this team
+              {t("panel.CompanyDashboard.allCompanyGuidesAreAlready")}
             </div>
           )}
         </div>
         <div className="modal-footer">
           <button className="btn btn-secondary" onClick={() => setShowAddMemberModal(false)}>
-            Cancel
+            {t("panel.CompanyDashboard.cancel")}
           </button>
           <button
             className="btn btn-primary"
             onClick={handleAddMember}
             disabled={!selectedMemberToAdd}
           >
-            Add Member
+            {t("panel.CompanyDashboard.addMember")}
           </button>
         </div>
       </div>
@@ -673,34 +674,33 @@ Select a team to view members
         </div>
         <div className="modal-body">
           <p className="text-muted small">
-            Invites a guide who isn't a company member yet directly onto this team. They'll see it
-            under "Team Membership" once they sign in.
+            {t("panel.CompanyDashboard.inviteExternalHelp")}
           </p>
           <div className="mb-2">
-            <label className="form-label small">Guide email *</label>
+            <label className="form-label small">{t("panel.CompanyDashboard.guideEmail")}</label>
             <input
               type="email"
               className="form-control"
               value={inviteExternalEmail}
               onChange={(e) => setInviteExternalEmail(e.target.value)}
-              placeholder="guide@example.com"
+              placeholder={t("panel.CompanyDashboard.guideExampleCom")}
             />
           </div>
           <div className="mb-2">
-            <label className="form-label small">Role level</label>
+            <label className="form-label small">{t("panel.CompanyDashboard.roleLevel")}</label>
             <select
               className="form-select"
               value={inviteExternalLevel}
               onChange={(e) => setInviteExternalLevel(e.target.value)}
             >
-              <option value={1}>{ROLE_LEVEL_LABELS[1]}</option>
-              <option value={2}>{ROLE_LEVEL_LABELS[2]}</option>
-              <option value={3}>{ROLE_LEVEL_LABELS[3]}</option>
-              <option value={4}>{ROLE_LEVEL_LABELS[4]}</option>
+              <option value={1}>{t("panel.roleLevels.1")}</option>
+              <option value={2}>{t("panel.roleLevels.2")}</option>
+              <option value={3}>{t("panel.roleLevels.3")}</option>
+              <option value={4}>{t("panel.roleLevels.4")}</option>
             </select>
           </div>
           <div className="mb-2">
-            <label className="form-label small">Message (optional)</label>
+            <label className="form-label small">{t("panel.CompanyDashboard.messageOptional")}</label>
             <textarea
               className="form-control"
               rows={2}
@@ -711,14 +711,14 @@ Select a team to view members
         </div>
         <div className="modal-footer">
           <button className="btn btn-secondary" onClick={() => setShowInviteExternalModal(false)}>
-            Cancel
+            {t("panel.CompanyDashboard.cancel")}
           </button>
           <button
             className="btn btn-primary"
             onClick={handleInviteExternal}
             disabled={invitingExternal || !inviteExternalEmail.trim()}
           >
-            {invitingExternal ? "Sending…" : "Send Invitation"}
+            {invitingExternal ? t("panel.CompanyDashboard.sending") : t("panel.CompanyDashboard.sendInvitation")}
           </button>
         </div>
       </div>

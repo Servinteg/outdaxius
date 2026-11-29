@@ -2,8 +2,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { useAuth } from "../context/AuthContext";
 import { api } from "../lib/api";
+import { useI18n } from "../i18n/I18nContext";
 
 export default function ProfileEditor() {
+  const { t } = useI18n();
   const { token, user: sessionUser, refreshMe } = useAuth();
   const [me, setMe] = useState(null);
   const [companyInfo, setCompanyInfo] = useState(null);
@@ -136,7 +138,7 @@ export default function ProfileEditor() {
     }
   };
 
-  if (!me) return <div className="p-4">Loading...</div>;
+  if (!me) return <div className="p-4">{t("panel.ProfileEditor.loading")}</div>;
 
   return (
     <div className="container-fluid py-4">
@@ -145,11 +147,11 @@ export default function ProfileEditor() {
           <div className="card shadow-card rounded-xl2">
             <div className="card-body">
               <div className="d-flex justify-content-between align-items-center mb-4">
-                <h2 className="text-h2 mb-0">Profile Settings</h2>
+                <h2 className="text-h2 mb-0">{t("panel.ProfileEditor.profileSettings")}</h2>
                 <div className="d-flex gap-2 align-items-center">
                   {saveSuccess && (
                     <div className="alert alert-success mb-0 py-2 px-3">
-                      ✓ Changes saved successfully
+                      {t("panel.ProfileEditor.changesSavedSuccessfully")}
                     </div>
                   )}
                   <button
@@ -157,7 +159,7 @@ export default function ProfileEditor() {
                     onClick={handleSave}
                     disabled={saving || !hasChanges}
                   >
-                    {saving ? "Saving..." : hasChanges ? "Save Changes" : "Saved"}
+                    {saving ? "Saving..." : hasChanges ? t("panel.ProfileEditor.saveChanges") : t("panel.ProfileEditor.saved")}
                   </button>
                 </div>
               </div>
@@ -170,16 +172,16 @@ export default function ProfileEditor() {
                   <div className="d-flex justify-content-between align-items-start">
                     <div>
                       <h6 className="fw-bold mb-1">
-                        {companyInfo.type === "company_member" ? "Company Member" : "Independent Guide"}
+                        {companyInfo.type === "company_member" ? t("panel.ProfileEditor.companyMember") : t("panel.ProfileEditor.independentGuide")}
                       </h6>
                       {companyInfo.type === "company_member" ? (
                         <div>
-                          <div><strong>Company:</strong> {companyInfo.company_name}</div>
-                          <div><strong>Position:</strong> {companyInfo.position}</div>
-                          {companyInfo.is_admin && <span className="badge bg-primary">Admin</span>}
+                          <div><strong>{t("panel.ProfileEditor.company")}</strong> {companyInfo.company_name}</div>
+                          <div><strong>{t("panel.ProfileEditor.position")}</strong> {companyInfo.position}</div>
+                          {companyInfo.is_admin && <span className="badge bg-primary">{t("panel.ProfileEditor.admin")}</span>}
                         </div>
                       ) : (
-                        <div>Operating as independent guide</div>
+                        <div>{t("panel.ProfileEditor.operatingAsIndependentGuide")}</div>
                       )}
                     </div>
                     {companyInfo.type === "company_member" && (
@@ -187,7 +189,7 @@ export default function ProfileEditor() {
                         className="btn btn-sm btn-outline-primary"
                         onClick={() => window.location.href = `/main/${sessionUser.email}/companies`}
                       >
-                        Manage Company
+                        {t("panel.ProfileEditor.manageCompany")}
                       </button>
                     )}
                   </div>
@@ -201,7 +203,7 @@ export default function ProfileEditor() {
                     className={`nav-link ${tab === "basic" ? "active" : ""}`}
                     onClick={() => setTab("basic")}
                   >
-                    Basic Info
+                    {t("panel.ProfileEditor.basicInfo")}
                   </button>
                 </li>
                 {(roleBucket === "guide" || roleBucket === "enterprise_guide") && (
@@ -210,7 +212,7 @@ export default function ProfileEditor() {
                       className={`nav-link ${tab === "fiscal" ? "active" : ""}`}
                       onClick={() => setTab("fiscal")}
                     >
-                      Fiscal Data
+                      {t("panel.ProfileEditor.fiscalData")}
                     </button>
                   </li>
                 )}
@@ -220,7 +222,7 @@ export default function ProfileEditor() {
               {tab === "basic" && (
                 <div className="row g-3">
                   <div className="col-12 col-md-6">
-                    <label className="form-label">Display Name</label>
+                    <label className="form-label">{t("panel.ProfileEditor.displayName")}</label>
                     <input
                       className="form-control"
                       value={me.display_name || ""}
@@ -228,11 +230,11 @@ export default function ProfileEditor() {
                     />
                   </div>
                   <div className="col-12 col-md-6">
-                    <label className="form-label">Email</label>
+                    <label className="form-label">{t("panel.ProfileEditor.email")}</label>
                     <input className="form-control" value={me.email || ""} disabled />
                   </div>
                   <div className="col-12 col-md-6">
-                    <label className="form-label">First Name</label>
+                    <label className="form-label">{t("panel.ProfileEditor.firstName")}</label>
                     <input
                       className="form-control"
                       value={me.first_name || ""}
@@ -240,7 +242,7 @@ export default function ProfileEditor() {
                     />
                   </div>
                   <div className="col-12 col-md-6">
-                    <label className="form-label">Last Name</label>
+                    <label className="form-label">{t("panel.ProfileEditor.lastName")}</label>
                     <input
                       className="form-control"
                       value={me.last_name || ""}
@@ -248,7 +250,7 @@ export default function ProfileEditor() {
                     />
                   </div>
                   <div className="col-12 col-md-6">
-                    <label className="form-label">Phone</label>
+                    <label className="form-label">{t("panel.ProfileEditor.phone")}</label>
                     <input
                       className="form-control"
                       value={me.phone || ""}
@@ -256,7 +258,7 @@ export default function ProfileEditor() {
                     />
                   </div>
                   <div className="col-12 col-md-6">
-                    <label className="form-label">Birth Date</label>
+                    <label className="form-label">{t("panel.ProfileEditor.birthDate")}</label>
                     <input
                       type="date"
                       className="form-control"
@@ -271,20 +273,19 @@ export default function ProfileEditor() {
               {tab === "fiscal" && (
                 <div className="row g-3">
                   <div className="col-12">
-                    <h5 className="fw-semibold mb-3">Bank Account Information</h5>
+                    <h5 className="fw-semibold mb-3">{t("panel.ProfileEditor.bankAccountInformation")}</h5>
                     <div className="alert alert-info">
                       <small>
-                        <strong>Required for payments:</strong> Please provide your bank account details 
-                        where you wish to receive payments for bookings. All information is encrypted and secure.
+                        <strong>{t("panel.ProfileEditor.requiredForPayments")}</strong> {t("panel.ProfileEditor.pleaseProvideYourBankAccount")}
                       </small>
                     </div>
                   </div>
 
                   <div className="col-12 col-md-6">
-                    <label className="form-label">Bank Name *</label>
+                    <label className="form-label">{t("panel.ProfileEditor.bankName")}</label>
                     <input
                       className="form-control"
-                      placeholder="e.g., Bank of America"
+                      placeholder={t("panel.ProfileEditor.eGBankOfAmerica")}
                       value={me.fiscal_data?.financial_information?.bank_account?.bank_name || ""}
                       onChange={(e) =>
                         setFiscalPath(
@@ -296,10 +297,10 @@ export default function ProfileEditor() {
                   </div>
 
                   <div className="col-12 col-md-6">
-                    <label className="form-label">Account Holder Name *</label>
+                    <label className="form-label">{t("panel.ProfileEditor.accountHolderName")}</label>
                     <input
                       className="form-control"
-                      placeholder="Full name as appears on account"
+                      placeholder={t("panel.ProfileEditor.fullNameAsAppearsOn")}
                       value={me.fiscal_data?.financial_information?.bank_account?.account_holder || ""}
                       onChange={(e) =>
                         setFiscalPath(
@@ -311,7 +312,7 @@ export default function ProfileEditor() {
                   </div>
 
                   <div className="col-12 col-md-6">
-                    <label className="form-label">Account Number *</label>
+                    <label className="form-label">{t("panel.ProfileEditor.accountNumber")}</label>
                     <input
                       className="form-control"
                       type="password"
@@ -327,7 +328,7 @@ export default function ProfileEditor() {
                   </div>
 
                   <div className="col-12 col-md-6">
-                    <label className="form-label">Account Type</label>
+                    <label className="form-label">{t("panel.ProfileEditor.accountType")}</label>
                     <select
                       className="form-select"
                       value={me.fiscal_data?.financial_information?.bank_account?.account_type || ""}
@@ -338,17 +339,17 @@ export default function ProfileEditor() {
                         )
                       }
                     >
-                      <option value="">Select...</option>
-                      <option value="checking">Checking</option>
-                      <option value="savings">Savings</option>
+                      <option value="">{t("panel.ProfileEditor.select")}</option>
+                      <option value="checking">{t("panel.ProfileEditor.checking")}</option>
+                      <option value="savings">{t("panel.ProfileEditor.savings")}</option>
                     </select>
                   </div>
 
                   <div className="col-12 col-md-6">
-                    <label className="form-label">Routing Number (US) / Sort Code (UK)</label>
+                    <label className="form-label">{t("panel.ProfileEditor.routingNumberUsSortCode")}</label>
                     <input
                       className="form-control"
-                      placeholder="9 digits (US) or 6 digits (UK)"
+                      placeholder={t("panel.ProfileEditor.n9DigitsUsOr6")}
                       value={me.fiscal_data?.financial_information?.bank_account?.routing_number || ""}
                       onChange={(e) =>
                         setFiscalPath(
@@ -360,10 +361,10 @@ export default function ProfileEditor() {
                   </div>
 
                   <div className="col-12 col-md-6">
-                    <label className="form-label">SWIFT/BIC Code (International)</label>
+                    <label className="form-label">{t("panel.ProfileEditor.swiftBicCodeInternational")}</label>
                     <input
                       className="form-control"
-                      placeholder="For international transfers"
+                      placeholder={t("panel.ProfileEditor.forInternationalTransfers")}
                       value={me.fiscal_data?.financial_information?.bank_account?.swift_code || ""}
                       onChange={(e) =>
                         setFiscalPath(
@@ -377,10 +378,10 @@ export default function ProfileEditor() {
                   {roleBucket === "enterprise_guide" && (
                     <>
                       <div className="col-12 mt-4">
-                        <h5 className="fw-semibold mb-3">Tax Information</h5>
+                        <h5 className="fw-semibold mb-3">{t("panel.ProfileEditor.taxInformation")}</h5>
                       </div>
                       <div className="col-12 col-md-6">
-                        <label className="form-label">Tax ID</label>
+                        <label className="form-label">{t("panel.ProfileEditor.taxId")}</label>
                         <input
                           className="form-control"
                           value={me.tax_id || ""}
@@ -388,7 +389,7 @@ export default function ProfileEditor() {
                         />
                       </div>
                       <div className="col-12 col-md-6">
-                        <label className="form-label">Primary Identification Number</label>
+                        <label className="form-label">{t("panel.ProfileEditor.primaryIdentificationNumber")}</label>
                         <input
                           className="form-control"
                           value={

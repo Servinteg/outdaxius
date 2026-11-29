@@ -176,7 +176,7 @@ const runSearch = async ({ query }) => {
               className="btn btn-primary ms-auto"
               type="button"
             >
-              + New Activity
+              + {t("catalog.newActivity")}
             </button>
           )}
         </div>

@@ -388,7 +388,7 @@ export default function ViewActivityModal({
                         type="button"
                         onClick={addPassenger}
                       >
-                        + Add passenger
+                        + {t("view.addPassenger")}
                       </button>
                       <button
                         className="btn btn-success"

@@ -423,7 +423,7 @@ export default function ViewProgramModal({ program, onClose }) {
 
                 <div className="d-flex gap-2">
                   <button className="btn btn-light" type="button" onClick={addPassenger}>
-                    + Add passenger
+                    + {t("view.addPassenger")}
                   </button>
                   <button
                     className="btn btn-success"

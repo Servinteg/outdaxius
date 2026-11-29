@@ -4,8 +4,10 @@ import { useAuth } from "../context/AuthContext";
 import { useToast } from "../context/ToastContext";
 import { useNavigate } from "react-router-dom";
 import { api } from "../lib/api";
+import { useI18n } from "../i18n/I18nContext";
 
 export default function CreateCompany() {
+  const { t } = useI18n();
   const { user } = useAuth();
   const toast = useToast();
   const navigate = useNavigate();
@@ -37,17 +39,17 @@ export default function CreateCompany() {
 
     // Validation
     if (!form.name || !form.legal_name || !form.entity_type) {
-      setError("Name, legal name, and entity type are required");
+      setError(t("panel.CreateCompany.nameLegalNameAndEntity"));
       setSubmitting(false);
       return;
     }
 
     try {
       const company = await api.post("/companies", form);
-      toast.success("Company created successfully!");
+      toast.success(t("panel.CreateCompany.companyCreatedSuccessfully"));
       navigate(`/main/${encodeURIComponent(user.email)}/company/${company.id}`);
     } catch (err) {
-      setError(err.message || "Failed to create company");
+      setError(err.message || t("panel.CreateCompany.failedToCreateCompany"));
     } finally {
       setSubmitting(false);
     }
@@ -57,10 +59,9 @@ export default function CreateCompany() {
     <div className="container py-4">
       <div className="card shadow-card rounded-xl2">
         <div className="card-body">
-          <h2 className="text-h2 mb-4">Create Company</h2>
+          <h2 className="text-h2 mb-4">{t("panel.CreateCompany.createCompany")}</h2>
           <p className="text-muted mb-4">
-            Register your tourism company to manage guides and activities.
-            Free tier includes up to 5 guides.
+            {t("panel.CreateCompany.registerYourTourismCompanyTo")}
           </p>
 
           {error && <div className="alert alert-danger">{error}</div>}
@@ -69,11 +70,11 @@ export default function CreateCompany() {
             <div className="row g-3">
               {/* Basic Information */}
               <div className="col-12">
-                <h5 className="fw-semibold">Basic Information</h5>
+                <h5 className="fw-semibold">{t("panel.CreateCompany.basicInformation")}</h5>
               </div>
 
               <div className="col-md-6">
-                <label className="form-label">Company Name *</label>
+                <label className="form-label">{t("panel.CreateCompany.companyName")}</label>
                 <input
                   className="form-control"
                   value={form.name}
@@ -83,7 +84,7 @@ export default function CreateCompany() {
               </div>
 
               <div className="col-md-6">
-                <label className="form-label">Legal Name *</label>
+                <label className="form-label">{t("panel.CreateCompany.legalName")}</label>
                 <input
                   className="form-control"
                   value={form.legal_name}
@@ -93,7 +94,7 @@ export default function CreateCompany() {
               </div>
 
               <div className="col-md-6">
-                <label className="form-label">Trade Name</label>
+                <label className="form-label">{t("panel.CreateCompany.tradeName")}</label>
                 <input
                   className="form-control"
                   value={form.trade_name}
@@ -102,40 +103,40 @@ export default function CreateCompany() {
               </div>
 
               <div className="col-md-6">
-                <label className="form-label">Entity Type *</label>
+                <label className="form-label">{t("panel.CreateCompany.entityType")}</label>
                 <select
                   className="form-select"
                   value={form.entity_type}
                   onChange={(e) => setField("entity_type", e.target.value)}
                   required
                 >
-                  <option value="">Select...</option>
-                  <option value="sole_proprietorship">Sole Proprietorship</option>
-                  <option value="llc">LLC</option>
-                  <option value="corporation">Corporation</option>
-                  <option value="partnership">Partnership</option>
-                  <option value="other">Other</option>
+                  <option value="">{t("panel.CreateCompany.select")}</option>
+                  <option value="sole_proprietorship">{t("panel.CreateCompany.soleProprietorship")}</option>
+                  <option value="llc">{t("panel.CreateCompany.llc")}</option>
+                  <option value="corporation">{t("panel.CreateCompany.corporation")}</option>
+                  <option value="partnership">{t("panel.CreateCompany.partnership")}</option>
+                  <option value="other">{t("panel.CreateCompany.other")}</option>
                 </select>
               </div>
 
               <div className="col-12">
-                <label className="form-label">Description</label>
+                <label className="form-label">{t("panel.CreateCompany.description")}</label>
                 <textarea
                   className="form-control"
                   rows={3}
                   value={form.description}
                   onChange={(e) => setField("description", e.target.value)}
-                  placeholder="Describe your company and services..."
+                  placeholder={t("panel.CreateCompany.describeYourCompanyAndServices")}
                 />
               </div>
 
               {/* Legal Information */}
               <div className="col-12 mt-4">
-                <h5 className="fw-semibold">Legal Information</h5>
+                <h5 className="fw-semibold">{t("panel.CreateCompany.legalInformation")}</h5>
               </div>
 
               <div className="col-md-6">
-                <label className="form-label">Incorporation Date</label>
+                <label className="form-label">{t("panel.CreateCompany.incorporationDate")}</label>
                 <input
                   type="date"
                   className="form-control"
@@ -145,7 +146,7 @@ export default function CreateCompany() {
               </div>
 
               <div className="col-md-6">
-                <label className="form-label">Country *</label>
+                <label className="form-label">{t("panel.CreateCompany.country")}</label>
                 <input
                   className="form-control"
                   value={form.country}
@@ -155,23 +156,23 @@ export default function CreateCompany() {
               </div>
 
               <div className="col-md-6">
-                <label className="form-label">Currency</label>
+                <label className="form-label">{t("panel.CreateCompany.currency")}</label>
                 <select
                   className="form-select"
                   value={form.currency}
                   onChange={(e) => setField("currency", e.target.value)}
                 >
-                  <option value="USD">USD</option>
-                  <option value="EUR">EUR</option>
-                  <option value="GBP">GBP</option>
-                  <option value="CLP">CLP</option>
-                  <option value="ARS">ARS</option>
-                  <option value="BRL">BRL</option>
+                  <option value="USD">{t("panel.CreateCompany.usd")}</option>
+                  <option value="EUR">{t("panel.CreateCompany.eur")}</option>
+                  <option value="GBP">{t("panel.CreateCompany.gbp")}</option>
+                  <option value="CLP">{t("panel.CreateCompany.clp")}</option>
+                  <option value="ARS">{t("panel.CreateCompany.ars")}</option>
+                  <option value="BRL">{t("panel.CreateCompany.brl")}</option>
                 </select>
               </div>
 
               <div className="col-md-6">
-                <label className="form-label">Address *</label>
+                <label className="form-label">{t("panel.CreateCompany.address")}</label>
                 <input
                   className="form-control"
                   value={form.address}
@@ -182,11 +183,11 @@ export default function CreateCompany() {
 
               {/* Legal Representative */}
               <div className="col-12 mt-4">
-                <h5 className="fw-semibold">Legal Representative</h5>
+                <h5 className="fw-semibold">{t("panel.CreateCompany.legalRepresentative")}</h5>
               </div>
 
               <div className="col-md-4">
-                <label className="form-label">Name *</label>
+                <label className="form-label">{t("panel.CreateCompany.name")}</label>
                 <input
                   className="form-control"
                   value={form.legal_representive}
@@ -196,7 +197,7 @@ export default function CreateCompany() {
               </div>
 
               <div className="col-md-4">
-                <label className="form-label">ID/Tax Number *</label>
+                <label className="form-label">{t("panel.CreateCompany.idTaxNumber")}</label>
                 <input
                   className="form-control"
                   value={form.legal_representive_text}
@@ -206,7 +207,7 @@ export default function CreateCompany() {
               </div>
 
               <div className="col-md-4">
-                <label className="form-label">Phone *</label>
+                <label className="form-label">{t("panel.CreateCompany.phone")}</label>
                 <input
                   className="form-control"
                   value={form.legal_representive_phone}
@@ -225,7 +226,7 @@ export default function CreateCompany() {
                     onChange={(e) => setField("is_multinational", e.target.checked)}
                   />
                   <label htmlFor="multinational" className="form-check-label">
-                    Multinational Company
+                    {t("panel.CreateCompany.multinationalCompany")}
                   </label>
                 </div>
               </div>
@@ -238,10 +239,10 @@ export default function CreateCompany() {
                 onClick={() => navigate(-1)}
                 disabled={submitting}
               >
-                Cancel
+                {t("panel.CreateCompany.cancel")}
               </button>
               <button type="submit" className="btn btn-primary" disabled={submitting}>
-                {submitting ? "Creating..." : "Create Company"}
+                {submitting ? t("panel.CreateCompany.creating") : t("panel.CreateCompany.createCompany")}
               </button>
             </div>
           </form>

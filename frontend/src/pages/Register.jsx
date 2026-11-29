@@ -300,7 +300,7 @@ export default function Register() {
               setActiveStep(3);
             }}
           >
-            Independent Guide
+            {t("register.independentGuide")}
           </button>
           <button
             type="button"

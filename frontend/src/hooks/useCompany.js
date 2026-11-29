@@ -2,8 +2,10 @@
 import { useState, useEffect, useCallback } from "react";
 import { useAuth } from "../context/AuthContext";
 import { api } from "../lib/api";
+import { useI18n } from "../i18n/I18nContext";
 
 export function useCompany(companyId) {
+  const { t } = useI18n();
   const { token } = useAuth();
   const [company, setCompany] = useState(null);
   const [license, setLicense] = useState(null);
@@ -58,7 +60,7 @@ export function useCompany(companyId) {
 
   const createInvitation = useCallback(
     async (email, expiresInDays = 7) => {
-      if (!companyId || !token) throw new Error("Missing company or token");
+      if (!companyId || !token) throw new Error(t("panel.useCompany.missingCompanyOrToken"));
 
       const invitation = await api.post(`/companies/${companyId}/invitations`, {
         invited_email: email,
@@ -72,7 +74,7 @@ export function useCompany(companyId) {
 
   const acceptInvitation = useCallback(
     async (code) => {
-      if (!token) throw new Error("Not authenticated");
+      if (!token) throw new Error(t("panel.useCompany.notAuthenticated"));
       return api.post("/companies/invitations/accept", { code });
     },
     [token]
@@ -80,7 +82,7 @@ export function useCompany(companyId) {
 
   const removeMember = useCallback(
     async (userId) => {
-      if (!companyId || !token) throw new Error("Missing company or token");
+      if (!companyId || !token) throw new Error(t("panel.useCompany.missingCompanyOrToken"));
       await api.delete(`/companies/${companyId}/members/${userId}`);
       await fetchMembers(); // Refresh list
     },

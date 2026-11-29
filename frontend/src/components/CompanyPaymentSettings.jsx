@@ -1,6 +1,7 @@
 // frontend/src/components/CompanyPaymentSettings.jsx
 import { useEffect, useState } from "react";
 import { api } from "../lib/api";
+import { useI18n } from "../i18n/I18nContext";
 
 const PROVIDER_CREDENTIAL_FIELDS = {
   flow: [
@@ -18,6 +19,7 @@ const PROVIDER_CREDENTIAL_FIELDS = {
 };
 
 export default function CompanyPaymentSettings({ companyId, token }) {
+  const { t } = useI18n();
   const [accounts, setAccounts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -37,7 +39,7 @@ export default function CompanyPaymentSettings({ companyId, token }) {
         setAccounts(data);
         setError("");
       })
-      .catch(() => setError("Could not load payment accounts"))
+      .catch(() => setError(t("panel.CompanyPaymentSettings.couldNotLoadPaymentAccounts")))
       .finally(() => setLoading(false));
   };
 
@@ -82,10 +84,9 @@ export default function CompanyPaymentSettings({ companyId, token }) {
   return (
     <div className="card shadow-card mb-4">
       <div className="card-body">
-        <h5 className="card-title mb-3">Payment Accounts</h5>
+        <h5 className="card-title mb-3">{t("panel.CompanyPaymentSettings.paymentAccounts")}</h5>
         <p className="text-muted small">
-          This company is its own merchant of record — Outdaxius never holds funds. A schedule
-          cannot be published for sale until an account here is verified.
+          {t("panel.CompanyPaymentSettings.thisCompanyIsItsOwn")}
         </p>
 
         {error && <div className="alert alert-danger">{error}</div>}
@@ -98,29 +99,29 @@ export default function CompanyPaymentSettings({ companyId, token }) {
           <table className="table table-sm">
             <thead>
               <tr>
-                <th>Provider</th>
-                <th>Mode</th>
-                <th>Currency</th>
-                <th>Status</th>
+                <th>{t("panel.CompanyPaymentSettings.provider")}</th>
+                <th>{t("panel.CompanyPaymentSettings.mode")}</th>
+                <th>{t("panel.CompanyPaymentSettings.currency")}</th>
+                <th>{t("panel.CompanyPaymentSettings.status")}</th>
                 <th />
               </tr>
             </thead>
             <tbody>
               {accounts.length === 0 && (
                 <tr>
-                  <td colSpan={5} className="text-muted">No payment accounts configured yet.</td>
+                  <td colSpan={5} className="text-muted">{t("panel.CompanyPaymentSettings.noPaymentAccountsConfiguredYet")}</td>
                 </tr>
               )}
               {accounts.map((acc) => (
                 <tr key={acc.id}>
                   <td className="text-capitalize">{acc.provider}</td>
-                  <td>{acc.is_sandbox ? "Sandbox" : "Production"}</td>
+                  <td>{acc.is_sandbox ? t("panel.CompanyPaymentSettings.sandbox") : t("panel.CompanyPaymentSettings.production")}</td>
                   <td>{acc.currency}</td>
                   <td>
                     {acc.charges_enabled ? (
-                      <span className="badge bg-success">Charges enabled</span>
+                      <span className="badge bg-success">{t("panel.CompanyPaymentSettings.chargesEnabled")}</span>
                     ) : (
-                      <span className="badge bg-warning">Not verified</span>
+                      <span className="badge bg-warning">{t("panel.CompanyPaymentSettings.notVerified")}</span>
                     )}
                   </td>
                   <td>
@@ -129,7 +130,7 @@ export default function CompanyPaymentSettings({ companyId, token }) {
                         className="btn btn-sm btn-outline-primary"
                         onClick={() => handleVerify(acc.id)}
                       >
-                        Verify (sandbox)
+                        {t("panel.CompanyPaymentSettings.verifySandbox")}
                       </button>
                     )}
                   </td>
@@ -141,25 +142,25 @@ export default function CompanyPaymentSettings({ companyId, token }) {
 
         <hr />
 
-        <h6 className="mb-3">Add / update a provider</h6>
+        <h6 className="mb-3">{t("panel.CompanyPaymentSettings.addUpdateAProvider")}</h6>
         <form onSubmit={handleSubmit}>
           <div className="row g-3">
             <div className="col-md-4">
-              <label className="form-label">Provider</label>
+              <label className="form-label">{t("panel.CompanyPaymentSettings.provider")}</label>
               <select
                 className="form-select"
                 value={provider}
                 onChange={(e) => { setProvider(e.target.value); setCredentialValues({}); }}
               >
-                <option value="demo">Demo (instant, no signup)</option>
-                <option value="flow">Flow</option>
-                <option value="stripe">Stripe</option>
-                <option value="transbank">Transbank</option>
-                <option value="mercadopago">Mercado Pago</option>
+                <option value="demo">{t("panel.CompanyPaymentSettings.demoInstantNoSignup")}</option>
+                <option value="flow">{t("panel.CompanyPaymentSettings.flow")}</option>
+                <option value="stripe">{t("panel.CompanyPaymentSettings.stripe")}</option>
+                <option value="transbank">{t("panel.CompanyPaymentSettings.transbank")}</option>
+                <option value="mercadopago">{t("panel.CompanyPaymentSettings.mercadoPago")}</option>
               </select>
             </div>
             <div className="col-md-4">
-              <label className="form-label">Currency</label>
+              <label className="form-label">{t("panel.CompanyPaymentSettings.currency")}</label>
               <input
                 className="form-control"
                 maxLength={3}
@@ -177,7 +178,7 @@ export default function CompanyPaymentSettings({ companyId, token }) {
                     checked={isSandbox}
                     onChange={(e) => setIsSandbox(e.target.checked)}
                   />
-                  <label className="form-check-label" htmlFor="isSandbox">Sandbox mode</label>
+                  <label className="form-check-label" htmlFor="isSandbox">{t("panel.CompanyPaymentSettings.sandboxMode")}</label>
                 </div>
               </div>
             )}
@@ -185,9 +186,7 @@ export default function CompanyPaymentSettings({ companyId, token }) {
             {provider === "demo" && (
               <div className="col-12">
                 <p className="text-muted small mb-0">
-                  Simulates real payments end-to-end (pay, confirm, refund) with no external
-                  account and no credentials — useful for demoing the platform to a prospective
-                  client before setting up a real provider.
+                  {t("panel.CompanyPaymentSettings.simulatesRealPaymentsEndTo")}
                 </p>
               </div>
             )}
@@ -207,7 +206,7 @@ export default function CompanyPaymentSettings({ companyId, token }) {
           </div>
 
           <button type="submit" className="btn btn-primary mt-3" disabled={saving}>
-            {saving ? "Saving..." : "Save credentials"}
+            {saving ? t("panel.CompanyPaymentSettings.saving") : t("panel.CompanyPaymentSettings.saveCredentials")}
           </button>
         </form>
       </div>
