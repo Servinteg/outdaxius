@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import usePromotions from "../hooks/usePromotions";
 import { SUPPORT_OPTIONS } from "../config/support";
+import { useI18n } from "../i18n/I18nContext";
 
 // Sponsored (licensed companies) get most of the airtime; the public-catalogue rotation and the
 // contribution slide appear less often and for less time.
@@ -42,6 +43,7 @@ function buildSlides(sponsored, rotating) {
 }
 
 export default function PromoBanner() {
+  const { t } = useI18n();
   const { show, sponsored, rotating } = usePromotions();
   const [dismissed, setDismissed] = useState(readDismissed);
   const [idx, setIdx] = useState(0);
@@ -73,8 +75,7 @@ export default function PromoBanner() {
         {current.type === "support" ? (
           <div className="d-flex flex-wrap align-items-center gap-2 flex-grow-1 text-small">
             <span>
-              <strong>Thanks for using Outdaxius!</strong> If you'd like to help this community grow,
-              a small contribution makes it possible.
+              <strong>{t("promo.thanksUsing")}</strong> {t("promo.thanksUsingRest")}
             </span>
             {SUPPORT_OPTIONS.map((o) => (
               <a
@@ -107,7 +108,7 @@ export default function PromoBanner() {
                 current.type === "sponsored" ? "bg-role-guide" : "bg-state-neutral"
               }`}
             >
-              {current.type === "sponsored" ? "Featured" : "Discover"}
+              {current.type === "sponsored" ? t("promo.featured") : t("promo.discover")}
             </span>
             <span className="text-truncate text-small">
               <strong>{current.item.title}</strong>
@@ -118,7 +119,7 @@ export default function PromoBanner() {
         <button
           type="button"
           className="btn-close flex-shrink-0"
-          aria-label="Hide banner"
+          aria-label={t("promo.hide")}
           onClick={dismiss}
         />
       </div>

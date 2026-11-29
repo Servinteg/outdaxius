@@ -7,6 +7,7 @@ import { useAuth } from "../context/AuthContext";
 import { useToast } from "../context/ToastContext";
 import { api, ApiError } from "../lib/api";
 import CancellationRateBadge from "../components/CancellationRateBadge";
+import { useI18n } from "../i18n/I18nContext";
 
 function normalizeGallery(g) {
   if (!Array.isArray(g)) return [];
@@ -23,6 +24,7 @@ function normalizeGallery(g) {
 const normId = (s) => String(s || "").replace(/[\s.\-]/g, "").toUpperCase();
 
 export default function ViewProgramModal({ program, onClose }) {
+  const { t, fmtDateTime } = useI18n();
   const { token, user } = useAuth();
   const toast = useToast();
 
@@ -157,7 +159,7 @@ export default function ViewProgramModal({ program, onClose }) {
       <div className="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
         <div className="modal-content shadow-modal rounded-xl2">
           <div className="modal-header">
-            <h2 className="text-h2 mb-0">{program?.title || "Program"}</h2>
+            <h2 className="text-h2 mb-0">{program?.title || t("catalog.program")}</h2>
             <button type="button" className="btn-close" onClick={onClose}></button>
           </div>
 
@@ -204,7 +206,7 @@ export default function ViewProgramModal({ program, onClose }) {
                           className="badge bg-light text-dark position-absolute"
                           style={{ top: 8, left: 8 }}
                         >
-                          Cover
+                          {t("view.cover")}
                         </span>
                       )}
                     </div>
@@ -230,7 +232,7 @@ export default function ViewProgramModal({ program, onClose }) {
                         type="button"
                         className="btn btn-light position-absolute top-50 start-0 translate-middle-y"
                         onClick={prev}
-                        aria-label="Prev"
+                        aria-label={t("common.prev")}
                       >
                         ‹
                       </button>
@@ -238,7 +240,7 @@ export default function ViewProgramModal({ program, onClose }) {
                         type="button"
                         className="btn btn-light position-absolute top-50 end-0 translate-middle-y"
                         onClick={next}
-                        aria-label="Next"
+                        aria-label={t("common.next")}
                       >
                         ›
                       </button>
@@ -248,12 +250,12 @@ export default function ViewProgramModal({ program, onClose }) {
               </div>
             )}
 
-            <h4 className="mt-2 mb-2">Activities in this program</h4>
+            <h4 className="mt-2 mb-2">{t("view.activitiesInProgram")}</h4>
             <div className="border rounded p-2 mb-3" style={{ maxHeight: 260, overflowY: "auto" }}>
               {loadingActs ? (
-                <p className="mb-0">Loading…</p>
+                <p className="mb-0">{t("common.loading")}</p>
               ) : activities.length === 0 ? (
-                <p className="mb-0">No activities linked</p>
+                <p className="mb-0">{t("view.noActivitiesLinked")}</p>
               ) : (
                 <div className="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
                   {activities.map((a) => (
@@ -272,7 +274,7 @@ export default function ViewProgramModal({ program, onClose }) {
                             onClick={() => setOpenActivity(a)}
                             type="button"
                           >
-                            Ver
+                            {t("view.viewButton")}
                           </button>
                         </div>
                       </div>
@@ -282,9 +284,9 @@ export default function ViewProgramModal({ program, onClose }) {
               )}
             </div>
 
-            <h4 className="mt-2 mb-2">Available Schedules</h4>
+            <h4 className="mt-2 mb-2">{t("view.availableSchedules")}</h4>
             {schedules.length === 0 ? (
-              <p className="mb-0">No schedules available</p>
+              <p className="mb-0">{t("view.noSchedules")}</p>
             ) : (
               <ul className="list-group">
                 {schedules.map((s) => (
@@ -294,8 +296,8 @@ export default function ViewProgramModal({ program, onClose }) {
                   >
                     <div className="flex-grow-1 me-3">
                       <div className="form-control bg-body-tertiary" style={{ cursor: "default" }}>
-                        {new Date(s.start_time).toLocaleString()} –{" "}
-                        {new Date(s.end_time).toLocaleString()}
+                        {fmtDateTime(s.start_time)} –{" "}
+                        {fmtDateTime(s.end_time)}
                         {s.price ? ` | $${s.price}` : ""}
                       </div>
                     </div>
@@ -305,7 +307,7 @@ export default function ViewProgramModal({ program, onClose }) {
                         onClick={() => handleSelectSchedule(s)}
                         type="button"
                       >
-                        Select
+                        {t("common.select")}
                       </button>
                     )}
                   </li>
@@ -315,7 +317,7 @@ export default function ViewProgramModal({ program, onClose }) {
 
             {canBook && selectedProgramSchedule && (
               <div className="card mt-3 p-3">
-                <h5 className="mb-2">Passenger data</h5>
+                <h5 className="mb-2">{t("view.passengerData")}</h5>
 
                 {user?.role === "guide" && (
                   <div className="form-check form-switch mb-2">
@@ -332,32 +334,32 @@ export default function ViewProgramModal({ program, onClose }) {
                       }}
                     />
                     <label className="form-check-label" htmlFor="tp-program">
-                      Book for others (guide)
+                      {t("view.bookForOthers")}
                     </label>
                   </div>
                 )}
 
                 <div className="text-muted small mb-2">
-                  Schedule: {new Date(selectedProgramSchedule.start_time).toLocaleString()} –{" "}
-                  {new Date(selectedProgramSchedule.end_time).toLocaleString()}
+                  {t("view.schedule")} {fmtDateTime(selectedProgramSchedule.start_time)} –{" "}
+                  {fmtDateTime(selectedProgramSchedule.end_time)}
                 </div>
 
                 {/* Header */}
                 <div className="row g-2 mb-1">
                   <div className="col-md-3">
-                    <label className="form-label small fw-semibold mb-0">First Name</label>
+                    <label className="form-label small fw-semibold mb-0">{t("view.firstName")}</label>
                   </div>
                   <div className="col-md-3">
-                    <label className="form-label small fw-semibold mb-0">Last Name</label>
+                    <label className="form-label small fw-semibold mb-0">{t("view.lastName")}</label>
                   </div>
                   <div className="col-md-2">
-                    <label className="form-label small fw-semibold mb-0">ID Type</label>
+                    <label className="form-label small fw-semibold mb-0">{t("view.idType")}</label>
                   </div>
                   <div className="col-md-2">
-                    <label className="form-label small fw-semibold mb-0">ID Number</label>
+                    <label className="form-label small fw-semibold mb-0">{t("view.idNumber")}</label>
                   </div>
                   <div className="col-md-2">
-                    <label className="form-label small fw-semibold mb-0">Birth Date</label>
+                    <label className="form-label small fw-semibold mb-0">{t("view.birthDate")}</label>
                   </div>
                 </div>
 
@@ -366,7 +368,7 @@ export default function ViewProgramModal({ program, onClose }) {
                     <div className="col-md-3">
                       <input
                         className="form-control"
-                        placeholder="First name"
+                        placeholder={t("view.firstName")}
                         value={p.first_name}
                         onChange={(e) => setP(i, "first_name", e.target.value)}
                       />
@@ -374,7 +376,7 @@ export default function ViewProgramModal({ program, onClose }) {
                     <div className="col-md-3">
                       <input
                         className="form-control"
-                        placeholder="Last name"
+                        placeholder={t("view.lastName")}
                         value={p.last_name}
                         onChange={(e) => setP(i, "last_name", e.target.value)}
                       />
@@ -385,14 +387,14 @@ export default function ViewProgramModal({ program, onClose }) {
                         value={p.id_type}
                         onChange={(e) => setP(i, "id_type", e.target.value)}
                       >
-                        <option value="national_id">National ID</option>
-                        <option value="passport">Passport</option>
+                        <option value="national_id">{t("view.nationalId")}</option>
+                        <option value="passport">{t("view.passport")}</option>
                       </select>
                     </div>
                     <div className="col-md-2">
                       <input
                         className="form-control"
-                        placeholder="ID number"
+                        placeholder={t("view.idNumber")}
                         value={p.id_number}
                         onChange={(e) => setP(i, "id_number", e.target.value)}
                       />
@@ -412,7 +414,7 @@ export default function ViewProgramModal({ program, onClose }) {
                           type="button"
                           onClick={() => removePassenger(i)}
                         >
-                          Remove
+                          {t("view.remove")}
                         </button>
                       </div>
                     )}
@@ -427,7 +429,7 @@ export default function ViewProgramModal({ program, onClose }) {
                     className="btn btn-success"
                     type="button"
                     onClick={async () => {
-                      if (!token) return toast.error("Login first");
+                      if (!token) return toast.error(t("view.loginFirst"));
 
                       // Guide-only: block passenger with same ID as guide
                       if (user?.role === "guide") {
@@ -441,7 +443,7 @@ export default function ViewProgramModal({ program, onClose }) {
                           gids.includes(normId(pp.id_number))
                         );
                         if (clash) {
-                          toast.error("Invalid: a passenger uses the guide’s ID number.");
+                          toast.error(t("view.guideIdUsed"));
                           return;
                         }
                       }
@@ -451,23 +453,23 @@ export default function ViewProgramModal({ program, onClose }) {
                           program_schedule_id: selectedProgramSchedule.id,
                           participants,
                         });
-                        toast.success("Booking created");
+                        toast.success(t("view.bookingCreated"));
                         resetSelection();
                       } catch (err) {
                         if (err instanceof ApiError && err.status === 401) {
-                          toast.error("Sesión expirada. Inicia sesión nuevamente.");
+                          toast.error(t("view.sessionExpired"));
                         } else if (err instanceof ApiError) {
-                          toast.error(err.message || "Error");
+                          toast.error(err.message || t("common.error"));
                         } else {
-                          toast.error("Network error");
+                          toast.error(t("common.networkError"));
                         }
                       }
                     }}
                   >
-                    Book now
+                    {t("view.bookNow")}
                   </button>
                   <button className="btn btn-outline-secondary" type="button" onClick={resetSelection}>
-                    Cancel
+                    {t("common.cancel")}
                   </button>
                 </div>
               </div>
@@ -476,11 +478,11 @@ export default function ViewProgramModal({ program, onClose }) {
 
           <div className="modal-footer d-flex justify-content-between align-items-center">
             <span className="small text-muted d-flex align-items-center gap-2">
-              By {program?.creator?.display_name || program?.creator?.email || "Unknown"}
+              {t("common.by", { name: program?.creator?.display_name || program?.creator?.email || t("common.unknown") })}
               <CancellationRateBadge companyId={program?.company_id} />
             </span>
             <button onClick={onClose} className="btn btn-secondary">
-              Close
+              {t("common.close")}
             </button>
           </div>
         </div>

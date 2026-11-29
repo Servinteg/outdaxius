@@ -7,9 +7,11 @@ import ProgramsGrid from "../components/home/ProgramsGrid";
 import LocationsMap from "../components/LocationsMap";
 import PlatformFeatures from "../components/home/PlatformFeatures";
 import CTASection from "../components/home/CTASection";
+import { useI18n } from "../i18n/I18nContext";
 
 
 export default function Home() {
+  const { t } = useI18n();
   return (
     <div className="min-vh-100 d-flex flex-column bg-surface-snow">
       <main className="flex-grow-1">
@@ -22,11 +24,10 @@ export default function Home() {
         <section className="container-lg px-3 px-md-4 py-4">
           <div className="text-center mb-5">
             <h2 className="fw-bold display-6 text-role-admin mb-3">
-              Empowering Tourism Companies & Adventure Guides
+              {t("home.heroTitle")}
             </h2>
             <p className="lead text-state-neutral fs-5 mx-auto" style={{maxWidth: '800px'}}>
-              Manage itineraries, bookings, and client engagement in one powerful platform. 
-              From small agencies to certified guides - scale your outdoor business with confidence.
+              {t("home.heroLead")}
             </p>
           </div>
         </section>
@@ -34,7 +35,7 @@ export default function Home() {
         {/* Platform Features */}
         <section className="bg-white py-5">
           <div className="container-lg px-3 px-md-4">
-            <h3 className="h2 text-center mb-4 fw-bold">Everything You Need to Grow</h3>
+            <h3 className="h2 text-center mb-4 fw-bold">{t("home.featuresTitle")}</h3>
             <PlatformFeatures />
           </div>
         </section>
@@ -42,10 +43,10 @@ export default function Home() {
         {/* Featured Companies & Guides */}
         <section className="container-lg px-3 px-md-4 py-5">
           <h3 className="h2 mb-4 fw-bold text-center">
-            Trusted by Tourism Companies & Guides Worldwide
+            {t("home.trustedTitle")}
           </h3>
           <p className="text-center text-state-neutral mb-4">
-            From small adventure companies to certified outdoor instructors
+            {t("home.trustedLead")}
           </p>
           <FeaturedCompanies />
         </section>
@@ -65,9 +66,9 @@ export default function Home() {
         {/* Global Reach */}
         <section className="bg-white py-5">
           <div className="container-lg px-3 px-md-4">
-            <h3 className="h2 mb-4 fw-bold text-center">Operating Across the Globe</h3>
+            <h3 className="h2 mb-4 fw-bold text-center">{t("home.globalTitle")}</h3>
             <p className="text-center text-state-neutral mb-4">
-              Our platform connects travelers with local experts in dozens of destinations
+              {t("home.globalLead")}
             </p>
             <LocationsMap />
           </div>
@@ -87,16 +88,16 @@ export default function Home() {
           <div className="row">
             <div className="col-md-8">
               <div className="d-flex flex-wrap gap-4 mb-3">
-                <a href="/about" className="text-decoration-none text-state-neutral">About</a>
-                <a href="/features" className="text-decoration-none text-state-neutral">Features</a>
-                <a href="/pricing" className="text-decoration-none text-state-neutral">Pricing</a>
-                <a href="/support" className="text-decoration-none text-state-neutral">Support</a>
-                <a href="/privacy" className="text-decoration-none text-state-neutral">Privacy</a>
+                <a href="/about" className="text-decoration-none text-state-neutral">{t("home.footer.about")}</a>
+                <a href="/features" className="text-decoration-none text-state-neutral">{t("home.footer.features")}</a>
+                <a href="/pricing" className="text-decoration-none text-state-neutral">{t("home.footer.pricing")}</a>
+                <a href="/support" className="text-decoration-none text-state-neutral">{t("home.footer.support")}</a>
+                <a href="/privacy" className="text-decoration-none text-state-neutral">{t("home.footer.privacy")}</a>
               </div>
             </div>
             <div className="col-md-4 text-md-end">
               <p className="text-small text-state-neutral mb-0">
-                © {new Date().getFullYear()} Outdaxius - Tourism Management Platform
+                © {new Date().getFullYear()} Outdaxius - {t("home.footer.tagline")}
               </p>
             </div>
           </div>

@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import usePromotions from "../hooks/usePromotions";
 import { SUPPORT_OPTIONS, SUPPORT_NUDGE_INTERVAL_DAYS } from "../config/support";
+import { useI18n } from "../i18n/I18nContext";
 
 const STATE_KEY = "supportNudge"; // { lastShown: epoch ms, never: bool }
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -32,6 +33,7 @@ function isDue() {
 // creation; it shows on the first one and then at most every SUPPORT_NUDGE_INTERVAL_DAYS, only to
 // viewers outside a licensed company, and never when no contribution links are configured.
 export default function SupportNudge({ trigger }) {
+  const { t } = useI18n();
   const { show: unlicensed } = usePromotions();
   const [open, setOpen] = useState(false);
 
@@ -51,8 +53,7 @@ export default function SupportNudge({ trigger }) {
   return (
     <div className="alert alert-success d-flex flex-wrap align-items-center gap-2 mt-3" role="status">
       <span className="flex-grow-1">
-        <strong>Thanks for publishing on Outdaxius!</strong> If it's useful to you and you'd like
-        to help us grow, you can make a voluntary contribution.
+        <strong>{t("promo.thanksPublishing")}</strong> {t("promo.thanksPublishingRest")}
       </span>
       {SUPPORT_OPTIONS.map((o) => (
         <a
@@ -66,9 +67,9 @@ export default function SupportNudge({ trigger }) {
         </a>
       ))}
       <button type="button" className="btn btn-sm btn-link" onClick={neverAgain}>
-        Don't show again
+        {t("promo.dontShow")}
       </button>
-      <button type="button" className="btn-close" aria-label="Close" onClick={() => setOpen(false)} />
+      <button type="button" className="btn-close" aria-label={t("common.close")} onClick={() => setOpen(false)} />
     </div>
   );
 }

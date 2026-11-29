@@ -4,6 +4,7 @@ import { useAuth } from "../context/AuthContext";
 import { useToast } from "../context/ToastContext";
 import { api, ApiError } from "../lib/api";
 import CancellationRateBadge from "../components/CancellationRateBadge";
+import { useI18n } from "../i18n/I18nContext";
 
 export default function ViewActivityModal({
   activity: activityProp,
@@ -11,6 +12,7 @@ export default function ViewActivityModal({
   onClose,
   hideBookings = false,
 }) {
+  const { t, fmtDateTime } = useI18n();
   const { token, user } = useAuth();
   const toast = useToast();
 
@@ -92,7 +94,7 @@ export default function ViewActivityModal({
     api
       .get(`/activities/${activityId}`, { skipAuth: !token })
       .then((a) => setActivity(a || null))
-      .catch(() => setError("No se pudo cargar la actividad"))
+      .catch(() => setError(t("view.loadActivityError")))
       .finally(() => setLoadingActivity(false));
   }, [activity, activityId, token]);
 
@@ -168,7 +170,7 @@ export default function ViewActivityModal({
         <div className="modal-content shadow-modal rounded-xl2">
           <div className="modal-header">
             <h2 className="text-h2 mb-0">
-              {loadingActivity ? "Loading…" : activity?.title || "Activity"}
+              {loadingActivity ? t("common.loading") : activity?.title || t("catalog.activity")}
             </h2>
             <button type="button" className="btn-close" onClick={onClose}></button>
           </div>
@@ -180,11 +182,11 @@ export default function ViewActivityModal({
             {/* 🔥 RESPONSIVE: Info Grid */}
             <div className="row g-2 mb-3">
               <div className="col-12 col-sm-6">
-                <strong>Type:</strong> {activity?.type?.type_name || "—"}
+                <strong>{t("view.type")}</strong> {activity?.type?.type_name || "—"}
               </div>
               {activity?.location?.display_name && (
                 <div className="col-12 col-sm-6">
-                  <strong>Location:</strong> {activity.location.display_name}
+                  <strong>{t("view.location")}</strong> {activity.location.display_name}
                 </div>
               )}
             </div>
@@ -212,7 +214,7 @@ export default function ViewActivityModal({
                       />
                       {normalized[centerIdx].position === 0 && (
                         <span className="badge bg-light text-dark position-absolute" style={{ top: 8, left: 8 }}>
-                          Cover
+                          {t("view.cover")}
                         </span>
                       )}
                     </div>
@@ -228,10 +230,10 @@ export default function ViewActivityModal({
                   </div>
                   {n > 1 && (
                     <>
-                      <button type="button" className="btn btn-light position-absolute top-50 start-0 translate-middle-y" onClick={prev} aria-label="Prev">
+                      <button type="button" className="btn btn-light position-absolute top-50 start-0 translate-middle-y" onClick={prev} aria-label={t("common.prev")}>
                         ‹
                       </button>
-                      <button type="button" className="btn btn-light position-absolute top-50 end-0 translate-middle-y" onClick={next} aria-label="Next">
+                      <button type="button" className="btn btn-light position-absolute top-50 end-0 translate-middle-y" onClick={next} aria-label={t("common.next")}>
                         ›
                       </button>
                     </>
@@ -242,11 +244,11 @@ export default function ViewActivityModal({
 
             {!hideBookings && (
               <>
-                <h4 className="mt-3">Available Schedules</h4>
+                <h4 className="mt-3">{t("view.availableSchedules")}</h4>
                 {loadingSchedules ? (
-                  <p>Loading…</p>
+                  <p>{t("common.loading")}</p>
                 ) : schedules.length === 0 ? (
-                  <p>No schedules available</p>
+                  <p>{t("view.noSchedules")}</p>
                 ) : (
                   <ul className="list-group">
                     {schedules.map((s) => (
@@ -255,7 +257,7 @@ export default function ViewActivityModal({
                         className="list-group-item d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center gap-2"
                       >
                         <span className="flex-grow-1">
-                          {new Date(s.start_time).toLocaleString()} – {new Date(s.end_time).toLocaleString()}
+                          {fmtDateTime(s.start_time)} – {fmtDateTime(s.end_time)}
                           {s.price ? ` | $${s.price}` : ""}
                         </span>
                         {canBook && (
@@ -264,7 +266,7 @@ export default function ViewActivityModal({
                             onClick={() => handleSelectSchedule(s)}
                             type="button"
                           >
-                            Select
+                            {t("common.select")}
                           </button>
                         )}
                       </li>
@@ -274,7 +276,7 @@ export default function ViewActivityModal({
 
                 {canBook && selectedSchedule && (
                   <div className="card mt-3 p-3">
-                    <h5 className="mb-2">Passenger data</h5>
+                    <h5 className="mb-2">{t("view.passengerData")}</h5>
                     {user?.role === "guide" && (
                       <div className="form-check form-switch mb-2">
                         <input
@@ -290,30 +292,30 @@ export default function ViewActivityModal({
                           }}
                         />
                         <label className="form-check-label" htmlFor="tp-activity">
-                          Book for others (guide)
+                          {t("view.bookForOthers")}
                         </label>
                       </div>
                     )}
                     <div className="text-muted small mb-2">
-                      Schedule: {new Date(selectedSchedule.start_time).toLocaleString()} – {new Date(selectedSchedule.end_time).toLocaleString()}
+                      {t("view.schedule")} {fmtDateTime(selectedSchedule.start_time)} – {fmtDateTime(selectedSchedule.end_time)}
                     </div>
 
                     {/* 🔥 RESPONSIVE: Participant Form Headers (hidden on mobile) */}
                     <div className="row g-2 mb-1 d-none d-md-flex">
                       <div className="col-md-3">
-                        <label className="form-label small fw-semibold mb-0">First Name</label>
+                        <label className="form-label small fw-semibold mb-0">{t("view.firstName")}</label>
                       </div>
                       <div className="col-md-3">
-                        <label className="form-label small fw-semibold mb-0">Last Name</label>
+                        <label className="form-label small fw-semibold mb-0">{t("view.lastName")}</label>
                       </div>
                       <div className="col-md-2">
-                        <label className="form-label small fw-semibold mb-0">ID Type</label>
+                        <label className="form-label small fw-semibold mb-0">{t("view.idType")}</label>
                       </div>
                       <div className="col-md-2">
-                        <label className="form-label small fw-semibold mb-0">ID Number</label>
+                        <label className="form-label small fw-semibold mb-0">{t("view.idNumber")}</label>
                       </div>
                       <div className="col-md-2">
-                        <label className="form-label small fw-semibold mb-0">Birth Date</label>
+                        <label className="form-label small fw-semibold mb-0">{t("view.birthDate")}</label>
                       </div>
                     </div>
 
@@ -321,45 +323,45 @@ export default function ViewActivityModal({
                       <div key={i} className="border rounded p-2 mb-2">
                         <div className="row g-2 align-items-end">
                           <div className="col-12 col-md-3">
-                            <label className="form-label small d-md-none">First Name</label>
+                            <label className="form-label small d-md-none">{t("view.firstName")}</label>
                             <input
                               className="form-control form-control-sm"
-                              placeholder="First name"
+                              placeholder={t("view.firstName")}
                               value={p.first_name}
                               onChange={(e) => setP(i, "first_name", e.target.value)}
                             />
                           </div>
                           <div className="col-12 col-md-3">
-                            <label className="form-label small d-md-none">Last Name</label>
+                            <label className="form-label small d-md-none">{t("view.lastName")}</label>
                             <input
                               className="form-control form-control-sm"
-                              placeholder="Last name"
+                              placeholder={t("view.lastName")}
                               value={p.last_name}
                               onChange={(e) => setP(i, "last_name", e.target.value)}
                             />
                           </div>
                           <div className="col-12 col-md-2">
-                            <label className="form-label small d-md-none">ID Type</label>
+                            <label className="form-label small d-md-none">{t("view.idType")}</label>
                             <select
                               className="form-select form-select-sm"
                               value={p.id_type}
                               onChange={(e) => setP(i, "id_type", e.target.value)}
                             >
-                              <option value="national_id">National ID</option>
-                              <option value="passport">Passport</option>
+                              <option value="national_id">{t("view.nationalId")}</option>
+                              <option value="passport">{t("view.passport")}</option>
                             </select>
                           </div>
                           <div className="col-12 col-md-2">
-                            <label className="form-label small d-md-none">ID Number</label>
+                            <label className="form-label small d-md-none">{t("view.idNumber")}</label>
                             <input
                               className="form-control form-control-sm"
-                              placeholder="ID number"
+                              placeholder={t("view.idNumber")}
                               value={p.id_number}
                               onChange={(e) => setP(i, "id_number", e.target.value)}
                             />
                           </div>
                           <div className="col-12 col-md-2">
-                            <label className="form-label small d-md-none">Birth Date</label>
+                            <label className="form-label small d-md-none">{t("view.birthDate")}</label>
                             <input
                               type="date"
                               className="form-control form-control-sm"
@@ -374,7 +376,7 @@ export default function ViewActivityModal({
                             type="button"
                             onClick={() => removePassenger(i)}
                           >
-                            Remove
+                            {t("view.remove")}
                           </button>
                         )}
                       </div>
@@ -392,7 +394,7 @@ export default function ViewActivityModal({
                         className="btn btn-success"
                         type="button"
                         onClick={async () => {
-                          if (!token) return toast.error("Login first");
+                          if (!token) return toast.error(t("view.loginFirst"));
                           const gids = [
                             guideIdsRef.current.national_id,
                             guideIdsRef.current.passport_number,
@@ -401,7 +403,7 @@ export default function ViewActivityModal({
                             (pp) => gids.includes(normId(pp.id_number))
                           );
                           if (clash) {
-                            toast.error("Invalid: a passenger uses the guide's ID number.");
+                            toast.error(t("view.guideIdUsed"));
                             return;
                           }
                           try {
@@ -409,27 +411,27 @@ export default function ViewActivityModal({
                               activity_schedule_id: selectedSchedule.id,
                               participants,
                             });
-                            toast.success("Booking created");
+                            toast.success(t("view.bookingCreated"));
                             resetSelection();
                           } catch (err) {
                             if (err instanceof ApiError && err.status === 401) {
-                              toast.error("Sesión expirada. Inicia sesión nuevamente.");
+                              toast.error(t("view.sessionExpired"));
                             } else if (err instanceof ApiError) {
-                              toast.error(err.message || "Error");
+                              toast.error(err.message || t("common.error"));
                             } else {
-                              toast.error("Network error");
+                              toast.error(t("common.networkError"));
                             }
                           }
                         }}
                       >
-                        Book now
+                        {t("view.bookNow")}
                       </button>
                       <button
                         className="btn btn-outline-secondary"
                         type="button"
                         onClick={resetSelection}
                       >
-                        Cancel
+                        {t("common.cancel")}
                       </button>
                     </div>
                   </div>
@@ -440,11 +442,11 @@ export default function ViewActivityModal({
 
           <div className="modal-footer d-flex justify-content-between align-items-center">
             <span className="small text-muted d-flex align-items-center gap-2">
-              By {activity?.creator?.display_name || activity?.creator?.email || "Unknown"}
+              {t("common.by", { name: activity?.creator?.display_name || activity?.creator?.email || t("common.unknown") })}
               <CancellationRateBadge companyId={activity?.company_id} />
             </span>
             <button onClick={onClose} className="btn btn-secondary">
-              Close
+              {t("common.close")}
             </button>
           </div>
         </div>

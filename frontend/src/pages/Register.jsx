@@ -2,6 +2,7 @@
 import React, { useMemo, useState, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { api, ApiError } from "../lib/api";
+import { useI18n } from "../i18n/I18nContext";
 
 const preventEnterSubmit = (e) => {
   if (e.key === "Enter") e.preventDefault();
@@ -25,6 +26,7 @@ const stepProps = (visible) => ({
 });
 
 export default function Register() {
+  const { t } = useI18n();
   const navigate = useNavigate();
 
   const [activeStep, setActiveStep] = useState(0);
@@ -131,9 +133,9 @@ export default function Register() {
     e.preventDefault();
     setError("");
 
-    if (!role) return setError("Select a role.");
+    if (!role) return setError(t("register.selectRole"));
     if (!form.email || !form.password || !form.display_name)
-      return setError("Email, password, and display name are required.");
+      return setError(t("register.requiredBasics"));
 
     const payload = {
       email: form.email,
@@ -160,13 +162,13 @@ export default function Register() {
       await api.post("/auth/register", payload, { skipAuth: true });
       navigate("/login");
     } catch (err) {
-      let msg = "Registration failed";
+      let msg = t("register.failed");
       if (err instanceof ApiError && Array.isArray(err.detail?.detail)) {
         msg = err.detail.detail.map((d) => d.msg).join(", ");
       } else if (err instanceof ApiError) {
         msg = err.message;
       } else {
-        msg = "Network error. Try again.";
+        msg = t("common.networkRetry");
       }
       setError(msg);
     }
@@ -175,7 +177,7 @@ export default function Register() {
   const StepRole = useMemo(
     () => (
       <section {...stepProps(isStepRole)}>
-        <h3 className="mb-3">What do you want to do at Outdaxious?</h3>
+        <h3 className="mb-3">{t("register.whatToDo")}</h3>
         <div className="vstack gap-2">
           <button
             type="button"
@@ -185,7 +187,7 @@ export default function Register() {
               setActiveStep(1);
             }}
           >
-            I want to be a traveler (participant)
+            {t("register.traveler")}
           </button>
           <button
             type="button"
@@ -195,7 +197,7 @@ export default function Register() {
               setActiveStep(1);
             }}
           >
-            I want to be a travel activity guide
+            {t("register.guide")}
           </button>
         </div>
       </section>
@@ -206,9 +208,9 @@ export default function Register() {
   const StepBasic = useMemo(
     () => (
       <section {...stepProps(isStepBasic)}>
-        <h3 className="mb-3">Basic Information</h3>
+        <h3 className="mb-3">{t("register.basicInfo")}</h3>
         <div className="mb-2">
-          <label className="form-label">Display Name</label>
+          <label className="form-label">{t("register.displayName")}</label>
           <input
             name="display_name"
             autoComplete="name"
@@ -221,7 +223,7 @@ export default function Register() {
         </div>
         <div className="row g-2">
           <div className="col-12 col-md-6">
-            <label className="form-label">First Name</label>
+            <label className="form-label">{t("register.firstName")}</label>
             <input
               name="first_name"
               className="form-control"
@@ -231,7 +233,7 @@ export default function Register() {
             />
           </div>
           <div className="col-12 col-md-6">
-            <label className="form-label">Last Name</label>
+            <label className="form-label">{t("register.lastName")}</label>
             <input
               name="last_name"
               className="form-control"
@@ -242,7 +244,7 @@ export default function Register() {
           </div>
         </div>
         <div className="mb-2">
-          <label className="form-label">Email</label>
+          <label className="form-label">{t("register.email")}</label>
           <input
             name="email"
             type="email"
@@ -255,7 +257,7 @@ export default function Register() {
           />
         </div>
         <div className="mb-2">
-          <label className="form-label">Password</label>
+          <label className="form-label">{t("register.password")}</label>
           <input
             name="password"
             type="password"
@@ -269,7 +271,7 @@ export default function Register() {
         </div>
         <div className="d-flex justify-content-between mt-3">
           <button type="button" className="btn btn-secondary" onClick={back}>
-            Back
+            {t("common.back")}
           </button>
           <button
             type="button"
@@ -277,7 +279,7 @@ export default function Register() {
             onClick={next}
             disabled={!form.email || !form.password || !form.display_name}
           >
-            Next
+            {t("common.next")}
           </button>
         </div>
       </section>
@@ -288,7 +290,7 @@ export default function Register() {
   const StepGuideType = useMemo(
     () => (
       <section {...stepProps(isStepGuideType)}>
-        <h3 className="mb-3">Are you independent or a company?</h3>
+        <h3 className="mb-3">{t("register.independentOrCompany")}</h3>
         <div className="vstack gap-2">
           <button
             type="button"
@@ -308,12 +310,12 @@ export default function Register() {
               setActiveStep(3);
             }}
           >
-            Company
+            {t("register.company")}
           </button>
         </div>
         <div className="d-flex justify-content-between mt-3">
           <button type="button" className="btn btn-secondary" onClick={back}>
-            Back
+            {t("common.back")}
           </button>
         </div>
       </section>
@@ -324,9 +326,9 @@ export default function Register() {
   const StepIndependent = useMemo(
     () => (
       <section {...stepProps(isStepIndependent)}>
-        <h3 className="mb-3">Independent Guide</h3>
+        <h3 className="mb-3">{t("register.independentGuide")}</h3>
         <div className="mb-2">
-          <label className="form-label">Passport Number</label>
+          <label className="form-label">{t("register.passport")}</label>
           <input
             name="passport_number"
             className="form-control"
@@ -336,7 +338,7 @@ export default function Register() {
           />
         </div>
         <div className="mb-2">
-          <label className="form-label">Phone</label>
+          <label className="form-label">{t("register.phone")}</label>
           <input
             name="phone"
             className="form-control"
@@ -346,7 +348,7 @@ export default function Register() {
           />
         </div>
         <div className="mb-2">
-          <label className="form-label">Profile / About you</label>
+          <label className="form-label">{t("register.profileAbout")}</label>
           <textarea
             name="profile"
             className="form-control"
@@ -358,10 +360,10 @@ export default function Register() {
         </div>
         <div className="d-flex justify-content-between mt-3">
           <button type="button" className="btn btn-secondary" onClick={back}>
-            Back
+            {t("common.back")}
           </button>
           <button type="submit" className="btn btn-primary">
-            Register
+            {t("register.submit")}
           </button>
         </div>
       </section>
@@ -372,10 +374,10 @@ export default function Register() {
   const StepCompany = useMemo(
     () => (
       <section {...stepProps(isStepCompany)}>
-        <h3 className="mb-3">Company Fiscal Information</h3>
+        <h3 className="mb-3">{t("register.companyFiscal")}</h3>
 
         <div className="mb-2">
-          <label className="form-label">Tax ID *</label>
+          <label className="form-label">{t("register.taxId")}</label>
           <input
             name="tax_id"
             className="form-control"
@@ -387,7 +389,7 @@ export default function Register() {
         </div>
 
         <div className="mb-2">
-          <label className="form-label">Primary Identification Number *</label>
+          <label className="form-label">{t("register.primaryId")}</label>
           <input
             name="primary_identification_number"
             className="form-control"
@@ -402,7 +404,7 @@ export default function Register() {
 
         <div className="row g-2">
           <div className="col-12 col-md-6">
-            <label className="form-label">Legal Name</label>
+            <label className="form-label">{t("register.legalName")}</label>
             <input
               className="form-control"
               value={form.fiscal_data.basic_information.legal_name}
@@ -411,7 +413,7 @@ export default function Register() {
             />
           </div>
           <div className="col-12 col-md-6">
-            <label className="form-label">Trade Name</label>
+            <label className="form-label">{t("register.tradeName")}</label>
             <input
               className="form-control"
               value={form.fiscal_data.basic_information.trade_name}
@@ -423,7 +425,7 @@ export default function Register() {
 
         <div className="row g-2 mt-1">
           <div className="col-12 col-md-6">
-            <label className="form-label">Entity Type</label>
+            <label className="form-label">{t("register.entityType")}</label>
             <input
               className="form-control"
               value={form.fiscal_data.basic_information.entity_type}
@@ -432,7 +434,7 @@ export default function Register() {
             />
           </div>
           <div className="col-12 col-md-6">
-            <label className="form-label">Incorporation Date</label>
+            <label className="form-label">{t("register.incorporationDate")}</label>
             <input
               type="date"
               className="form-control"
@@ -445,7 +447,7 @@ export default function Register() {
 
         <div className="row g-2 mt-1">
           <div className="col-12 col-md-6">
-            <label className="form-label">Incorporation Country</label>
+            <label className="form-label">{t("register.incorporationCountry")}</label>
             <input
               className="form-control"
               value={form.fiscal_data.basic_information.incorporation_country}
@@ -463,15 +465,15 @@ export default function Register() {
               checked={form.fiscal_data.basic_information.active_status}
               onChange={(e) => setFiscal(["basic_information", "active_status"], e.target.checked)}
             />
-            <label htmlFor="active_status" className="form-check-label">Active status</label>
+            <label htmlFor="active_status" className="form-check-label">{t("register.activeStatus")}</label>
           </div>
         </div>
 
         <div className="mt-3">
-          <label className="form-label">Tax Address</label>
+          <label className="form-label">{t("register.taxAddress")}</label>
           <input
             className="form-control mb-2"
-            placeholder="Address"
+            placeholder={t("register.address")}
             value={form.fiscal_data.tax_location.tax_address.address}
             onKeyDown={preventEnterSubmit}
             onChange={(e) => setFiscal(["tax_location", "tax_address", "address"], e.target.value)}
@@ -480,7 +482,7 @@ export default function Register() {
             <div className="col-12 col-md-6">
               <input
                 className="form-control"
-                placeholder="City"
+                placeholder={t("register.city")}
                 value={form.fiscal_data.tax_location.tax_address.city}
                 onKeyDown={preventEnterSubmit}
                 onChange={(e) => setFiscal(["tax_location", "tax_address", "city"], e.target.value)}
@@ -489,7 +491,7 @@ export default function Register() {
             <div className="col-12 col-md-6">
               <input
                 className="form-control"
-                placeholder="State/Province"
+                placeholder={t("register.state")}
                 value={form.fiscal_data.tax_location.tax_address.state_province}
                 onKeyDown={preventEnterSubmit}
                 onChange={(e) =>
@@ -502,7 +504,7 @@ export default function Register() {
             <div className="col-12 col-md-6">
               <input
                 className="form-control"
-                placeholder="Postal Code"
+                placeholder={t("register.postalCode")}
                 value={form.fiscal_data.tax_location.tax_address.postal_code}
                 onKeyDown={preventEnterSubmit}
                 onChange={(e) =>
@@ -513,7 +515,7 @@ export default function Register() {
             <div className="col-12 col-md-6">
               <input
                 className="form-control"
-                placeholder="Country"
+                placeholder={t("register.country")}
                 value={form.fiscal_data.tax_location.tax_address.country}
                 onKeyDown={preventEnterSubmit}
                 onChange={(e) => setFiscal(["tax_location", "tax_address", "country"], e.target.value)}
@@ -524,10 +526,10 @@ export default function Register() {
 
         <div className="d-flex justify-content-between mt-3">
           <button type="button" className="btn btn-secondary" onClick={back}>
-            Back
+            {t("common.back")}
           </button>
           <button type="submit" className="btn btn-primary">
-            Register
+            {t("register.submit")}
           </button>
         </div>
       </section>
@@ -538,13 +540,13 @@ export default function Register() {
   const StepUserSubmit = useMemo(
     () => (
       <section {...stepProps(isStepUserSubmit)}>
-        <h3 className="mb-3">Ready to create your account</h3>
+        <h3 className="mb-3">{t("register.ready")}</h3>
         <div className="d-flex justify-content-between">
           <button type="button" className="btn btn-secondary" onClick={back}>
-            Back
+            {t("common.back")}
           </button>
           <button type="submit" className="btn btn-primary">
-            Register
+            {t("register.submit")}
           </button>
         </div>
       </section>
@@ -559,7 +561,7 @@ export default function Register() {
         className="card shadow-card p-4 rounded-xl2 w-100"
         style={{ maxWidth: 720 }}
       >
-        <h2 className="text-h1 text-center mb-3">Register</h2>
+        <h2 className="text-h1 text-center mb-3">{t("register.title")}</h2>
 
         <div className="progress mb-3" role="progressbar" aria-valuemin={0} aria-valuemax={3} aria-valuenow={activeStep}>
           <div

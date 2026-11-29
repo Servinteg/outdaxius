@@ -2,8 +2,10 @@ import { useState, useEffect } from "react";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { useCompany } from "../hooks/useCompany";
+import { useI18n } from "../i18n/I18nContext";
 
 export default function AcceptInvitation() {
+  const { t } = useI18n();
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const { user, token } = useAuth();
@@ -25,7 +27,7 @@ export default function AcceptInvitation() {
   async function handleAccept(e) {
     if (e) e.preventDefault();
     if (!code) {
-      setError("No invitation code provided.");
+      setError(t("invite.noCode"));
       return;
     }
     setSubmitting(true);
@@ -33,12 +35,12 @@ export default function AcceptInvitation() {
     setError(null);
     try {
       await acceptInvitation(code);
-      setSuccess("Invitation accepted! Redirecting...");
+      setSuccess(t("invite.accepted"));
       setTimeout(() => {
         navigate("/main");
       }, 1500);
     } catch (err) {
-      setError(err.message || "Failed to accept invitation.");
+      setError(err.message || t("invite.failed"));
     } finally {
       setSubmitting(false);
     }
@@ -47,10 +49,10 @@ export default function AcceptInvitation() {
   return (
     <div className="container py-5">
       <div className="card shadow-card p-4 mx-auto" style={{maxWidth: 480}}>
-        <h2 className="mb-3">Accept Invitation</h2>
+        <h2 className="mb-3">{t("invite.title")}</h2>
         <form onSubmit={handleAccept}>
           <div className="mb-3">
-            <label htmlFor="code" className="form-label">Invitation Code</label>
+            <label htmlFor="code" className="form-label">{t("invite.code")}</label>
             <input
               type="text"
               id="code"
@@ -64,7 +66,7 @@ export default function AcceptInvitation() {
           {error && <div className="alert alert-danger">{error}</div>}
           {success && <div className="alert alert-success">{success}</div>}
           <button className="btn btn-primary" type="submit" disabled={submitting || !code}>
-            {submitting ? "Processing..." : "Accept Invitation"}
+            {submitting ? t("invite.processing") : t("invite.title")}
           </button>
         </form>
         <button
@@ -72,7 +74,7 @@ export default function AcceptInvitation() {
           onClick={() => navigate("/main")}
           disabled={submitting}
         >
-          Back to Dashboard
+          {t("invite.backToDashboard")}
         </button>
       </div>
     </div>

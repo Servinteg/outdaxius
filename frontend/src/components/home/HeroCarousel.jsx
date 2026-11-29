@@ -1,7 +1,9 @@
 import React, { useEffect, useMemo, useState } from "react";
 import useApiList, { normalizeGallery } from "./useApiList.js";
+import { useI18n } from "../../i18n/I18nContext";
 
 export default function HeroCarousel() {
+  const { t } = useI18n();
   const { data: acts } = useApiList("/activities");
   const { data: progs } = useApiList("/programs/");
 
@@ -25,7 +27,7 @@ export default function HeroCarousel() {
   if (!n) {
     return (
       <div className="ratio ratio-21x9 bg-body-tertiary rounded-3 d-flex align-items-center justify-content-center">
-        <div className="text-muted">No images available</div>
+        <div className="text-muted">{t("home.noImages")}</div>
       </div>
     );
   }
@@ -57,8 +59,8 @@ export default function HeroCarousel() {
           style={{ width: 220, height: 120, objectFit: "cover", borderRadius: 12, opacity: 0.85, cursor: "pointer" }}
         />
       </div>
-      <button className="btn btn-light position-absolute top-50 start-0 translate-middle-y" onClick={prev} aria-label="Prev">‹</button>
-      <button className="btn btn-light position-absolute top-50 end-0 translate-middle-y" onClick={next} aria-label="Next">›</button>
+      <button className="btn btn-light position-absolute top-50 start-0 translate-middle-y" onClick={prev} aria-label={t("common.prev")}>‹</button>
+      <button className="btn btn-light position-absolute top-50 end-0 translate-middle-y" onClick={next} aria-label={t("common.next")}>›</button>
     </div>
   );
 }

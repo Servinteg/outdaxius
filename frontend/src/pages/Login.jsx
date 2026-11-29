@@ -1,12 +1,14 @@
 import React, { useState } from "react";
 import { useAuth } from "../context/AuthContext";
 import { useNavigate, Link } from "react-router-dom";
+import { useI18n } from "../i18n/I18nContext";
 
 const EMAIL_RX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function Login() {
   const { login, requestPasswordReset } = useAuth();
   const nav = useNavigate();
+  const { t } = useI18n();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -17,8 +19,8 @@ export default function Login() {
 
   const validate = () => {
     const fe = { email: "", password: "" };
-    if (!EMAIL_RX.test(email)) fe.email = "Email inválido";
-    if (password.length < 8) fe.password = "Mínimo 8 caracteres";
+    if (!EMAIL_RX.test(email)) fe.email = t("login.errEmail");
+    if (password.length < 8) fe.password = t("login.errPasswordMin");
     setFieldErr(fe);
     return !fe.email && !fe.password;
   };
@@ -36,7 +38,7 @@ export default function Login() {
         nav("/", { replace: true });
       }
     } catch (e) {
-      setErr(e.message || "Error de inicio de sesión");
+      setErr(e.message || t("login.errLogin"));
     } finally {
       setLoading(false);
     }
@@ -45,15 +47,15 @@ export default function Login() {
   const onForgot = async () => {
     setErr(""); setResetNotice("");
     if (!EMAIL_RX.test(email)) {
-      setFieldErr((p) => ({ ...p, email: "Ingresa un email válido para recuperar" }));
+      setFieldErr((p) => ({ ...p, email: t("login.errEmailForReset") }));
       return;
     }
     setLoading(true);
     try {
       await requestPasswordReset(email);
-      setResetNotice("Si el email existe, se envió un enlace de recuperación.");
+      setResetNotice(t("login.resetSent"));
     } catch (e) {
-      setErr(e.message || "No se pudo iniciar recuperación");
+      setErr(e.message || t("login.errReset"));
     } finally {
       setLoading(false);
     }
@@ -65,7 +67,7 @@ export default function Login() {
         <div className="col-md-5">
           <div className="card shadow-card rounded-xl2">
             <div className="card-body">
-              <h2 className="text-h2 mb-3">Login</h2>
+              <h2 className="text-h2 mb-3">{t("login.title")}</h2>
 
               {err && <p className="text-state-danger mb-2">{err}</p>}
               {resetNotice && <p className="text-state-success mb-2">{resetNotice}</p>}
@@ -75,7 +77,7 @@ export default function Login() {
                   <input
                     type="email"
                     className={`form-control ${fieldErr.email ? "is-invalid" : ""}`}
-                    placeholder="Email"
+                    placeholder={t("login.email")}
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     autoComplete="username"
@@ -88,7 +90,7 @@ export default function Login() {
                   <input
                     type="password"
                     className={`form-control ${fieldErr.password ? "is-invalid" : ""}`}
-                    placeholder="Password"
+                    placeholder={t("login.password")}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     autoComplete="current-password"
@@ -98,14 +100,14 @@ export default function Login() {
                 </div>
 
                 <button type="submit" className="btn btn-primary w-100" disabled={loading}>
-                  {loading ? <span className="spinner-border spinner-border-sm" role="status" /> : "Sign in"}
+                  {loading ? <span className="spinner-border spinner-border-sm" role="status" /> : t("login.submit")}
                 </button>
 
                 <div className="d-flex justify-content-between mt-3">
                   <button type="button" className="btn btn-link p-0" onClick={onForgot} disabled={loading}>
-                    ¿Olvidaste tu contraseña?
+                    {t("login.forgot")}
                   </button>
-                  <Link to="/register" className="btn btn-link p-0">Crear cuenta</Link>
+                  <Link to="/register" className="btn btn-link p-0">{t("login.createAccount")}</Link>
                 </div>
               </form>
             </div>
