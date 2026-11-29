@@ -38,6 +38,35 @@ function Ok($msg)   { Write-Host "    $msg" -ForegroundColor Green }
 function Warn($msg) { Write-Host "    AVISO: $msg" -ForegroundColor Yellow }
 function Fail($msg) { Write-Host "`nERROR: $msg" -ForegroundColor Red; exit 1 }
 
+# Any error this script does not handle itself must still fail the run, not exit 0 silently.
+trap { Write-Host "`nERROR: $_" -ForegroundColor Red; exit 1 }
+
+# Runs a native program and returns its stdout. Windows PowerShell 5.1 turns anything a native
+# program writes to stderr into a terminating error under "Stop", so stderr is captured here
+# instead; the caller decides from $LASTEXITCODE whether the run failed.
+function Invoke-Native {
+    $exe  = $args[0]
+    $rest = @($args | Select-Object -Skip 1)   # always an array: a lone string splats wrongly
+    $ErrorActionPreference = "Continue"
+    $out = & $exe @rest 2>$null
+    return $out
+}
+
+# A usable Python must load its standard library from disk, from any directory. The probe runs
+# in an empty folder (a stray Lib\ in the current directory can stand in for a missing one, as
+# at this repo's root) and imports modules that are not frozen into python.exe -- os and
+# encodings are, so they prove nothing -- including the ones venv and pip need.
+function Test-Python($exe, $exeArgs) {
+    $probeDir = Join-Path ([IO.Path]::GetTempPath()) ("outdaxius-pyprobe-" + [guid]::NewGuid())
+    New-Item -ItemType Directory $probeDir | Out-Null
+    Push-Location $probeDir
+    try {
+        $v = Invoke-Native $exe @exeArgs -c "import json, ssl, venv, sys; print('%d.%d' % sys.version_info[:2])"
+        if ($LASTEXITCODE) { return $null }
+        return ($v | Select-Object -Last 1).Trim()
+    } finally { Pop-Location; Remove-Item $probeDir -Recurse -Force -ErrorAction SilentlyContinue }
+}
+
 # Hash of the given files, stored next to what they produced so reinstalls only happen on change.
 function Get-Stamp($files) { ($files | ForEach-Object { (Get-FileHash $_).Hash }) -join "" }
 
@@ -65,22 +94,27 @@ if ($cloudRoots | Where-Object { $Root.StartsWith($_, [StringComparison]::Ordina
 # --- Tools ---------------------------------------------------------------------------------
 Step "Revisando herramientas"
 if (-not (Get-Command git -ErrorAction SilentlyContinue)) { Fail "Git no esta instalado: winget install Git.Git" }
-Ok (git --version)
+Ok (Invoke-Native git --version)
 
 # Prefer the py launcher so the right version is picked even with several Pythons installed.
-$pyExe = $null; $pyArgs = @()
+$pyExe = $null; $pyArgs = @(); $foundPython = $null
 if (Get-Command py -ErrorAction SilentlyContinue) {
-    & py "-$PythonVersion" -c "import sys" 2>$null
-    if (-not $LASTEXITCODE) { $pyExe = "py"; $pyArgs = @("-$PythonVersion") }
+    $foundPython = Test-Python "py" @("-$PythonVersion")
+    if ($foundPython) { $pyExe = "py"; $pyArgs = @("-$PythonVersion") }
 }
-if (-not $pyExe -and (Get-Command python -ErrorAction SilentlyContinue)) { $pyExe = "python" }
-if (-not $pyExe) { Fail "Python no esta instalado: winget install Python.Python.$PythonVersion" }
-$foundPython = (& $pyExe @pyArgs -c "import sys; print('%d.%d' % sys.version_info[:2])").Trim()
+if (-not $pyExe -and (Get-Command python -ErrorAction SilentlyContinue)) {
+    $foundPython = Test-Python "python" @()
+    if ($foundPython) { $pyExe = "python" }
+}
+if (-not $pyExe) {
+    Fail ("No hay un Python $PythonVersion que funcione (no instalado, o instalado sin su biblioteca estandar). " +
+          "Instalalo o reparalo con: winget install --force Python.Python.$PythonVersion")
+}
 if ($foundPython -ne $PythonVersion) { Warn "Python $foundPython encontrado; el proyecto usa $PythonVersion (winget install Python.Python.$PythonVersion)." }
 else { Ok "Python $foundPython" }
 
 if (-not (Get-Command node -ErrorAction SilentlyContinue)) { Fail "Node.js no esta instalado: winget install OpenJS.NodeJS.LTS" }
-$foundNode = (node --version).Trim()
+$foundNode = (Invoke-Native node --version).Trim()
 if ([int]($foundNode.TrimStart("v").Split(".")[0]) -ne $NodeMajor) { Warn "Node $foundNode encontrado; el proyecto usa Node $NodeMajor." }
 else { Ok "Node $foundNode" }
 
@@ -123,10 +157,9 @@ if (-not (Test-Path $frontendEnv)) {
 # --- Backend dependencies ------------------------------------------------------------------
 Step "Preparando el entorno de Python (venv en la raiz del repo)"
 if (Test-Path $Python) {
-    & $Python -c "import sys" 2>$null
-    if ($LASTEXITCODE) { Fail "El venv existente esta roto. Borra la carpeta venv y vuelve a ejecutar Setup.cmd." }
+    if (-not (Test-Python $Python @())) { Fail "El venv existente esta roto. Borra la carpeta venv y vuelve a ejecutar Setup.cmd." }
 } else {
-    & $pyExe @pyArgs -m venv $Venv
+    Invoke-Native $pyExe @pyArgs -m venv $Venv | Out-Null
     if ($LASTEXITCODE) { Fail "No se pudo crear el venv." }
     Ok "venv creado"
 }
@@ -135,8 +168,8 @@ $reqFiles = @("requirements.txt", "requirements-dev.txt") | ForEach-Object { Joi
 $reqStamp = Join-Path $Venv ".outdaxius-requirements"
 if (-not (Test-Path $reqStamp) -or (Get-Content $reqStamp) -ne (Get-Stamp $reqFiles)) {
     Write-Host "    Instalando requirements del backend ..."
-    & $Python -m pip install -q --upgrade pip
-    & $Python -m pip install -q -r (Join-Path $Backend "requirements-dev.txt")
+    Invoke-Native $Python -m pip install -q --upgrade pip | Out-Null
+    Invoke-Native $Python -m pip install -q -r (Join-Path $Backend "requirements-dev.txt") | Out-Null
     if ($LASTEXITCODE) { Fail "pip install fallo." }
     Set-Content $reqStamp (Get-Stamp $reqFiles)
 }
@@ -149,7 +182,7 @@ $nodeStamp = Join-Path $Frontend "node_modules\.outdaxius-lock"
 if (-not (Test-Path $nodeStamp) -or (Get-Content $nodeStamp) -ne (Get-Stamp @($lock))) {
     Write-Host "    Instalando paquetes npm ..."
     Push-Location $Frontend
-    try { npm ci --no-audit --no-fund; if ($LASTEXITCODE) { Fail "npm ci fallo." } } finally { Pop-Location }
+    try { Invoke-Native npm ci --no-audit --no-fund | Out-Null; if ($LASTEXITCODE) { Fail "npm ci fallo." } } finally { Pop-Location }
     Set-Content $nodeStamp (Get-Stamp @($lock))
 }
 Ok "Dependencias del frontend al dia"
