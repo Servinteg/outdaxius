@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { useAuth } from "../context/AuthContext";
 import { useToast } from "../context/ToastContext";
 import SearchableSelect from "../components/SearchableSelect";
+import SupportNudge from "../components/SupportNudge";
 import { api, ApiError } from "../lib/api";
 
 export default function CreateProgram() {
@@ -18,6 +19,7 @@ export default function CreateProgram() {
   });
   const [gallery, setGallery] = useState([]);
   const [error, setError] = useState("");
+  const [createdCount, setCreatedCount] = useState(0);
 
   // States para tipos
   const [types, setTypes] = useState([]);
@@ -101,6 +103,7 @@ export default function CreateProgram() {
       const created = await api.post("/programs/", payload);
       console.log("Program created:", created);
       toast.success("Program created successfully!");
+      setCreatedCount((n) => n + 1);
 
       // Reset form
       setForm({
@@ -124,6 +127,7 @@ export default function CreateProgram() {
       <div className="card shadow-card rounded-xl2">
         <div className="card-body">
           <h2 className="text-h2 mb-4">Create Program</h2>
+          <SupportNudge trigger={createdCount} />
           {error && <div className="alert alert-danger">{error}</div>}
 
           {step === 1 && (
