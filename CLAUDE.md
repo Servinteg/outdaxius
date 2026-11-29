@@ -147,15 +147,23 @@ Reglas de la arquitectura a respetar:
 
 ## 5. Deployment
 
-- El deployment actual y real es **Vercel + Neon**, y **existe y está vivo** (verificado el
-  2026-08-16 conectando a la base). `vercel.json` en la raíz define dos servicios Vercel:
-  `frontend` (root `frontend/`, framework Vite, con rewrite SPA a `index.html`) y `backend`
-  (root `backend/`, entrypoint `api/index.py`). Los rewrites globales enrutan `/api/*` al
-  servicio backend y todo lo demás al frontend. `git push` a la rama desplegada dispara el
-  auto-deploy de Vercel.
-- **La base de datos en línea es Neon** (`neondb`, región `us-east-1`), independiente de la base
-  local de desarrollo. Su cadena de conexión vive en las variables de entorno de Vercel y en el
-  panel de Neon, **nunca en el repositorio**. Neon ofrece endpoint *pooled* y *unpooled*; para
+- El deployment actual es **Vercel + Neon**, montado el 2026-11-29 y verificado ese día
+  (catálogo con datos y logins demo respondiendo 200):
+  - Sitio: **https://outdaxius-chi.vercel.app** — proyecto Vercel `outdaxius` del equipo
+    `jreyes2` (plan Hobby), conectado a GitHub `Servinteg/outdaxius`. `git push` a `main`
+    dispara el auto-deploy a producción.
+  - `outdaxius.vercel.app` (sin `-chi`) **NO es este proyecto**: es el despliegue anterior, en
+    otra cuenta de Vercel y con otra base Neon sin los datos demo. No lo uses para verificar.
+- `vercel.json` en la raíz define dos servicios Vercel: `frontend` (root `frontend/`, framework
+  Vite, con rewrite SPA a `index.html`) y `backend` (root `backend/`, entrypoint
+  `api/index.py`). Los rewrites globales enrutan `/api/*` al servicio backend y todo lo demás al
+  frontend.
+- **La base de datos en línea es Neon**: proyecto `outdaxius` (`calm-unit-71317988`), base
+  `neondb`, región `us-east-1`, independiente de la base local de desarrollo. Se creó vacía el
+  2026-11-19 con `scripts/bootstrap_schema.py` y se pobló con `scripts/seed_demo.py`. Su cadena
+  de conexión vive en las variables de entorno de Vercel y en el panel de Neon, **nunca en el
+  repositorio** (una copia local está en `scratchpad/vercel.env`, gitignored). Neon ofrece
+  endpoint *pooled* y *unpooled*; para
   `pg_dump`, `psql` y Alembic usa el **unpooled**, y recuerda que esas herramientas no entienden
   el prefijo `postgresql+psycopg2://` de SQLAlchemy — hay que dejarlo en `postgresql://`.
 - **Qué es este despliegue y qué no.** Es un entorno de **vista previa**: sirve para ver cómo
@@ -163,16 +171,12 @@ Reglas de la arquitectura a respetar:
   reales ni datos de terceros.** Eso baja el riesgo de intervenir sobre él, pero no lo anula:
   es la única copia de ese estado salvo que se haga backup explícito, y es lo que vería un
   cliente. Trátalo como demostrable, no como desechable.
-- **Riesgo real y ya materializado: las migraciones a Neon son manuales y se han quedado atrás.**
-  El 2026-08-16 se encontró Neon en `0005_team_is_active` mientras el código desplegado esperaba
-  `0006_demo_payment_provider`. La consecuencia práctica era que el proveedor de pago demo —el
-  mecanismo pensado precisamente para enseñar la plataforma sin cuenta de Flow— fallaba en
-  línea por violación de check constraint. Se aplicó y se verificó ese mismo día. **Después de
+- **Las migraciones a Neon son manuales.** En la base anterior se quedaron atrás (2026-08-16:
+  Neon en `0005_team_is_active` con el código esperando `0006_demo_payment_provider`, lo que
+  rompía el proveedor de pago demo en línea). La base actual nació en `0006`. **Después de
   cada push que incluya una migración, comprueba `alembic current` contra Neon.**
-- Las bases local y Neon **divergen**: comparten un ancestro común (programas, actividades,
-  reservas y horarios idénticos) pero Neon acumula los registros hechos en el sitio en línea
-  (usuarios, compañías y equipos creados por `ensure_personal_team`). No asumas que lo que ves
-  en local es lo que hay en línea.
+- Las bases local y Neon **divergen**: Neon contiene los datos demo de `seed_demo.py` más lo que
+  se registre en el sitio en línea. No asumas que lo que ves en local es lo que hay en línea.
 - `render.yaml` (config obsoleta de Render) se eliminó el 2026-11-19. La fuente de verdad del
   despliegue es `vercel.json` y el código de `app/main.py`.
 - El frontend en producción llama a `/api` en el mismo dominio (default de `lib/api.js` cuando
