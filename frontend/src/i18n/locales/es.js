@@ -1,7 +1,10 @@
 // frontend/src/i18n/locales/es.js — idioma por defecto.
 // Cubre la parte pública (cabecera, Home, catálogo, modales de ver/reservar, login, registro,
-// perfil de compañía, checkout demo, promociones). El panel se traduce en una fase posterior.
+// perfil de compañía, checkout demo, promociones). El panel vive en panel.es.js.
+import panelEs from "./panel.es";
+
 export default {
+  panel: panelEs,
   common: {
     loading: "Cargando…",
     save: "Guardar",
@@ -33,6 +36,7 @@ export default {
     activities: "Actividades",
   },
   home: {
+    viewOnMaps: "Ver en Google Maps",
     heroTitle: "Potenciamos a compañías de turismo y guías de aventura",
     heroLead:
       "Gestiona itinerarios, reservas y relación con tus clientes en una sola plataforma. Desde pequeñas agencias hasta guías certificados: haz crecer tu negocio outdoor con confianza.",
@@ -67,6 +71,8 @@ export default {
   },
   about: { title: "Acerca de nosotros:" },
   catalog: {
+    newActivity: "Nueva actividad",
+    newProgram: "Nuevo programa",
     activity: "Actividad",
     program: "Programa",
     guide: "Guía",
@@ -87,6 +93,7 @@ export default {
     upcomingMany: "{n} horarios próximos",
   },
   view: {
+    addPassenger: "Agregar pasajero",
     cover: "Portada",
     type: "Tipo:",
     location: "Ubicación:",

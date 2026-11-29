@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from "react";
 import { api, ApiError } from "../lib/api";
+import { useI18n } from "../i18n/I18nContext";
 
 export default function EditProgramModal({ program, onClose, onSaved, onDeleted }) {
+  const { t } = useI18n();
   const [form, setForm] = useState({
     title: "",
     description: "",
@@ -101,7 +103,7 @@ export default function EditProgramModal({ program, onClose, onSaved, onDeleted 
     if (activity?.type?.type_name) {
       return activity.type.type_name;
     }
-    return "Activity";
+    return t("panel.EditProgramModal.activity");
   };
 
   const handleSave = async () => {
@@ -131,7 +133,7 @@ export default function EditProgramModal({ program, onClose, onSaved, onDeleted 
         try {
           await api.post(`/programs/${program.id}/activities`, toAdd); // array de UUIDs
         } catch (addErr) {
-          throw new Error(`Error linking activities: ${addErr.message}`);
+          throw new Error(t("panel.EditProgramModal.linkError", { msg: addErr.message }));
         }
       }
 
@@ -139,7 +141,7 @@ export default function EditProgramModal({ program, onClose, onSaved, onDeleted 
         try {
           await api.delete(`/programs/${program.id}/activities/${id}`);
         } catch {
-          throw new Error(`Error unlinking activity ${id}`);
+          throw new Error(t("panel.EditProgramModal.unlinkError", { id }));
         }
       }
 
@@ -178,7 +180,7 @@ export default function EditProgramModal({ program, onClose, onSaved, onDeleted 
       <div className="modal-dialog modal-xl modal-dialog-centered">
         <div className="modal-content shadow-modal rounded-xl2">
           <div className="modal-header">
-            <h2 className="text-h2 mb-0">Edit Program</h2>
+            <h2 className="text-h2 mb-0">{t("panel.EditProgramModal.editProgram")}</h2>
             <button type="button" className="btn-close" onClick={onClose}></button>
           </div>
 
@@ -191,20 +193,20 @@ export default function EditProgramModal({ program, onClose, onSaved, onDeleted 
 
             <input
               className="form-control mb-3"
-              placeholder="Title"
+              placeholder={t("panel.EditProgramModal.title")}
               value={form.title}
               onChange={(e) => setField("title", e.target.value)}
             />
             <textarea
               className="form-control mb-3"
-              placeholder="Description"
+              placeholder={t("panel.EditProgramModal.description")}
               value={form.description}
               onChange={(e) => setField("description", e.target.value)}
             />
             <div className="d-flex gap-2 mb-3">
               <input
                 className="form-control"
-                placeholder="Program Type (read-only)"
+                placeholder={t("panel.EditProgramModal.programTypeReadOnly")}
                 value={program?.type?.type_name || ""}
                 disabled
                 readOnly
@@ -213,7 +215,7 @@ export default function EditProgramModal({ program, onClose, onSaved, onDeleted 
                 type="number"
                 min={1}
                 className="form-control"
-                placeholder="Min activities"
+                placeholder={t("panel.EditProgramModal.minActivities")}
                 value={form.min_activities}
                 onChange={(e) =>
                   setField("min_activities", Math.max(1, Number(e.target.value) || 1))
@@ -221,18 +223,18 @@ export default function EditProgramModal({ program, onClose, onSaved, onDeleted 
               />
             </div>
 
-            <h3 className="fw-semibold mb-2">Gallery</h3>
+            <h3 className="fw-semibold mb-2">{t("panel.EditProgramModal.gallery")}</h3>
             {gallery.map((item, idx) => (
               <div key={idx} className="d-flex align-items-center gap-2 mb-2">
                 <input
                   className="form-control w-25"
-                  placeholder="Tag"
+                  placeholder={t("panel.EditProgramModal.tag")}
                   value={item.tag}
                   onChange={(e) => updateGalleryItem(idx, "tag", e.target.value)}
                 />
                 <input
                   className="form-control flex-grow-1"
-                  placeholder="Image URL"
+                  placeholder={t("panel.EditProgramModal.imageUrl")}
                   value={item.url}
                   onChange={(e) => updateGalleryItem(idx, "url", e.target.value)}
                 />
@@ -254,7 +256,7 @@ export default function EditProgramModal({ program, onClose, onSaved, onDeleted 
               </div>
             ))}
             <button onClick={addGalleryItem} className="btn btn-light mb-3" type="button">
-              + Add Image
+              + {t("panel.common.addImage")}
             </button>
 
             <div className="form-check mb-3">
@@ -266,12 +268,12 @@ export default function EditProgramModal({ program, onClose, onSaved, onDeleted 
                 onChange={(e) => setField("is_shared", e.target.checked)}
               />
               <label className="form-check-label" htmlFor="editProgramIsShared">
-                Allow teams in other companies to schedule this program
+                {t("panel.EditProgramModal.allowTeamsInOtherCompanies")}
               </label>
             </div>
 
             {/* Chips de asignadas */}
-            <h3 className="fw-semibold mt-4 mb-2">Assigned Activities</h3>
+            <h3 className="fw-semibold mt-4 mb-2">{t("panel.EditProgramModal.assignedActivities")}</h3>
             <div className="d-flex flex-wrap gap-2 mb-3">
               {assigned
                 .filter((a) => selectedActivities.includes(a.id))
@@ -282,7 +284,7 @@ export default function EditProgramModal({ program, onClose, onSaved, onDeleted 
                   >
                     <span className="fw-semibold">{a.title}</span>
                     <span className="small">
-                      {getActivityTypeName(a)} · {a.location?.display_name || "No location"}
+                      {getActivityTypeName(a)} · {a.location?.display_name || t("panel.EditProgramModal.noLocation")}
                     </span>
                     <button
                       type="button"
@@ -296,17 +298,17 @@ export default function EditProgramModal({ program, onClose, onSaved, onDeleted 
             </div>
 
             {/* Buscador y resultados */}
-            <h3 className="fw-semibold mt-2 mb-2">Add activities</h3>
+            <h3 className="fw-semibold mt-2 mb-2">{t("panel.EditProgramModal.addActivities")}</h3>
             <div className="d-flex gap-2 mb-2">
               <input
                 className="form-control"
-                placeholder="Search by title, type or location…"
+                placeholder={t("panel.EditProgramModal.searchByTitleTypeOr")}
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && runSearch()}
               />
               <button className="btn btn-light" onClick={runSearch} disabled={searching} type="button">
-                {searching ? "Searching…" : "Search"}
+                {searching ? t("panel.EditProgramModal.searching") : t("panel.EditProgramModal.search")}
               </button>
             </div>
 
@@ -321,7 +323,7 @@ export default function EditProgramModal({ program, onClose, onSaved, onDeleted 
                     <div className="text-truncate" style={{ maxWidth: "75%" }}>
                       <div className="fw-semibold text-truncate">{a.title}</div>
                       <div className="small text-muted text-truncate">
-                        {getActivityTypeName(a)} · {a.location?.display_name || "No location"}
+                        {getActivityTypeName(a)} · {a.location?.display_name || t("panel.EditProgramModal.noLocation")}
                       </div>
                     </div>
                     {selected ? (
@@ -330,7 +332,7 @@ export default function EditProgramModal({ program, onClose, onSaved, onDeleted 
                         onClick={() => removeOne(a.id)}
                         type="button"
                       >
-                        Remove
+                        {t("panel.EditProgramModal.remove")}
                       </button>
                     ) : (
                       <button
@@ -338,7 +340,7 @@ export default function EditProgramModal({ program, onClose, onSaved, onDeleted 
                         onClick={() => addOne(a)}
                         type="button"
                       >
-                        Add
+                        {t("panel.EditProgramModal.add")}
                       </button>
                     )}
                   </li>
@@ -349,13 +351,13 @@ export default function EditProgramModal({ program, onClose, onSaved, onDeleted 
 
           <div className="modal-footer">
             <button onClick={onClose} className="btn btn-secondary" type="button">
-              Cancel
+              {t("panel.EditProgramModal.cancel")}
             </button>
             <button onClick={handleDelete} disabled={deleting} className="btn btn-outline-danger" type="button">
-              {deleting ? "Deleting..." : "Delete"}
+              {deleting ? t("panel.EditProgramModal.deleting") : t("panel.EditProgramModal.delete")}
             </button>
             <button onClick={handleSave} disabled={saving} className="btn btn-primary" type="button">
-              {saving ? "Saving..." : "Save"}
+              {saving ? t("panel.EditProgramModal.saving") : t("panel.EditProgramModal.save")}
             </button>
           </div>
         </div>

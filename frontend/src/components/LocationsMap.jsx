@@ -3,6 +3,7 @@ import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
 import AutoZoom from "./AutoZoom";
 import L from "leaflet";
 import { api } from "../lib/api";
+import { useI18n } from "../i18n/I18nContext";
 
 const icon = new L.Icon({
   iconUrl: "https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png",
@@ -15,6 +16,7 @@ const icon = new L.Icon({
 });
 
 export default function LocationsMap() {
+  const { t } = useI18n();
   const [locations, setLocations] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -65,7 +67,7 @@ export default function LocationsMap() {
                     rel="noopener noreferrer"
                     className="small"
                   >
-                    View on Google Maps
+                    {t("home.viewOnMaps")}
                   </a>
                 )}
               </Popup>

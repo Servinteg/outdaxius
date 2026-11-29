@@ -1,5 +1,8 @@
 // frontend/src/i18n/locales/en.js — same keys as es.js. Missing keys fall back to Spanish.
+import panelEn from "./panel.en";
+
 export default {
+  panel: panelEn,
   common: {
     loading: "Loading…",
     save: "Save",
@@ -31,6 +34,7 @@ export default {
     activities: "Activities",
   },
   home: {
+    viewOnMaps: "View on Google Maps",
     heroTitle: "Empowering Tourism Companies & Adventure Guides",
     heroLead:
       "Manage itineraries, bookings, and client engagement in one powerful platform. From small agencies to certified guides - scale your outdoor business with confidence.",
@@ -65,6 +69,8 @@ export default {
   },
   about: { title: "About us:" },
   catalog: {
+    newActivity: "New Activity",
+    newProgram: "New Program",
     activity: "Activity",
     program: "Program",
     guide: "Guide",
@@ -85,6 +91,7 @@ export default {
     upcomingMany: "{n} upcoming schedules",
   },
   view: {
+    addPassenger: "Add passenger",
     cover: "Cover",
     type: "Type:",
     location: "Location:",

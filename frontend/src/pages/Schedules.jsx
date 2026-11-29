@@ -2,8 +2,10 @@ import React, { useEffect, useState } from "react";
 import { useAuth } from "../context/AuthContext";
 import { api } from "../lib/api";
 import AssignmentsModal from "../components/AssignmentsModal";
+import { useI18n } from "../i18n/I18nContext";
 
 export default function Schedules() {
+  const { t } = useI18n();
   const { token, user, loading } = useAuth();
   const [programSchedules, setProgramSchedules] = useState([]);
   const [activitySchedules, setActivitySchedules] = useState([]);
@@ -70,7 +72,7 @@ export default function Schedules() {
       setActivitySchedules(deduplicateById(actNormalized));
     } catch (err) {
       console.error(err);
-      setError("Error fetching schedules");
+      setError(t("panel.Schedules.errorFetchingSchedules"));
     }
   };
 
@@ -84,32 +86,32 @@ export default function Schedules() {
     <div className="min-vh-100 d-flex flex-column bg-surface-light">
       <main className="flex-grow-1 container-lg px-3 py-4">
         <div className="d-flex justify-content-between align-items-center mb-1">
-          <h2 className="text-h1">Schedules</h2>
+          <h2 className="text-h1">{t("panel.Schedules.schedules")}</h2>
         </div>
-        <p className="text-muted mb-4">Showing schedules created by your team or company.</p>
+        <p className="text-muted mb-4">{t("panel.Schedules.showingSchedulesCreatedByYour")}</p>
 
         {error && <p className="text-state-danger">{error}</p>}
 
         {/* Program Schedules */}
-        <h3 className="mt-4">Program Schedules</h3>
+        <h3 className="mt-4">{t("panel.Schedules.programSchedules")}</h3>
         <div className="table-responsive mb-5">
           <table className="table table-striped align-middle">
             <thead>
               <tr>
-                <th>Title</th>
-                <th>Start</th>
-                <th>End</th>
-                <th>Max Participants</th>
-                <th>Bookings</th>
-                <th>Price</th>
-                <th>Updated</th>
-                <th>Status</th>
+                <th>{t("panel.Schedules.title")}</th>
+                <th>{t("panel.Schedules.start")}</th>
+                <th>{t("panel.Schedules.end")}</th>
+                <th>{t("panel.Schedules.maxParticipants")}</th>
+                <th>{t("panel.Schedules.bookings")}</th>
+                <th>{t("panel.Schedules.price")}</th>
+                <th>{t("panel.Schedules.updated")}</th>
+                <th>{t("panel.Schedules.status")}</th>
               </tr>
             </thead>
             <tbody>
               {programSchedules.length === 0 ? (
                 <tr>
-                  <td colSpan={8} className="text-center">No program schedules found</td>
+                  <td colSpan={8} className="text-center">{t("panel.Schedules.noProgramSchedulesFound")}</td>
                 </tr>
               ) : (
                 programSchedules.map((p) => (
@@ -121,7 +123,7 @@ export default function Schedules() {
                     <td>{p.bookings_count}</td>
                     <td>{p.price ? `$${p.price}` : "-"}</td>
                     <td>{p.updated_at ? new Date(p.updated_at).toLocaleString() : "-"}</td>
-                    <td>{p.status}</td>
+                    <td>{(t("panel.status")?.[p.status] || p.status)}</td>
                   </tr>
                 ))
               )}
@@ -130,27 +132,27 @@ export default function Schedules() {
         </div>
 
         {/* Activity Schedules */}
-        <h3 className="mt-4">Activity Schedules</h3>
+        <h3 className="mt-4">{t("panel.Schedules.activitySchedules")}</h3>
         <div className="table-responsive">
           <table className="table table-striped align-middle">
             <thead>
               <tr>
-                <th>Related Program</th>
-                <th>Title</th>
-                <th>Start</th>
-                <th>End</th>
-                <th>Max Participants</th>
-                <th>Bookings</th>
-                <th>Price</th>
-                <th>Updated</th>
-                <th>Status</th>
-                {user?.role !== "client" && <th>Staffing</th>}
+                <th>{t("panel.Schedules.relatedProgram")}</th>
+                <th>{t("panel.Schedules.title")}</th>
+                <th>{t("panel.Schedules.start")}</th>
+                <th>{t("panel.Schedules.end")}</th>
+                <th>{t("panel.Schedules.maxParticipants")}</th>
+                <th>{t("panel.Schedules.bookings")}</th>
+                <th>{t("panel.Schedules.price")}</th>
+                <th>{t("panel.Schedules.updated")}</th>
+                <th>{t("panel.Schedules.status")}</th>
+                {user?.role !== "client" && <th>{t("panel.Schedules.staffing")}</th>}
               </tr>
             </thead>
             <tbody>
               {activitySchedules.length === 0 ? (
                 <tr>
-                  <td colSpan={user?.role !== "client" ? 10 : 9} className="text-center">No activity schedules found</td>
+                  <td colSpan={user?.role !== "client" ? 10 : 9} className="text-center">{t("panel.Schedules.noActivitySchedulesFound")}</td>
                 </tr>
               ) : (
                 activitySchedules.map((a) => (
@@ -163,12 +165,12 @@ export default function Schedules() {
                     <td>{a.bookings_count}</td>
                     <td>{a.price ? `$${a.price}` : "-"}</td>
                     <td>{a.updated_at ? new Date(a.updated_at).toLocaleString() : "-"}</td>
-                    <td>{a.status}</td>
+                    <td>{(t("panel.status")?.[a.status] || a.status)}</td>
                     {user?.role !== "client" && (
                       <td>
                         {a.team_id && a.selling_company_id ? (
                           <button className="btn btn-sm btn-outline-primary" onClick={() => setStaffingSchedule(a)}>
-                            Staff
+                            {t("panel.Schedules.staff")}
                           </button>
                         ) : (
                           <span className="text-muted small">-</span>

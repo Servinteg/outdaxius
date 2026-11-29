@@ -3,8 +3,10 @@ import React, { useState, useEffect } from "react";
 import { useAuth } from "../context/AuthContext";
 import { useToast } from "../context/ToastContext";
 import { api, ApiError } from "../lib/api";
+import { useI18n } from "../i18n/I18nContext";
 
 export default function CreateSchedule() {
+  const { t } = useI18n();
   const { token } = useAuth();
   const toast = useToast();
   const [step, setStep] = useState(1);
@@ -90,14 +92,14 @@ export default function CreateSchedule() {
           await api.post(`/activity-schedules/`, payload);
         } catch (err) {
           if (err instanceof ApiError && err.status === 401) {
-            throw new Error("Tu sesión expiró o no estás autenticado.");
+            throw new Error(t("panel.CreateSchedule.tuSesiNExpirO"));
           }
           if (err instanceof ApiError && err.status === 403) {
-            throw new Error("No tienes permisos para crear horarios de programas.");
+            throw new Error(t("panel.CreateSchedule.noTienesPermisosParaCrear"));
           }
-          throw new Error("Error creando el horario del programa");
+          throw new Error(t("panel.CreateSchedule.errorCreandoElHorarioDel"));
         }
-        toast.success("Activity schedule created!");
+        toast.success(t("panel.CreateSchedule.activityScheduleCreated"));
       } else if (mode === "program") {
         // Crear program schedule
         const programPayload = {
@@ -110,17 +112,17 @@ export default function CreateSchedule() {
         try {
           parent = await api.post(`/program-schedules/`, programPayload);
         } catch {
-          throw new Error("Error creating program schedule");
+          throw new Error(t("panel.CreateSchedule.errorCreatingProgramSchedule"));
         }
 
         // Crear hijos (itinerarios)
         for (let [id, times] of Object.entries(activitySchedules)) {
           if (!times.start || !times.end) {
-            throw new Error("All activities must have schedules");
+            throw new Error(t("panel.CreateSchedule.allActivitiesMustHaveSchedules"));
           }
           // Validación de ventana
           if (times.start < form.start_time || times.end > form.end_time) {
-            throw new Error("Activity schedules must be inside program timeframe");
+            throw new Error(t("panel.CreateSchedule.activitySchedulesMustBeInside"));
           }
           const actPayload = {
             program_schedule_id: parent.id,
@@ -131,11 +133,11 @@ export default function CreateSchedule() {
           try {
             await api.post(`/activity-schedules/`, actPayload);
           } catch {
-            throw new Error("Error creating activity schedule");
+            throw new Error(t("panel.CreateSchedule.errorCreatingActivitySchedule"));
           }
         }
 
-        toast.success("Program and activity schedules created!");
+        toast.success(t("panel.CreateSchedule.programAndActivitySchedulesCreated"));
       }
     } catch (e) {
       setError(e.message);
@@ -146,27 +148,27 @@ export default function CreateSchedule() {
     <div className="container my-4">
       <div className="card shadow-card rounded-xl2">
         <div className="card-body">
-          <h2 className="text-h2 mb-4">Create Schedule</h2>
+          <h2 className="text-h2 mb-4">{t("panel.CreateSchedule.createSchedule")}</h2>
           {error && <p className="text-state-danger">{error}</p>}
 
           {/* STEP 1 */}
           {step === 1 && (
             <>
-              <h3 className="text-h3 mb-3">Choose Schedule Type</h3>
+              <h3 className="text-h3 mb-3">{t("panel.CreateSchedule.chooseScheduleType")}</h3>
               <div className="d-flex gap-3 mb-3">
                 <button
                   type="button"
                   className={`btn ${mode === "program" ? "btn-primary" : "btn-light"}`}
                   onClick={() => setMode("program")}
                 >
-                  Program Schedule
+                  {t("panel.CreateSchedule.programSchedule")}
                 </button>
                 <button
                   type="button"
                   className={`btn ${mode === "activity" ? "btn-primary" : "btn-light"}`}
                   onClick={() => setMode("activity")}
                 >
-                  Activity Schedule
+                  {t("panel.CreateSchedule.activitySchedule")}
                 </button>
               </div>
 
@@ -176,7 +178,7 @@ export default function CreateSchedule() {
                   value={form.program_id}
                   onChange={(e) => setField("program_id", e.target.value)}
                 >
-                  <option value="">-- Select Program --</option>
+                  <option value="">{t("panel.CreateSchedule.selectProgram")}</option>
                   {programs.map((p) => (
                     <option key={p.id} value={p.id}>
                       {p.title}
@@ -191,7 +193,7 @@ export default function CreateSchedule() {
                   value={form.activity_id}
                   onChange={(e) => setField("activity_id", e.target.value)}
                 >
-                  <option value="">-- Select Activity --</option>
+                  <option value="">{t("panel.CreateSchedule.selectActivity")}</option>
                   {activities.map((a) => (
                     <option key={a.id} value={a.id}>
                       {a.title}
@@ -209,7 +211,7 @@ export default function CreateSchedule() {
                 }
                 onClick={() => setStep(2)}
               >
-                Next
+                {t("panel.CreateSchedule.next")}
               </button>
             </>
           )}
@@ -217,7 +219,7 @@ export default function CreateSchedule() {
           {/* STEP 2: programa o actividad */}
           {step === 2 && (
             <>
-              <h3 className="text-h3 mb-3">Set {mode === "program" ? "Program" : "Activity"} Time</h3>
+              <h3 className="text-h3 mb-3">{mode === "program" ? t("panel.CreateSchedule.setProgramTime") : t("panel.CreateSchedule.setActivityTime")}</h3>
               <input
                 type="datetime-local"
                 className="form-control mb-3"
@@ -233,23 +235,23 @@ export default function CreateSchedule() {
               <input
                         type="number"
                         className="form-control mb-3"
-                        placeholder="Min participants"
+                        placeholder={t("panel.CreateSchedule.minParticipants")}
                         value={form.min_participants || ""}
                         onChange={(e) => setField("min_participants", e.target.value)}
                       />
                       <input
                         type="number"
                         className="form-control mb-3"
-                        placeholder="Max participants"
+                        placeholder={t("panel.CreateSchedule.maxParticipants")}
                         value={form.max_participants || ""}
                         onChange={(e) => setField("max_participants", e.target.value)}
                       />
               <div className="d-flex gap-2">
                 <button type="button" className="btn btn-secondary" onClick={() => setStep(1)}>
-                  Back
+                  {t("panel.CreateSchedule.back")}
                 </button>
                 <button type="button" className="btn btn-primary" onClick={() => setStep(3)}>
-                  Next
+                  {t("panel.CreateSchedule.next")}
                 </button>
               </div>
             </>
@@ -258,7 +260,7 @@ export default function CreateSchedule() {
           {/* STEP 3: Program extras */}
           {step === 3 && mode === "program" && (
             <>
-              <h3 className="text-h3 mb-3">Set Activity Schedules</h3>
+              <h3 className="text-h3 mb-3">{t("panel.CreateSchedule.setActivitySchedules")}</h3>
               {(programActivities || []).map((a) => (
                 <div key={a.id} className="mb-3">
                   <h4 className="fw-semibold">{a.title}</h4>
@@ -277,21 +279,21 @@ export default function CreateSchedule() {
                 </div>
               ))}
 
-              <h3 className="text-h3 mb-3 mt-4">Program Price</h3>
+              <h3 className="text-h3 mb-3 mt-4">{t("panel.CreateSchedule.programPrice")}</h3>
               <input
                 type="number"
                 className="form-control mb-3"
-                placeholder="Optional"
+                placeholder={t("panel.CreateSchedule.optional")}
                 value={form.price}
                 onChange={(e) => setField("price", e.target.value)}
               />
 
               <div className="d-flex gap-2">
                 <button type="button" className="btn btn-secondary" onClick={() => setStep(2)}>
-                  Back
+                  {t("panel.CreateSchedule.back")}
                 </button>
                 <button type="button" className="btn btn-success" onClick={handleSubmit}>
-                  Create
+                  {t("panel.CreateSchedule.create")}
                 </button>
               </div>
             </>
@@ -300,21 +302,21 @@ export default function CreateSchedule() {
           {/* STEP 3: Activity extras */}
           {step === 3 && mode === "activity" && (
             <>
-              <h3 className="text-h3 mb-3">Set Price</h3>
+              <h3 className="text-h3 mb-3">{t("panel.CreateSchedule.setPrice")}</h3>
               <input
                 type="number"
                 className="form-control mb-3"
-                placeholder="Optional"
+                placeholder={t("panel.CreateSchedule.optional")}
                 value={form.price}
                 onChange={(e) => setField("price", e.target.value)}
               />
 
               <div className="d-flex gap-2">
                 <button type="button" className="btn btn-secondary" onClick={() => setStep(2)}>
-                  Back
+                  {t("panel.CreateSchedule.back")}
                 </button>
                 <button type="button" className="btn btn-success" onClick={handleSubmit}>
-                  Create
+                  {t("panel.CreateSchedule.create")}
                 </button>
               </div>
             </>

@@ -1,5 +1,6 @@
 // frontend/src/context/ToastContext.jsx
 import { createContext, useCallback, useContext, useMemo, useRef, useState } from "react";
+import { useI18n } from "../i18n/I18nContext";
 
 const ToastContext = createContext(null);
 export const useToast = () => useContext(ToastContext);
@@ -11,6 +12,7 @@ const VARIANT_STYLES = {
 };
 
 export function ToastProvider({ children }) {
+  const { t: tr } = useI18n();
   const [toasts, setToasts] = useState([]);
   const idRef = useRef(0);
 
@@ -80,7 +82,7 @@ export function ToastProvider({ children }) {
               <button
                 type="button"
                 onClick={() => dismiss(t.id)}
-                aria-label="Close"
+                aria-label={tr("panel.ToastContext.close")}
                 style={{
                   background: "transparent",
                   border: "none",

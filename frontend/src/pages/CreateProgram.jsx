@@ -4,8 +4,10 @@ import { useToast } from "../context/ToastContext";
 import SearchableSelect from "../components/SearchableSelect";
 import SupportNudge from "../components/SupportNudge";
 import { api, ApiError } from "../lib/api";
+import { useI18n } from "../i18n/I18nContext";
 
 export default function CreateProgram() {
+  const { t: tr } = useI18n();
   const { token } = useAuth();
   const toast = useToast();
   const [step, setStep] = useState(1);
@@ -38,7 +40,7 @@ export default function CreateProgram() {
         console.log("Program types loaded:", data);
 
         if (!Array.isArray(data)) {
-          throw new Error("API did not return an array");
+          throw new Error(tr("panel.CreateProgram.apiDidNotReturnAn"));
         }
         
         setTypes(data);
@@ -46,11 +48,11 @@ export default function CreateProgram() {
         if (data.length > 0) {
           setForm(prev => ({ ...prev, program_type: data[0].id }));
         } else {
-          setTypesError("No program types found in database");
+          setTypesError(tr("panel.CreateProgram.noTypesInDb"));
         }
       } catch (err) {
         console.error("Error loading types:", err);
-        setTypesError(err.message || "Failed to load types");
+        setTypesError(err.message || tr("panel.CreateProgram.failedToLoadTypes"));
         setTypes([]);
       } finally {
         setLoadingTypes(false);
@@ -87,12 +89,12 @@ export default function CreateProgram() {
   const handleSubmit = async () => {
     setError("");
     if (!token) {
-      setError("Session not valid. Login.");
+      setError(tr("panel.CreateProgram.sessionNotValidLogin"));
       return;
     }
 
     if (!form.program_type) {
-      setError("Debes seleccionar un tipo de programa.");
+      setError(tr("panel.CreateProgram.debesSeleccionarUnTipoDe"));
       return;
     }
 
@@ -102,7 +104,7 @@ export default function CreateProgram() {
 
       const created = await api.post("/programs/", payload);
       console.log("Program created:", created);
-      toast.success("Program created successfully!");
+      toast.success(tr("panel.CreateProgram.programCreatedSuccessfully"));
       setCreatedCount((n) => n + 1);
 
       // Reset form
@@ -126,7 +128,7 @@ export default function CreateProgram() {
     <div className="container my-4">
       <div className="card shadow-card rounded-xl2">
         <div className="card-body">
-          <h2 className="text-h2 mb-4">Create Program</h2>
+          <h2 className="text-h2 mb-4">{tr("panel.CreateProgram.createProgram")}</h2>
           <SupportNudge trigger={createdCount} />
           {error && <div className="alert alert-danger">{error}</div>}
 
@@ -134,13 +136,13 @@ export default function CreateProgram() {
             <>
               <input
                 className="form-control mb-3"
-                placeholder="Title"
+                placeholder={tr("panel.CreateProgram.title")}
                 value={form.title}
                 onChange={(e) => setField("title", e.target.value)}
               />
               <textarea
                 className="form-control mb-3"
-                placeholder="Description"
+                placeholder={tr("panel.CreateProgram.description")}
                 value={form.description}
                 onChange={(e) => setField("description", e.target.value)}
               />
@@ -149,7 +151,7 @@ export default function CreateProgram() {
                 onClick={() => setStep(2)}
                 disabled={!form.title.trim()}
               >
-                Next
+                {tr("panel.CreateProgram.next")}
               </button>
             </>
           )}
@@ -157,36 +159,36 @@ export default function CreateProgram() {
           {step === 2 && (
             <>
               <div className="mb-3">
-                <label className="form-label fw-semibold">Program Type *</label>
+                <label className="form-label fw-semibold">{tr("panel.CreateProgram.programType")}</label>
                 {loadingTypes ? (
-                  <div className="text-muted">Loading types...</div>
+                  <div className="text-muted">{tr("panel.CreateProgram.loadingTypes")}</div>
                 ) : typesError ? (
                   <div className="alert alert-warning">
-                    <strong>Error loading types:</strong> {typesError}
+                    <strong>{tr("panel.CreateProgram.errorLoadingTypes")}</strong> {typesError}
                     <br />
-                    <small>Check console for details or contact admin.</small>
+                    <small>{tr("panel.CreateProgram.checkConsoleForDetailsOr")}</small>
                   </div>
                 ) : types.length === 0 ? (
                   <div className="alert alert-danger">
-                    No program types available. Please contact admin to add types in the database.
+                    {tr("panel.CreateProgram.noProgramTypesAvailablePlease")}
                   </div>
                 ) : (
                   <SearchableSelect
                     options={typeOptions}
                     value={form.program_type}
                     onChange={(val) => setField("program_type", val)}
-                    placeholder="Select program type..."
+                    placeholder={tr("panel.CreateProgram.selectProgramType")}
                     loading={loadingTypes}
                   />
                 )}
               </div>
 
               <div className="mb-3">
-                <label className="form-label fw-semibold">Minimum Activities</label>
+                <label className="form-label fw-semibold">{tr("panel.CreateProgram.minimumActivities")}</label>
                 <input
                   type="number"
                   className="form-control"
-                  placeholder="Min activities"
+                  placeholder={tr("panel.CreateProgram.minActivities")}
                   min="1"
                   value={form.min_activities}
                   onChange={(e) =>
@@ -200,14 +202,14 @@ export default function CreateProgram() {
                   className="btn btn-secondary"
                   onClick={() => setStep(1)}
                 >
-                  Back
+                  {tr("panel.CreateProgram.back")}
                 </button>
                 <button
                   className="btn btn-primary"
                   onClick={() => setStep(3)}
                   disabled={!form.program_type}
                 >
-                  Next
+                  {tr("panel.CreateProgram.next")}
                 </button>
               </div>
             </>
@@ -215,14 +217,14 @@ export default function CreateProgram() {
 
           {step === 3 && (
             <>
-              <h3 className="fw-semibold mb-3">Gallery (Optional)</h3>
-              <p className="text-muted small mb-3">Add images for your program. You can skip this step.</p>
+              <h3 className="fw-semibold mb-3">{tr("panel.CreateProgram.galleryOptional")}</h3>
+              <p className="text-muted small mb-3">{tr("panel.CreateProgram.addImagesForYourProgram")}</p>
 
               {gallery.map((item, idx) => (
                 <div key={idx} className="d-flex align-items-center gap-2 mb-2">
                   <input
                     type="text"
-                    placeholder="Tag"
+                    placeholder={tr("panel.CreateProgram.tag")}
                     className="form-control"
                     style={{ maxWidth: 150 }}
                     value={item.tag}
@@ -232,7 +234,7 @@ export default function CreateProgram() {
                   />
                   <input
                     type="text"
-                    placeholder="Image URL"
+                    placeholder={tr("panel.CreateProgram.imageUrl")}
                     className="form-control flex-grow-1"
                     value={item.url}
                     onChange={(e) =>
@@ -243,7 +245,7 @@ export default function CreateProgram() {
                     type="number"
                     className="form-control"
                     style={{ maxWidth: 80 }}
-                    placeholder="Order"
+                    placeholder={tr("panel.CreateProgram.order")}
                     value={item.position}
                     onChange={(e) =>
                       updateGalleryItem(idx, "position", Number(e.target.value))
@@ -262,7 +264,7 @@ export default function CreateProgram() {
                 onClick={addGalleryItem}
                 className="btn btn-outline-primary mb-4"
               >
-                + Add Image
+                + {tr("panel.common.addImage")}
               </button>
 
               <div className="form-check mb-4">
@@ -274,7 +276,7 @@ export default function CreateProgram() {
                   onChange={(e) => setField("is_shared", e.target.checked)}
                 />
                 <label className="form-check-label" htmlFor="programIsShared">
-                  Allow teams in other companies to schedule this program
+                  {tr("panel.CreateProgram.allowTeamsInOtherCompanies")}
                 </label>
               </div>
 
@@ -283,13 +285,13 @@ export default function CreateProgram() {
                   className="btn btn-secondary"
                   onClick={() => setStep(2)}
                 >
-                  Back
+                  {tr("panel.CreateProgram.back")}
                 </button>
                 <button
                   className="btn btn-success"
                   onClick={handleSubmit}
                 >
-                  Create Program
+                  {tr("panel.CreateProgram.createProgram")}
                 </button>
               </div>
             </>

@@ -1,10 +1,12 @@
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import { api, apiFetch, ApiError, getAuth, setAuth as persistAuth, clearAuth } from "../lib/api";
+import { useI18n } from "../i18n/I18nContext";
 
 const AuthContext = createContext(null);
 export const useAuth = () => useContext(AuthContext);
 
 export function AuthProvider({ children }) {
+  const { t } = useI18n();
   const [access, setAccess] = useState(null);
   const [refresh, setRefresh] = useState(null);
   const [user, setUser] = useState(null);
@@ -49,7 +51,7 @@ export function AuthProvider({ children }) {
     try {
       data = await api.post("/auth/login", { email, password }, { skipAuth: true });
     } catch (err) {
-      throw new Error(err instanceof ApiError ? err.message : `Login failed`);
+      throw new Error(err instanceof ApiError ? err.message : t("panel.AuthContext.loginFailed"));
     }
     // {access_token, refresh_token, token_type, user}
     persist({ access: data.access_token, refresh: data.refresh_token, user: data.user });
@@ -86,7 +88,7 @@ export function AuthProvider({ children }) {
     try {
       return await api.post("/auth/request-password-reset", { email }, { skipAuth: true });
     } catch {
-      throw new Error("No se pudo solicitar recuperación");
+      throw new Error(t("panel.AuthContext.noSePudoSolicitarRecuperaci"));
     }
   };
 
@@ -94,7 +96,7 @@ export function AuthProvider({ children }) {
     try {
       return await api.post("/auth/reset-password", { token, new_password }, { skipAuth: true });
     } catch {
-      throw new Error("No se pudo resetear la contraseña");
+      throw new Error(t("panel.AuthContext.noSePudoResetearLa"));
     }
   };
 

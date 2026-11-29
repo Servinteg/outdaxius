@@ -4,6 +4,7 @@ import { useToast } from "../context/ToastContext";
 import SearchableSelect from "../components/SearchableSelect";
 import SupportNudge from "../components/SupportNudge";
 import { api, ApiError } from "../lib/api";
+import { useI18n } from "../i18n/I18nContext";
 
 async function searchLocations(query) {
   try {
@@ -19,6 +20,7 @@ async function createLocation(payload) {
 }
 
 export default function CreateActivity() {
+  const { t: tr } = useI18n();
   const { token } = useAuth();
   const toast = useToast();
   const [step, setStep] = useState(1);
@@ -62,7 +64,7 @@ export default function CreateActivity() {
         console.log("Types loaded:", data);
 
         if (!Array.isArray(data)) {
-          throw new Error("API did not return an array");
+          throw new Error(tr("panel.CreateActivity.apiDidNotReturnAn"));
         }
         
         setTypes(data);
@@ -70,11 +72,11 @@ export default function CreateActivity() {
         if (data.length > 0) {
           setForm(prev => ({ ...prev, activity_type: data[0].id }));
         } else {
-          setTypesError("No activity types found in database");
+          setTypesError(tr("panel.CreateActivity.noTypesInDb"));
         }
       } catch (err) {
         console.error("Error loading types:", err);
-        setTypesError(err.message || "Failed to load types");
+        setTypesError(err.message || tr("panel.CreateActivity.failedToLoadTypes"));
         setTypes([]);
       } finally {
         setLoadingTypes(false);
@@ -144,10 +146,10 @@ const guideOptions = guides.map(g => ({
   const handleCreateLocation = async () => {
     setError("");
     const name = locationQuery.trim();
-    if (!name) return setError("Ingresa un nombre de ubicación.");
-    if (!plusCode.trim()) return setError("Ingresa el plus_code.");
-    if (!gmapsUrl.trim()) return setError("Ingresa la Google Maps URL.");
-    if (!validGmaps(gmapsUrl.trim())) return setError("URL de Google Maps inválida.");
+    if (!name) return setError(tr("panel.CreateActivity.ingresaUnNombreDeUbicaci"));
+    if (!plusCode.trim()) return setError(tr("panel.CreateActivity.ingresaElPlusCode"));
+    if (!gmapsUrl.trim()) return setError(tr("panel.CreateActivity.ingresaLaGoogleMapsUrl"));
+    if (!validGmaps(gmapsUrl.trim())) return setError(tr("panel.CreateActivity.urlDeGoogleMapsInv"));
 
     try {
       const newLoc = await createLocation({
@@ -161,7 +163,7 @@ const guideOptions = guides.map(g => ({
       setField("location_id", newLoc.id);
       setLocationResults([]);
     } catch (e) {
-      setError((e instanceof ApiError && e.detail?.detail) || e?.message || "Error creando la ubicación.");
+      setError((e instanceof ApiError && e.detail?.detail) || e?.message || tr("panel.CreateActivity.errorCreandoLaUbicaciN"));
     }
   };
 
@@ -169,17 +171,17 @@ const guideOptions = guides.map(g => ({
     setError("");
 
     if (!token) {
-      setError("Sesión no válida. Inicia sesión.");
+      setError(tr("panel.CreateActivity.sesiNNoVLida"));
       return;
     }
 
     if (!form.activity_type) {
-      setError("Debes seleccionar un tipo de actividad.");
+      setError(tr("panel.CreateActivity.debesSeleccionarUnTipoDe"));
       return;
     }
 
     if (!form.location_id) {
-      setError("Debes seleccionar una ubicación.");
+      setError(tr("panel.CreateActivity.debesSeleccionarUnaUbicaciN"));
       return;
     }
 
@@ -198,7 +200,7 @@ const guideOptions = guides.map(g => ({
 
       const created = await api.post("/activities/", payload);
       console.log("Activity created:", created);
-      toast.success("Activity created successfully!");
+      toast.success(tr("panel.CreateActivity.activityCreatedSuccessfully"));
       setCreatedCount((n) => n + 1);
 
       // Reset form
@@ -230,7 +232,7 @@ const guideOptions = guides.map(g => ({
     <div className="container my-4">
       <div className="card shadow-card rounded-xl2">
         <div className="card-body">
-          <h2 className="text-h2 mb-4">Create Activity</h2>
+          <h2 className="text-h2 mb-4">{tr("panel.CreateActivity.createActivity")}</h2>
           <SupportNudge trigger={createdCount} />
           {error && (
             <div className="alert alert-danger" style={{ whiteSpace: 'pre-wrap' }}>
@@ -242,13 +244,13 @@ const guideOptions = guides.map(g => ({
             <>
               <input
                 className="form-control mb-3"
-                placeholder="Title"
+                placeholder={tr("panel.CreateActivity.title")}
                 value={form.title}
                 onChange={(e) => setField("title", e.target.value)}
               />
               <textarea
                 className="form-control mb-3"
-                placeholder="Description"
+                placeholder={tr("panel.CreateActivity.description")}
                 rows={4}
                 value={form.description}
                 onChange={(e) => setField("description", e.target.value)}
@@ -258,7 +260,7 @@ const guideOptions = guides.map(g => ({
                 onClick={() => setStep(2)}
                 disabled={!form.title.trim()}
               >
-                Next
+                {tr("panel.CreateActivity.next")}
               </button>
             </>
           )}
@@ -266,34 +268,34 @@ const guideOptions = guides.map(g => ({
           {step === 2 && (
             <>
               <div className="mb-3">
-                <label className="form-label fw-semibold">Activity Type *</label>
+                <label className="form-label fw-semibold">{tr("panel.CreateActivity.activityType")}</label>
                 {loadingTypes ? (
-                  <div className="text-muted">Loading types...</div>
+                  <div className="text-muted">{tr("panel.CreateActivity.loadingTypes")}</div>
                 ) : typesError ? (
                   <div className="alert alert-warning">
-                    <strong>Error loading types:</strong> {typesError}
+                    <strong>{tr("panel.CreateActivity.errorLoadingTypes")}</strong> {typesError}
                     <br />
-                    <small>Check console for details or contact admin.</small>
+                    <small>{tr("panel.CreateActivity.checkConsoleForDetailsOr")}</small>
                   </div>
                 ) : types.length === 0 ? (
                   <div className="alert alert-danger">
-                    No activity types available. Please contact admin to add types in the database.
+                    {tr("panel.CreateActivity.noActivityTypesAvailablePlease")}
                   </div>
                 ) : (
                   <SearchableSelect
                     options={typeOptions}
                     value={form.activity_type}
                     onChange={(val) => setField("activity_type", val)}
-                    placeholder="Select activity type..."
+                    placeholder={tr("panel.CreateActivity.selectActivityType")}
                     loading={loadingTypes}
                   />
                 )}
               </div>
               <div className="mb-3">
-                <label className="form-label fw-semibold">Location *</label>
+                <label className="form-label fw-semibold">{tr("panel.CreateActivity.location")}</label>
                      <input
                        className="form-control mb-2"
-                       placeholder="Search location by name"
+                       placeholder={tr("panel.CreateActivity.searchLocationByName")}
                        value={locationQuery}
                        onChange={(e) => setLocationQuery(e.target.value)}
                        onKeyDown={(e) => e.key === 'Enter' && handleSearchLocation()}
@@ -304,22 +306,22 @@ const guideOptions = guides.map(g => ({
                             onClick={handleSearchLocation}
                             disabled={searching || !locationQuery.trim()}
                           >
-                            {searching ? "Searching..." : "Search Location"}
+                            {searching ? tr("panel.CreateActivity.searching") : tr("panel.CreateActivity.searchLocation")}
                           </button>
                         </div>
                 <div className="mb-3">
-                <label className="form-label fw-semibold">Guide Leader (Optional)</label>
-                <p className="small text-muted">Defaults to you if not selected</p>
+                <label className="form-label fw-semibold">{tr("panel.CreateActivity.guideLeaderOptional")}</label>
+                <p className="small text-muted">{tr("panel.CreateActivity.defaultsToYouIfNot")}</p>
                 {loadingGuides ? (
-                  <div className="text-muted">Loading guides...</div>
+                  <div className="text-muted">{tr("panel.CreateActivity.loadingGuides")}</div>
                 ) : guides.length === 0 ? (
-                  <div className="alert alert-info">No guides available</div>
+                  <div className="alert alert-info">{tr("panel.CreateActivity.noGuidesAvailable")}</div>
                 ) : (
                   <SearchableSelect
                     options={guideOptions}
                     value={form.guide_leader}
                     onChange={(val) => setField("guide_leader", val)}
-                    placeholder="Select guide leader..."
+                    placeholder={tr("panel.CreateActivity.selectGuideLeader")}
                     loading={loadingGuides}
                   />
                 )}
@@ -349,7 +351,7 @@ const guideOptions = guides.map(g => ({
                           className="ms-2 small"
                           onClick={(e) => e.stopPropagation()}
                         >
-                          (maps)
+                          {tr("panel.CreateActivity.maps")}
                         </a>
                       )}
                     </li>
@@ -359,25 +361,25 @@ const guideOptions = guides.map(g => ({
 
               {selectedLocation && (
                 <div className="alert alert-success">
-                  ✓ Selected: <strong>{selectedLocation.display_name}</strong>
+                  {tr("panel.CreateActivity.selected")} <strong>{selectedLocation.display_name}</strong>
                 </div>
               )}
 
               {locationResults.length === 0 && locationQuery.trim() && !searching && (
                 <div className="border rounded p-3 bg-light mb-3">
-                  <h6 className="mb-3">Create new location</h6>
+                  <h6 className="mb-3">{tr("panel.CreateActivity.createNewLocation")}</h6>
                   <div className="row g-2">
                     <div className="col-md-6">
-                      <label className="form-label small">Plus code *</label>
+                      <label className="form-label small">{tr("panel.CreateActivity.plusCode")}</label>
                       <input
                         className="form-control form-control-sm"
                         value={plusCode}
                         onChange={(e) => setPlusCode(e.target.value)}
-                        placeholder="e.g., 8G2P+4C Santiago"
+                        placeholder={tr("panel.CreateActivity.eG8g2p4cSantiago")}
                       />
                     </div>
                     <div className="col-md-6">
-                      <label className="form-label small">Google Maps URL *</label>
+                      <label className="form-label small">{tr("panel.CreateActivity.googleMapsUrl")}</label>
                       <input
                         className="form-control form-control-sm"
                         value={gmapsUrl}
@@ -386,7 +388,7 @@ const guideOptions = guides.map(g => ({
                       />
                     </div>
                     <div className="col-md-6">
-                      <label className="form-label small">Latitude (optional)</label>
+                      <label className="form-label small">{tr("panel.CreateActivity.latitudeOptional")}</label>
                       <input
                         type="number"
                         className="form-control form-control-sm"
@@ -396,7 +398,7 @@ const guideOptions = guides.map(g => ({
                       />
                     </div>
                     <div className="col-md-6">
-                      <label className="form-label small">Longitude (optional)</label>
+                      <label className="form-label small">{tr("panel.CreateActivity.longitudeOptional")}</label>
                       <input
                         type="number"
                         className="form-control form-control-sm"
@@ -411,21 +413,21 @@ const guideOptions = guides.map(g => ({
                     className="btn btn-warning btn-sm mt-3" 
                     onClick={handleCreateLocation}
                   >
-                    Create Location
+                    {tr("panel.CreateActivity.createLocation")}
                   </button>
                 </div>
               )}
 
               <div className="d-flex gap-2 mt-4">
                 <button className="btn btn-secondary" onClick={() => setStep(1)}>
-                  Back
+                  {tr("panel.CreateActivity.back")}
                 </button>
                 <button
                   className="btn btn-primary"
                   onClick={() => setStep(3)}
                   disabled={!form.location_id || !form.activity_type}
                 >
-                  Next
+                  {tr("panel.CreateActivity.next")}
                 </button>
               </div>
             </>
@@ -433,14 +435,14 @@ const guideOptions = guides.map(g => ({
 
           {step === 3 && (
             <>
-              <h3 className="fw-semibold mb-3">Gallery (Optional)</h3>
-              <p className="text-muted small mb-3">Add images for your activity. You can skip this step.</p>
+              <h3 className="fw-semibold mb-3">{tr("panel.CreateActivity.galleryOptional")}</h3>
+              <p className="text-muted small mb-3">{tr("panel.CreateActivity.addImagesForYourActivity")}</p>
               
               {gallery.map((item, idx) => (
                 <div key={idx} className="d-flex align-items-center gap-2 mb-2">
                   <input
                     type="text"
-                    placeholder="Tag"
+                    placeholder={tr("panel.CreateActivity.tag")}
                     className="form-control"
                     style={{ maxWidth: 150 }}
                     value={item.tag}
@@ -448,7 +450,7 @@ const guideOptions = guides.map(g => ({
                   />
                   <input
                     type="text"
-                    placeholder="Image URL"
+                    placeholder={tr("panel.CreateActivity.imageUrl")}
                     className="form-control flex-grow-1"
                     value={item.url}
                     onChange={(e) => updateGalleryItem(idx, "url", e.target.value)}
@@ -457,7 +459,7 @@ const guideOptions = guides.map(g => ({
                     type="number"
                     className="form-control"
                     style={{ maxWidth: 80 }}
-                    placeholder="Order"
+                    placeholder={tr("panel.CreateActivity.order")}
                     value={item.position}
                     onChange={(e) => updateGalleryItem(idx, "position", Number(e.target.value))}
                   />
@@ -471,7 +473,7 @@ const guideOptions = guides.map(g => ({
               ))}
 
               <button onClick={addGalleryItem} className="btn btn-outline-primary mb-4">
-                + Add Image
+                + {tr("panel.common.addImage")}
               </button>
 
               <div className="form-check mb-4">
@@ -483,16 +485,16 @@ const guideOptions = guides.map(g => ({
                   onChange={(e) => setField("is_shared", e.target.checked)}
                 />
                 <label className="form-check-label" htmlFor="activityIsShared">
-                  Allow teams in other companies to schedule this activity
+                  {tr("panel.CreateActivity.allowTeamsInOtherCompanies")}
                 </label>
               </div>
 
               <div className="d-flex gap-2">
                 <button className="btn btn-secondary" onClick={() => setStep(2)}>
-                  Back
+                  {tr("panel.CreateActivity.back")}
                 </button>
                 <button className="btn btn-success" onClick={handleSubmit}>
-                  Create Activity
+                  {tr("panel.CreateActivity.createActivity")}
                 </button>
               </div>
             </>

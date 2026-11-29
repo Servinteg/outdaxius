@@ -4,8 +4,9 @@ import { useAuth } from "../context/AuthContext";
 import { useNavigate, Outlet, useParams, Link, useLocation, Navigate } from "react-router-dom";
 import PromoBanner from "../components/PromoBanner";
 import "../styles/role-theme.css";
+import { useI18n } from "../i18n/I18nContext";
+import LanguageSwitcher from "../components/LanguageSwitcher";
 
-const ROLE_LABELS = { admin: "Admin", guide: "Guide", client: "Traveler" };
 
 // Sidebar entry, highlighted while its page is open. Matched by hand rather than with NavLink:
 // the redirect above puts the email in the URL as %40 while these links carry a literal @, and
@@ -24,6 +25,7 @@ function SideLink({ to, end, children }) {
 }
 
 export default function MainLayout() {
+  const { t } = useI18n();
   const { logout, user, loading } = useAuth();
   const { email } = useParams();
   const navigate = useNavigate();
@@ -63,61 +65,63 @@ export default function MainLayout() {
   return (
     <div className={`app-shell role-${role || "client"}`}>
       <aside className="app-sidebar d-flex flex-column">
-        <h1 className="text-h1 role-heading">Outdaxius</h1>
+        <h1 className="text-h1 role-heading">{t("panel.MainLayout.outdaxius")}</h1>
         <div className="role-underline" />
-        <span className="role-badge">{ROLE_LABELS[role] || ROLE_LABELS.client}</span>
+        <span className="role-badge">{t("panel.roles")?.[role] || t("panel.roles.client")}</span>
 
         {role === "admin" && (
           <>
-            <SideLink to={`/main/${email}/admin-home`}>Admin Home</SideLink>
-            <SideLink to={activitiesLink}>View Activities</SideLink>
-            <SideLink to={programsLink}>View Programs</SideLink>
-            <SideLink to={schedulesLink}>View Schedules</SideLink>
-            <SideLink to={bookingsLink}>View Bookings</SideLink>
-            <SideLink to={`/main/${email}/create-activity`}>Create Activity</SideLink>
-            <SideLink to={`/main/${email}/create-program`}>Create Program</SideLink>
-            <SideLink to={`/main/${email}/create-schedule`}>Create Schedule</SideLink>
-            <SideLink to={`/main/${email}/users`}>Manage Users</SideLink>
-            <SideLink to={`/main/${email}/reports`}>Reports</SideLink>
-            <SideLink to={`/main/${email}/refunds`}>Refund Queue</SideLink>
+            <SideLink to={`/main/${email}/admin-home`}>{t("panel.MainLayout.adminHome")}</SideLink>
+            <SideLink to={activitiesLink}>{t("panel.MainLayout.viewActivities")}</SideLink>
+            <SideLink to={programsLink}>{t("panel.MainLayout.viewPrograms")}</SideLink>
+            <SideLink to={schedulesLink}>{t("panel.MainLayout.viewSchedules")}</SideLink>
+            <SideLink to={bookingsLink}>{t("panel.MainLayout.viewBookings")}</SideLink>
+            <SideLink to={`/main/${email}/create-activity`}>{t("panel.MainLayout.createActivity")}</SideLink>
+            <SideLink to={`/main/${email}/create-program`}>{t("panel.MainLayout.createProgram")}</SideLink>
+            <SideLink to={`/main/${email}/create-schedule`}>{t("panel.MainLayout.createSchedule")}</SideLink>
+            <SideLink to={`/main/${email}/users`}>{t("panel.MainLayout.manageUsers")}</SideLink>
+            <SideLink to={`/main/${email}/reports`}>{t("panel.MainLayout.reports")}</SideLink>
+            <SideLink to={`/main/${email}/refunds`}>{t("panel.MainLayout.refundQueue")}</SideLink>
           </>
         )}
 
         {role === "guide" && (
           <>
-            <SideLink to={`/main/${email}/guide-home`}>Guide Home</SideLink>
-            <SideLink to={activitiesLink}>View Activities</SideLink>
-            <SideLink to={programsLink}>View Programs</SideLink>
-            <SideLink to={`/main/${email}/create-activity`}>Create Activity</SideLink>
-            <SideLink to={`/main/${email}/create-program`}>Create Program</SideLink>
-            <SideLink to={`/main/${email}/create-schedule`}>Create Schedule</SideLink>
-            <SideLink to={schedulesLink}>View Schedules</SideLink>
-            <SideLink to={bookingsLink}>View Bookings</SideLink>
-            <SideLink to={`/main/${email}/profile`}>My Profile</SideLink>
-            <SideLink to={`/main/${email}/users`}>Manage Users</SideLink>
-            <SideLink to={`/main/${email}/companies`}>My Companies</SideLink>
-            <SideLink to={`/main/${email}/membership-requests`}>Team Membership</SideLink>
-            <SideLink to={`/main/${email}/assignments`}>My Assignments</SideLink>
+            <SideLink to={`/main/${email}/guide-home`}>{t("panel.MainLayout.guideHome")}</SideLink>
+            <SideLink to={activitiesLink}>{t("panel.MainLayout.viewActivities")}</SideLink>
+            <SideLink to={programsLink}>{t("panel.MainLayout.viewPrograms")}</SideLink>
+            <SideLink to={`/main/${email}/create-activity`}>{t("panel.MainLayout.createActivity")}</SideLink>
+            <SideLink to={`/main/${email}/create-program`}>{t("panel.MainLayout.createProgram")}</SideLink>
+            <SideLink to={`/main/${email}/create-schedule`}>{t("panel.MainLayout.createSchedule")}</SideLink>
+            <SideLink to={schedulesLink}>{t("panel.MainLayout.viewSchedules")}</SideLink>
+            <SideLink to={bookingsLink}>{t("panel.MainLayout.viewBookings")}</SideLink>
+            <SideLink to={`/main/${email}/profile`}>{t("panel.MainLayout.myProfile")}</SideLink>
+            <SideLink to={`/main/${email}/users`}>{t("panel.MainLayout.manageUsers")}</SideLink>
+            <SideLink to={`/main/${email}/companies`}>{t("panel.MainLayout.myCompanies")}</SideLink>
+            <SideLink to={`/main/${email}/membership-requests`}>{t("panel.MainLayout.teamMembership")}</SideLink>
+            <SideLink to={`/main/${email}/assignments`}>{t("panel.MainLayout.myAssignments")}</SideLink>
           </>
         )}
 
         {role === "client" && (
           <>
-            <SideLink to={`/main/${email}`} end>Home</SideLink>
-            <SideLink to={activitiesLink}>Search Activities</SideLink>
-            <SideLink to={programsLink}>Search Programs</SideLink>
-            <SideLink to={bookingsLink}>My Bookings</SideLink>
-            <SideLink to={`/main/${email}/trips`}>Search Trips</SideLink>
-            <SideLink to={`/main/${email}/profile`}>My Profile</SideLink>
+            <SideLink to={`/main/${email}`} end>{t("panel.MainLayout.home")}</SideLink>
+            <SideLink to={activitiesLink}>{t("panel.MainLayout.searchActivities")}</SideLink>
+            <SideLink to={programsLink}>{t("panel.MainLayout.searchPrograms")}</SideLink>
+            <SideLink to={bookingsLink}>{t("panel.MainLayout.myBookings")}</SideLink>
+            <SideLink to={`/main/${email}/trips`}>{t("panel.MainLayout.searchTrips")}</SideLink>
+            <SideLink to={`/main/${email}/profile`}>{t("panel.MainLayout.myProfile")}</SideLink>
           </>
         )}
+
+        <LanguageSwitcher className="mt-3 align-self-start" />
 
         <button
           type="button"
           onClick={() => { logout(); navigate("/"); }}
           className="btn sidebar-signout"
         >
-          Sign Out
+          {t("panel.MainLayout.signOut")}
         </button>
       </aside>
 

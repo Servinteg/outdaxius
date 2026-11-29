@@ -1,8 +1,10 @@
+import { useI18n } from "../i18n/I18nContext";
 export default function ManagePrograms() {
+  const { t } = useI18n();
   return (
     <div>
-      <h2 className="h2 mb-4">Manage Programs</h2>
-      <p>This is where guides can view and manage their programs.</p>
+      <h2 className="h2 mb-4">{t("panel.ManagePrograms.managePrograms")}</h2>
+      <p>{t("panel.ManagePrograms.thisIsWhereGuidesCan")}</p>
     </div>
   );
 }
