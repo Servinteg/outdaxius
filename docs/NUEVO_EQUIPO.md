@@ -118,6 +118,7 @@ o la URL de la base, desde el equipo que tenga la versión buena.
 | Síntoma | Causa y solución |
 |---|---|
 | `Setup.cmd` dice que el venv está roto | Borra la carpeta `venv` y vuelve a ejecutar `Setup.cmd`. |
+| "Hay programas usando frontend\node_modules" (o `npm ci` con `EPERM`) | Hay un `npm run dev` / Vite corriendo (también los que lanza Claude desde `.claude\launch.json`). Detenlo con Ctrl+C o con `Stop-Process -Id` y los PID que muestra el mensaje, y repite. |
 | No encuentra la carpeta de secretos | El Almacén personal se bloquea solo tras unos minutos: desbloquéalo desde el icono de OneDrive y repite. |
 | "No hay una aplicación asociada" al abrir el Almacén personal | El acceso directo del Explorador está roto; desbloquéalo desde el icono de OneDrive en la barra de tareas. |
 | Aviso "Could not find platform independent libraries" | La instalación de Python está incompleta: `winget install --force Python.Python.3.13`. |

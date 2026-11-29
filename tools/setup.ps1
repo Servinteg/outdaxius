@@ -6,6 +6,9 @@
 #   Setup.cmd -SecretsFrom <folder>        same, copying the .env files in from <folder> first
 #   Setup.cmd -ExportSecretsTo <folder>    copy this computer's .env files out to <folder> and stop
 #
+# Keep this file ASCII-only: Windows PowerShell 5.1 reads a BOM-less script as ANSI and garbles
+# accented letters in the messages.
+#
 # The secrets folder holds three files: backend.env, frontend.env and vercel.env. Keep it in
 # OneDrive Personal Vault (or a password manager), never in the repository or in email.
 param(
@@ -50,6 +53,33 @@ function Invoke-Native {
     $ErrorActionPreference = "Continue"
     $out = & $exe @rest 2>$null
     return $out
+}
+
+# Like Invoke-Native, but for installs: keeps stdout and stderr, and on failure prints the tail
+# so the real cause (a locked file, a missing package) is visible instead of a bare "failed".
+function Invoke-Install($what) {
+    $exe  = $args[0]
+    $rest = @($args | Select-Object -Skip 1)
+    $ErrorActionPreference = "Continue"
+    $log = & $exe @rest 2>&1 | ForEach-Object { "$_" }
+    if ($LASTEXITCODE) {
+        Write-Host ""
+        $log | Select-Object -Last 20 | ForEach-Object { Write-Host "    | $_" -ForegroundColor DarkGray }
+        Fail "$what fallo (salida arriba)."
+    }
+}
+
+# Windows will not let npm or pip replace files a running program has open (EPERM), so a dev
+# server left running in the background makes the install fail. Name it before trying.
+function Assert-NotInUse($dir, $what) {
+    $busy = Get-CimInstance Win32_Process |
+        Where-Object { ($_.ExecutablePath -and $_.ExecutablePath.StartsWith($dir, [StringComparison]::OrdinalIgnoreCase)) -or
+                       ($_.CommandLine -and $_.CommandLine.IndexOf($dir, [StringComparison]::OrdinalIgnoreCase) -ge 0) }
+    if ($busy) {
+        $list = ($busy | ForEach-Object { "$($_.Name) (PID $($_.ProcessId))" }) -join ", "
+        Fail ("Hay programas usando $what`: $list. Deten el servidor (Ctrl+C en su ventana, o " +
+              "'Stop-Process -Id <PID>') y vuelve a ejecutar Setup.cmd.")
+    }
 }
 
 # A usable Python must load its standard library from disk, from any directory. The probe runs
@@ -167,10 +197,10 @@ if (Test-Path $Python) {
 $reqFiles = @("requirements.txt", "requirements-dev.txt") | ForEach-Object { Join-Path $Backend $_ }
 $reqStamp = Join-Path $Venv ".outdaxius-requirements"
 if (-not (Test-Path $reqStamp) -or (Get-Content $reqStamp) -ne (Get-Stamp $reqFiles)) {
+    Assert-NotInUse $Venv "el venv (backend corriendo?)"
     Write-Host "    Instalando requirements del backend ..."
-    Invoke-Native $Python -m pip install -q --upgrade pip | Out-Null
-    Invoke-Native $Python -m pip install -q -r (Join-Path $Backend "requirements-dev.txt") | Out-Null
-    if ($LASTEXITCODE) { Fail "pip install fallo." }
+    Invoke-Install "pip install" $Python -m pip install -q --upgrade pip
+    Invoke-Install "pip install" $Python -m pip install -q -r (Join-Path $Backend "requirements-dev.txt")
     Set-Content $reqStamp (Get-Stamp $reqFiles)
 }
 Ok "Dependencias del backend al dia"
@@ -180,9 +210,10 @@ Step "Preparando el frontend"
 $lock      = Join-Path $Frontend "package-lock.json"
 $nodeStamp = Join-Path $Frontend "node_modules\.outdaxius-lock"
 if (-not (Test-Path $nodeStamp) -or (Get-Content $nodeStamp) -ne (Get-Stamp @($lock))) {
+    Assert-NotInUse (Join-Path $Frontend "node_modules") "frontend\node_modules (npm run dev / vite corriendo?)"
     Write-Host "    Instalando paquetes npm ..."
     Push-Location $Frontend
-    try { Invoke-Native npm ci --no-audit --no-fund | Out-Null; if ($LASTEXITCODE) { Fail "npm ci fallo." } } finally { Pop-Location }
+    try { Invoke-Install "npm ci" npm ci --no-audit --no-fund } finally { Pop-Location }
     Set-Content $nodeStamp (Get-Stamp @($lock))
 }
 Ok "Dependencias del frontend al dia"
