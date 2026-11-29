@@ -2,6 +2,7 @@
 import { useEffect } from "react";
 import { useAuth } from "../context/AuthContext";
 import { useNavigate, Outlet, useParams, Link, useLocation, Navigate } from "react-router-dom";
+import PromoBanner from "../components/PromoBanner";
 import "../styles/role-theme.css";
 
 const ROLE_LABELS = { admin: "Admin", guide: "Guide", client: "Traveler" };
@@ -121,6 +122,7 @@ export default function MainLayout() {
       </aside>
 
       <main className="app-main" style={{ minWidth: 0 }}>
+        <PromoBanner />
         <Outlet />
         
       </main>

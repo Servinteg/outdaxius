@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useAuth } from "../context/AuthContext";
 import { useToast } from "../context/ToastContext";
 import SearchableSelect from "../components/SearchableSelect";
+import SupportNudge from "../components/SupportNudge";
 import { api, ApiError } from "../lib/api";
 
 async function searchLocations(query) {
@@ -33,6 +34,7 @@ export default function CreateActivity() {
   });
   const [gallery, setGallery] = useState([]);
   const [error, setError] = useState("");
+  const [createdCount, setCreatedCount] = useState(0);
 
   const [types, setTypes] = useState([]);
   const [loadingTypes, setLoadingTypes] = useState(false);
@@ -197,6 +199,7 @@ const guideOptions = guides.map(g => ({
       const created = await api.post("/activities/", payload);
       console.log("Activity created:", created);
       toast.success("Activity created successfully!");
+      setCreatedCount((n) => n + 1);
 
       // Reset form
       setForm({
@@ -228,6 +231,7 @@ const guideOptions = guides.map(g => ({
       <div className="card shadow-card rounded-xl2">
         <div className="card-body">
           <h2 className="text-h2 mb-4">Create Activity</h2>
+          <SupportNudge trigger={createdCount} />
           {error && (
             <div className="alert alert-danger" style={{ whiteSpace: 'pre-wrap' }}>
               {error}

@@ -15,6 +15,7 @@ from app.api import companymember
 from app.api import company_payments, payments_flow
 from app.api import membership_requests
 from app.api import assignments
+from app.api import promotions
 # NOTE: app.api.payment_stripe is intentionally NOT registered and remains unmounted dead code.
 # It targeted a Stripe-Connect marketplace architecture (destination charges,
 # company.stripe_account_id) that the spec rejects in favor of per-company merchant-of-record +
@@ -45,3 +46,4 @@ router.include_router(activity_schedules.router, prefix="/activity-schedules", t
 router.include_router(auth.router, prefix="/auth", tags=["auth"])
 router.include_router(booking.router, prefix="/bookings", tags=["bookings"])
 router.include_router(roles_router, prefix="/roles", tags=["roles"])
+router.include_router(promotions.router, prefix="/promotions", tags=["promotions"])
