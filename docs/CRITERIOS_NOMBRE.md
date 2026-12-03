@@ -1,0 +1,152 @@
+# Criterios de decisión — nombre de marca
+
+Documento de trabajo para evaluar candidatos a nombre de la plataforma (hoy "Outdaxius", nombre
+que se está reemplazando). Define **cómo** se decide; no registra aún la decisión final.
+
+- Estado: criterios aprobados. Decisión de nombre **pendiente**.
+- Candidato oficial en evaluación: **Bonpland Outdoor**.
+- Este documento no implica ningún cambio en el código, la infraestructura ni los dominios.
+
+## 1. Contexto mínimo
+
+- Cliente que paga (B2B): guías de actividades outdoor y empresas de turismo aventura.
+- Usuario final: viajeros que reservan.
+- Foco: outdoor y turismo aventura; otros tipos de turismo solo como complemento.
+- Arquitectura de marca preferida: **una sola marca madre + descriptor de vertical**
+  (p. ej. *Bonpland* → *Bonpland Outdoor*; a futuro *Bonpland Events*). No se diseñan submarcas
+  ni productos adicionales hasta validar el producto outdoor con clientes reales.
+
+## 2. Mercados y orden de prioridad
+
+| Prioridad | Mercado | Registro de marcas de referencia |
+|---|---|---|
+| 1 | Chile | INAPI |
+| 2 | Estados Unidos | USPTO |
+| 3 | Venezuela | SAPI |
+| 4 | España | OEPM (nacional) / EUIPO (marca de la Unión Europea, cubre España) |
+
+Un conflicto en un mercado de mayor prioridad pesa más que uno de menor prioridad.
+
+## 3. Método de evaluación
+
+1. **Filtros eliminatorios (sección 4)**: pasa / no pasa. Un candidato que falla uno se descarta,
+   sin importar su puntaje.
+2. **Criterios ponderados (sección 5)**: puntaje de 1 a 5 por criterio × peso. Total máximo: 100.
+   - Puntaje ponderado = Σ (peso × puntaje) / 5.
+3. **Nivel de evidencia obligatorio por puntaje**: `verificado` (consultado en fuente),
+   `inferencia` (deducido) o `pendiente` (sin dato; no se puntúa o se marca provisional).
+   Un puntaje alto basado en inferencias vale menos que uno verificado.
+
+Escala de puntaje: 1 = muy malo · 2 = malo · 3 = aceptable · 4 = bueno · 5 = excelente.
+
+Guía orientativa de lectura del total (ajustable): ≥ 75 fuerte · 60–74 aceptable · < 60 débil.
+
+## 4. Filtros eliminatorios
+
+| # | Filtro | Se descarta si… | Lección de origen |
+|---|---|---|---|
+| E1 | Conflicto de marca | Existe marca registrada igual o confundible en las clases relevantes (sección 6) en alguno de los mercados de la sección 2 | *Rumbo* (agencia de viajes homónima) |
+| E2 | Significado negativo | Es vulgar, ofensivo o tiene mala connotación en los idiomas evaluados (sección 7) | *Apuna* (mal de altura en Chile), *Bonplan* ("chollo" en francés) |
+| E3 | Confusión de rubro | Se confunde con un competidor directo u otra categoría muy marcada | *BonApp* (comida) |
+| E4 | Restricción personal o ética | Hay un compromiso personal o relación que lo impide | *Ranger* |
+| E5 | Sensibilidad cultural alta | Usa términos sagrados o de alta carga cultural | *Apu*, *Tepuy* |
+| E6 | Dominio imposible | No hay ninguna combinación aceptable disponible (`.com` o variante + `.cl`) | — |
+
+## 5. Criterios ponderados
+
+### Lingüísticos — 25
+
+| Criterio | Peso | Qué mide | Lección de origen |
+|---|---|---|---|
+| Pronunciación bilingüe | 8 | Se dice bien en español y en inglés | *Outdaxius* |
+| Escritura al oído | 7 | Quien lo escucha lo escribe bien | *Azimut/azimuth*, *Bomplan* |
+| Brevedad y memoria | 5 | Se recuerda tras oírlo una vez | — |
+| Asociaciones no deseadas | 5 | No evoca algo incómodo o ajeno | *Humboldt* (cannabis en EE. UU.), *Hub* |
+
+### Significado y posicionamiento — 25
+
+| Criterio | Peso | Qué mide | Lección de origen |
+|---|---|---|---|
+| Encaje con el público | 8 | Habla a guías y operadores outdoor | — |
+| Relato de marca | 6 | Tiene una historia que contar | *Bonpland* |
+| Distintivo, no genérico | 6 | No se pierde entre palabras comunes | *Hub* |
+| Expansión futura | 5 | No bloquea otros verticales | Evaluación multimarca |
+
+### Digitales — 15
+
+| Criterio | Peso | Qué mide | Lección de origen |
+|---|---|---|---|
+| Unicidad en buscadores | 6 | Pocos resultados que compitan | *Humboldt*, *Bonpland* a secas |
+| Calidad del dominio | 5 | Corto, sin guiones, `.com` o `.cl` | — |
+| Redes y tiendas de apps | 4 | Usuario disponible; nombre no se corta bajo el ícono | *BonApp* |
+
+### Legales — 20
+
+| Criterio | Peso | Qué mide |
+|---|---|---|
+| Registrabilidad | 8 | Distintivo y no descriptivo (p. ej. "Outdoor" no es protegible; "Bonpland" sí) |
+| Disponibilidad por territorio | 7 | Libre en los mercados de la sección 2, en su orden de prioridad |
+| Nombres protegidos | 5 | Sin conflicto con nombres de personas, lugares o instituciones |
+
+### Validación humana — 15
+
+| Criterio | Peso | Qué mide |
+|---|---|---|
+| Prueba con personas | 8 | 3–5 guías chilenos + al menos un anglohablante y un francófono lo oyen, lo escriben y dicen qué les evoca |
+| Convicción del fundador | 7 | Que "haga clic": el fundador lo defenderá por años |
+
+## 6. Clases de Niza a revisar (confirmar con INAPI o abogado de marcas)
+
+- **9** — software / app descargable
+- **39** — organización de viajes y tours
+- **41** — actividades deportivas, guiadas y organización de eventos
+- **42** — software como servicio (SaaS)
+
+## 7. Idiomas para el filtro E2
+
+Español (variantes de Chile, Venezuela y España), inglés, francés y portugués.
+
+## 8. Consideraciones legales generales
+
+- Nombre de persona fallecida hace más de un siglo: en general utilizable como marca; verificar
+  que no existan registros previos de fundaciones o asociaciones.
+- Nombres geográficos coincidentes (pueblos, cumbres): en general no impiden registrar una marca
+  de software, pero se revisan con el abogado.
+- La razón social de la empresa en Chile se revisa por separado de la marca comercial.
+- Todo lo anterior es orientativo; la validación legal la hace INAPI o un abogado de marcas.
+
+## 9. Plantilla de evaluación por candidato
+
+| Bloque | Criterio | Peso | Puntaje (1–5) | Evidencia | Nota |
+|---|---|---|---|---|---|
+| Eliminatorio | E1–E6 | — | pasa / no pasa | | |
+| Lingüístico | Pronunciación bilingüe | 8 | | | |
+| Lingüístico | Escritura al oído | 7 | | | |
+| Lingüístico | Brevedad y memoria | 5 | | | |
+| Lingüístico | Asociaciones no deseadas | 5 | | | |
+| Significado | Encaje con el público | 8 | | | |
+| Significado | Relato de marca | 6 | | | |
+| Significado | Distintivo, no genérico | 6 | | | |
+| Significado | Expansión futura | 5 | | | |
+| Digital | Unicidad en buscadores | 6 | | | |
+| Digital | Calidad del dominio | 5 | | | |
+| Digital | Redes y tiendas de apps | 4 | | | |
+| Legal | Registrabilidad | 8 | | | |
+| Legal | Disponibilidad por territorio | 7 | | | |
+| Legal | Nombres protegidos | 5 | | | |
+| Validación | Prueba con personas | 8 | | | |
+| Validación | Convicción del fundador | 7 | | | |
+
+## 10. Nombres ya descartados (referencia)
+
+| Nombre | Motivo |
+|---|---|
+| Outdaxius | Difícil de pronunciar y recordar en Chile |
+| Rumbo | Agencia de viajes online homónima |
+| Apuna | "Apunarse" = mal de altura en Chile |
+| Azimut | Muy usado como marca; en inglés se escribe *azimuth* |
+| Humboldt | Saturado; asociado a cannabis en EE. UU. |
+| Ranger / The Ranger Hub | Restricción personal |
+| BonApp Hub | Evoca comida; rompe el vínculo con la marca |
+| Bonplan Hub | "Bon plan" = chollo en francés; "Hub" genérico y saturado |
+| Palabras de lenguas indígenas | Ninguna convenció; uso comercial sensible |
