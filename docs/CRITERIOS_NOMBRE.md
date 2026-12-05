@@ -171,4 +171,6 @@ Español (variantes de Chile, Venezuela y España), inglés, francés y portugu�
 | Bonplan Hub | "Bon plan" = chollo en francés; "Hub" genérico y saturado |
 | Korda | Descartado por el fundador |
 | Outdoer | Marca "OUTDOER" en trámite en EE. UU. (Outdoer, LLC, ropa y retail outdoor); `.com` tomado |
+| Trailista, Trekanda | Descartados por el fundador |
+| Outrek | Descartado por el fundador |
 | Palabras de lenguas indígenas | Ninguna convenció; uso comercial sensible |
