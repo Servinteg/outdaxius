@@ -50,7 +50,15 @@ Guía orientativa de lectura del total (ajustable): ≥ 75 fuerte · 60–74 ace
 | E3 | Confusión de rubro | Se confunde con un competidor directo u otra categoría muy marcada | *BonApp* (comida) |
 | E4 | Restricción personal o ética | Hay un compromiso personal o relación que lo impide | *Ranger* |
 | E5 | Sensibilidad cultural alta | Usa términos sagrados o de alta carga cultural | *Apu*, *Tepuy* |
-| E6 | Dominio imposible | No hay ninguna combinación aceptable disponible (`.com` o variante + `.cl`) | — |
+| E6 | Dominio imposible | No está disponible el `.cl` exacto **ni** un `.com` con prefijo o sufijo aceptable (`get…`, `…app`, `…hq`) | — |
+
+### Política de dominio (decidida)
+
+No se exige el `.com` exacto: prácticamente todo nombre corto y pronunciable ya está registrado.
+Se acepta **`.cl` exacto + `.com` con prefijo o sufijo** (p. ej. `getnombre.com`, `nombreapp.com`),
+como hicieron en su inicio Uber (`ubercab.com`), Dropbox (`getdropbox.com`) o Facebook
+(`thefacebook.com`). La marca es definitiva; el `.com` exacto se compra más adelante si el negocio
+lo justifica.
 
 ## 5. Criterios ponderados
 
@@ -63,30 +71,41 @@ Guía orientativa de lectura del total (ajustable): ≥ 75 fuerte · 60–74 ace
 | Brevedad y memoria | 5 | Se recuerda tras oírlo una vez | — |
 | Asociaciones no deseadas | 5 | No evoca algo incómodo o ajeno | *Humboldt* (cannabis en EE. UU.), *Hub* |
 
-### Significado y posicionamiento — 25
+### Significado y posicionamiento — 29
 
 | Criterio | Peso | Qué mide | Lección de origen |
 |---|---|---|---|
+| **Verbalizable** | 8 | Puede volverse verbo o sustantivo de la actividad (como *googlear*, *youtuber*, "pedir un Uber"). Ver prueba abajo | *Outdoer* |
 | Encaje con el público | 8 | Habla a guías y operadores outdoor | — |
-| Relato de marca | 6 | Tiene una historia que contar | *Bonpland* |
 | Distintivo, no genérico | 6 | No se pierde entre palabras comunes | *Hub* |
-| Expansión futura | 5 | No bloquea otros verticales | Evaluación multimarca |
+| Relato de marca | 4 | Tiene una historia que contar | *Bonpland* |
+| Expansión futura | 3 | No bloquea otros verticales | Evaluación multimarca |
 
-### Digitales — 15
+**Prueba de verbalización** — completar las cuatro frases; se puntúa según cuántas suenan naturales:
+
+1. "Este finde vamos a ___ear" (español, verbo)
+2. "Let's ___ this weekend" (inglés, verbo)
+3. "Soy ___er" (español, persona)
+4. "I'm a ___er" (inglés, persona)
+
+### Digitales — 13
 
 | Criterio | Peso | Qué mide | Lección de origen |
 |---|---|---|---|
 | Unicidad en buscadores | 6 | Pocos resultados que compitan | *Humboldt*, *Bonpland* a secas |
-| Calidad del dominio | 5 | Corto, sin guiones, `.com` o `.cl` | — |
+| Calidad del dominio | 3 | `.cl` exacto + `.com` con prefijo/sufijo corto según la política de dominio | — |
 | Redes y tiendas de apps | 4 | Usuario disponible; nombre no se corta bajo el ícono | *BonApp* |
 
-### Legales — 20
+### Legales — 18
 
 | Criterio | Peso | Qué mide |
 |---|---|---|
 | Registrabilidad | 8 | Distintivo y no descriptivo (p. ej. "Outdoor" no es protegible; "Bonpland" sí) |
 | Disponibilidad por territorio | 7 | Libre en los mercados de la sección 2, en su orden de prioridad |
-| Nombres protegidos | 5 | Sin conflicto con nombres de personas, lugares o instituciones |
+| Nombres protegidos | 3 | Sin conflicto con nombres de personas, lugares o instituciones |
+
+> Nota legal sobre la verbalización: si una marca se vuelve genérica puede perder su protección
+> (casos "escalator" y "aspirin" en EE. UU.). Es un riesgo de éxito, a gestionar más adelante.
 
 ### Validación humana — 15
 
@@ -124,16 +143,17 @@ Español (variantes de Chile, Venezuela y España), inglés, francés y portugu�
 | Lingüístico | Escritura al oído | 7 | | | |
 | Lingüístico | Brevedad y memoria | 5 | | | |
 | Lingüístico | Asociaciones no deseadas | 5 | | | |
+| Significado | Verbalizable | 8 | | | |
 | Significado | Encaje con el público | 8 | | | |
-| Significado | Relato de marca | 6 | | | |
 | Significado | Distintivo, no genérico | 6 | | | |
-| Significado | Expansión futura | 5 | | | |
+| Significado | Relato de marca | 4 | | | |
+| Significado | Expansión futura | 3 | | | |
 | Digital | Unicidad en buscadores | 6 | | | |
-| Digital | Calidad del dominio | 5 | | | |
+| Digital | Calidad del dominio | 3 | | | |
 | Digital | Redes y tiendas de apps | 4 | | | |
 | Legal | Registrabilidad | 8 | | | |
 | Legal | Disponibilidad por territorio | 7 | | | |
-| Legal | Nombres protegidos | 5 | | | |
+| Legal | Nombres protegidos | 3 | | | |
 | Validación | Prueba con personas | 8 | | | |
 | Validación | Convicción del fundador | 7 | | | |
 
@@ -149,4 +169,6 @@ Español (variantes de Chile, Venezuela y España), inglés, francés y portugu�
 | Ranger / The Ranger Hub | Restricción personal |
 | BonApp Hub | Evoca comida; rompe el vínculo con la marca |
 | Bonplan Hub | "Bon plan" = chollo en francés; "Hub" genérico y saturado |
+| Korda | Descartado por el fundador |
+| Outdoer | Marca "OUTDOER" en trámite en EE. UU. (Outdoer, LLC, ropa y retail outdoor); `.com` tomado |
 | Palabras de lenguas indígenas | Ninguna convenció; uso comercial sensible |
