@@ -32,8 +32,9 @@ filtros.
 - **El outdoor es el medio, no el fin.** El nombre no necesita decir "outdoor" literalmente.
 - **Molde preferido**: 2 a 3 sílabas, final en consonante firme, raíz con sentido.
 - **Nombres que sí hicieron clic** pero no están disponibles o ya significan otra cosa:
-  Bonplan, Outworld, Outland, Outdax, Ranger, Pathfinder. Sirven como referencia de tono, **no
-  son candidatos**.
+  Bonplan, Outworld, Outland, Outdax, Ranger, Pathfinder, Azimut. Sirven como referencia de
+  tono, **no son candidatos**.
+- **Recursos de nombre que le interesan**: oxímoron y juegos de palabras (2026-12-06).
 
 ## 2. Mercados y orden de prioridad
 
