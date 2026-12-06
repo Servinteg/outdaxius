@@ -214,8 +214,9 @@ fundador. El total se calcula sobre los 77 puntos restantes.
 | **Total (sobre 77)** | | **63,0 (82 %)** | **67,6 (88 %)** |
 
 Consulta INAPI (búsqueda por denominación exacta, hecha por el fundador, 2026-12-06): "OUTDAX" sin
-resultados; "BONPLAND" solo registro 614145, clase 33, caducado. Falta búsqueda por similitud
-("DAX", "OUTDOX", "AUTDAX", "BONPLAN").
+resultados; "BONPLAND" solo registro 614145, clase 33, caducado. Por similitud: "OUTDOX THE SAFETY
+DRINK" (solicitud 972882, clase 32, titulares personas naturales) **abandonada**, sin efecto.
+Falta búsqueda por similitud de "DAX", "AUTDAX" y "BONPLAN".
 
 Pendientes que pueden cambiar el resultado: similitud en INAPI, USPTO → SAPI → OEPM/EUIPO,
 disponibilidad de redes sociales, prueba con personas y convicción del fundador.
