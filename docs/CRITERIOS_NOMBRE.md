@@ -86,7 +86,7 @@ lo justifica.
 
 | Criterio | Peso | Qué mide | Lección de origen |
 |---|---|---|---|
-| Pronunciación bilingüe | 8 | Se dice bien en español y en inglés | *Outdaxius* |
+| Pronunciación | 8 | Se dice bien en inglés (idioma base). En español basta con que tenga una pronunciación local natural, como *outdoor* o *trekking* (ver sección 7) | *Outdaxius* |
 | Escritura al oído | 7 | Quien lo escucha lo escribe bien | *Azimut/azimuth*, *Bomplan* |
 | Brevedad y memoria | 5 | Se recuerda tras oírlo una vez | — |
 | Asociaciones no deseadas | 5 | No evoca algo incómodo o ajeno | *Humboldt* (cannabis en EE. UU.), *Hub* |
@@ -144,6 +144,15 @@ lo justifica.
 ## 7. Idiomas para el filtro E2
 
 Español (variantes de Chile, Venezuela y España), inglés, francés y portugués.
+
+### Idioma base del nombre (decidido 2026-12-06)
+
+- **Inglés** como idioma base. Razón del fundador: el inglés está más presente que el español en
+  América, gran parte de Europa, Asia y Oceanía, así que hay menos riesgo de mala pronunciación.
+- **No una palabra común**: por registrabilidad, por disponibilidad de dominio y porque la
+  plataforma no busca parecerse al resto.
+- Se acepta que en Chile y Venezuela se pronuncie "a la chilena". El filtro E2 (significado
+  negativo) sigue aplicando en todos los idiomas de esta sección.
 
 ## 8. Consideraciones legales generales
 
