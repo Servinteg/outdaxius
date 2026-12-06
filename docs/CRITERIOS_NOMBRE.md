@@ -209,9 +209,25 @@ fundador. El total se calcula sobre los 77 puntos restantes.
 | Calidad del dominio | 3 | 4 (V) — `.com` exacto del nombre completo | 3 (V) — `outdax.com` tomado hasta 2034 |
 | Redes y tiendas de apps | 4 | 3 (P) | 3 (P) |
 | Registrabilidad | 8 | 4 (I) — apellido distintivo; "Outdoor" no protegible | 5 (I) — palabra inventada |
-| Disponibilidad por territorio | 7 | 4 (V Chile / P resto) | 3 (V Chile / P resto) — riesgo "AUDAX" en clase 41 |
+| Disponibilidad por territorio | 7 | 4 (V Chile y EE. UU. / P resto) | 2 (V Chile y EE. UU. / P resto) — "AUDAX" clase 41 en Chile; **"OUTDAX" vivo en EE. UU.** |
 | Nombres protegidos | 3 | 4 (I) — persona histórica, lugares homónimos | 5 (I) |
-| **Total (sobre 77)** | | **63,0 (82 %)** | **66,2 (86 %)** |
+| **Total (sobre 77)** | | **63,0 (82 %)** | **63,6 (83 %)** |
+
+Ajuste adicional en Outdax: "Unicidad en buscadores" baja de 5 a 4, porque existe una empresa
+estadounidense llamada Outdax Corp. (ver USPTO abajo).
+
+Consulta USPTO (hecha por Claude, 2026-12-06, buscador oficial *Trademark Search*):
+- **"OUTDAX" — registro 5118780, VIVO**, titular Outdax Corp. (Nueva York), clase 19:
+  "non-metal shelter structures" (estructuras de refugio no metálicas). Uso desde noviembre de 2015;
+  declaración de uso (Sección 8) aceptada en 2023. Marca idéntica, en un rubro cercano al outdoor.
+  Inferencia: es probablemente el dueño de `outdax.com` (registrado en septiembre de 2015).
+  Clase distinta a las del producto (9, 39, 41, 42), por lo que no falla E1 en sentido estricto,
+  pero es un riesgo alto en el mercado 2: confusión, competencia en buscadores y posible oposición.
+- "BONPLAND": solo la solicitud abandonada de 2001 (clase 33). "BONPLAN": dos solicitudes
+  abandonadas (clases 35 y 21). Sin marcas vivas.
+
+No consultado por Claude: INAPI (el servidor no acepta conexiones desde este entorno) y TMview
+(búsqueda automatizada no permitida en esta sesión). Pendientes para el fundador.
 
 Consulta INAPI (búsqueda por denominación exacta, hecha por el fundador, 2026-12-06): "OUTDAX" sin
 resultados; "BONPLAND" solo registro 614145, clase 33, caducado. Por similitud: "OUTDOX THE SAFETY
