@@ -4,7 +4,7 @@ Documento de trabajo para evaluar candidatos a nombre de la plataforma (hoy "Out
 que se está reemplazando). Define **cómo** se decide; no registra aún la decisión final.
 
 - Estado: criterios aprobados. Decisión de nombre **pendiente**.
-- Candidatos oficiales en evaluación: **Bonpland Outdoor** y **Outdax**. Ninguno es definitivo.
+- Candidato oficial en evaluación: **Bonpland Outdoor**. No es definitivo.
   No se incorpora ningún otro candidato salvo indicación explícita del fundador.
 - Este documento no implica ningún cambio en el código, la infraestructura ni los dominios.
 
@@ -174,6 +174,7 @@ Español (variantes de Chile, Venezuela y España), inglés, francés y portugu�
 | Outdoer | Marca "OUTDOER" en trámite en EE. UU. (Outdoer, LLC, ropa y retail outdoor); `.com` tomado |
 | Trailista, Trekanda | Descartados por el fundador |
 | Outrek | Descartado por el fundador |
+| Outdax | Descartado por el fundador (2026-12-06): marca "OUTDAX" viva en EE. UU. (Outdax Corp., clase 19) y `outdax.com` en su poder; riesgo "AUDAX" clase 41 en Chile. Su evaluación queda en la sección 11 como referencia |
 
 ## 11. Evaluación de candidatos oficiales (preliminar, 2026-12-06)
 
