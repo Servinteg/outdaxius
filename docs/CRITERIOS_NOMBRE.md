@@ -39,6 +39,9 @@ filtros.
 - **Recursos de nombre que le interesan**: oxímoron y juegos de palabras (2026-12-06).
 - **Estilo buscado** (2026-12-06): palabra de cualquier idioma, al estilo de *Sendatsu*, que evoque
   cultura, filosofía, sentimientos o pasiones; no solo montaña u outdoor.
+- **Varias capas de significado** (2026-12-06): el nombre debe cargar varios sentidos a la vez,
+  como *Ranger* (rango, terreno, guardián, élite con historia ganada) u *Outdax* (afuera + audaz +
+  outdoor). Una palabra con un solo sentido es una "palabra vacía" y se descarta, aunque suene bien.
 - **Escritura simple** (2026-12-06): sílabas consonante + vocal. Sin *h* intercalada ni consonantes
   dobles, salvo que su pronunciación sea natural (como *Sarah* o *Anna* en inglés). Sin grupos
   ajenos al español o al inglés ("tsu", "sh", "ng", etc.).
