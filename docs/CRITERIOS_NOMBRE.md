@@ -17,6 +17,24 @@ que se está reemplazando). Define **cómo** se decide; no registra aún la deci
   (p. ej. *Bonpland* → *Bonpland Outdoor*; a futuro *Bonpland Events*). No se diseñan submarcas
   ni productos adicionales hasta validar el producto outdoor con clientes reales.
 
+### Historia y valores del fundador (2026-12-06)
+
+Es el criterio de fondo: un nombre que no conecte con esto no hace "clic", aunque pase todos los
+filtros.
+
+- **Origen de Bonpland**: el Pico Bonpland, en la Sierra Nevada de Mérida (Venezuela), junto al
+  Pico Humboldt. Fue el primer intento de cumbre del fundador. Se prefirió Bonpland a Humboldt
+  porque Humboldt es demasiado conocido.
+- **Origen de Outdax**: de *audaz*. "La audacia por bandera". Lema de un antiguo líder del
+  fundador (cita aproximada): *"La audacia sin responsabilidad es peligrosa; la responsabilidad
+  sin audacia es mortal."*
+- **Valores de marca**: liderazgo, audacia, comunidad.
+- **El outdoor es el medio, no el fin.** El nombre no necesita decir "outdoor" literalmente.
+- **Molde preferido**: 2 a 3 sílabas, final en consonante firme, raíz con sentido.
+- **Nombres que sí hicieron clic** pero no están disponibles o ya significan otra cosa:
+  Bonplan, Outworld, Outland, Outdax, Ranger, Pathfinder. Sirven como referencia de tono, **no
+  son candidatos**.
+
 ## 2. Mercados y orden de prioridad
 
 | Prioridad | Mercado | Registro de marcas de referencia |
