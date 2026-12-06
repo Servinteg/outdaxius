@@ -203,6 +203,7 @@ Español (variantes de Chile, Venezuela y España), inglés, francés y portugu�
 | Trailista, Trekanda | Descartados por el fundador |
 | Outrek | Descartado por el fundador |
 | Outdax | Descartado por el fundador (2026-12-06): marca "OUTDAX" viva en EE. UU. (Outdax Corp., clase 19) y `outdax.com` en su poder; riesgo "AUDAX" clase 41 en Chile. Su evaluación queda en la sección 11 como referencia |
+| Todo lo que contenga *bold* (Outbold, Boldward, Rumbold, etc.) | Descartado por el fundador (2026-12-06) |
 
 ## 11. Evaluación de candidatos oficiales (preliminar, 2026-12-06)
 
