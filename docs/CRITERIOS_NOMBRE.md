@@ -209,14 +209,21 @@ fundador. El total se calcula sobre los 77 puntos restantes.
 | Calidad del dominio | 3 | 4 (V) — `.com` exacto del nombre completo | 3 (V) — `outdax.com` tomado hasta 2034 |
 | Redes y tiendas de apps | 4 | 3 (P) | 3 (P) |
 | Registrabilidad | 8 | 4 (I) — apellido distintivo; "Outdoor" no protegible | 5 (I) — palabra inventada |
-| Disponibilidad por territorio | 7 | 4 (V Chile / P resto) | 4 (V Chile / P resto) |
+| Disponibilidad por territorio | 7 | 4 (V Chile / P resto) | 3 (V Chile / P resto) — riesgo "AUDAX" en clase 41 |
 | Nombres protegidos | 3 | 4 (I) — persona histórica, lugares homónimos | 5 (I) |
-| **Total (sobre 77)** | | **63,0 (82 %)** | **67,6 (88 %)** |
+| **Total (sobre 77)** | | **63,0 (82 %)** | **66,2 (86 %)** |
 
 Consulta INAPI (búsqueda por denominación exacta, hecha por el fundador, 2026-12-06): "OUTDAX" sin
 resultados; "BONPLAND" solo registro 614145, clase 33, caducado. Por similitud: "OUTDOX THE SAFETY
 DRINK" (solicitud 972882, clase 32, titulares personas naturales) **abandonada**, sin efecto.
-Falta búsqueda por similitud de "DAX", "AUTDAX" y "BONPLAN".
+Búsqueda "contiene DAX" (237 coincidencias; revisada la página 1 de 3): mayoría en clases ajenas
+(1, 3, 5). Relevantes: **"AUDAX" registrada en clases 35 y 41 (Audax Italiano)** — fonéticamente
+cercana a "Outdax" pronunciado "aut-dax" en español: riesgo de oposición en clase 41 (I, confirmar
+con abogado de marcas). En clase 42: "ADDAX" y "FOUNDAXIS" registradas (riesgo bajo, inicio
+distinto). En clase 9: "WADAX" y "DAXIS MORE POWER" registradas (riesgo bajo). Clase 39: sin
+vigentes en página 1. Estrategia sugerida: registrar Outdax primero en clases 42, 39 y 9; consultar
+la 41. "AUTDAX" solo como dominio de redirección, nunca como marca.
+Falta: páginas 2 y 3 de "DAX", y búsquedas de "AUTDAX" y "BONPLAN".
 
 Pendientes que pueden cambiar el resultado: similitud en INAPI, USPTO → SAPI → OEPM/EUIPO,
 disponibilidad de redes sociales, prueba con personas y convicción del fundador.
