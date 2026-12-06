@@ -4,7 +4,8 @@ Documento de trabajo para evaluar candidatos a nombre de la plataforma (hoy "Out
 que se está reemplazando). Define **cómo** se decide; no registra aún la decisión final.
 
 - Estado: criterios aprobados. Decisión de nombre **pendiente**.
-- Candidato oficial en evaluación: **Bonpland Outdoor**.
+- Candidatos oficiales en evaluación: **Bonpland Outdoor** y **Outdax**. Ninguno es definitivo.
+  No se incorpora ningún otro candidato salvo indicación explícita del fundador.
 - Este documento no implica ningún cambio en el código, la infraestructura ni los dominios.
 
 ## 1. Contexto mínimo
@@ -173,4 +174,45 @@ Español (variantes de Chile, Venezuela y España), inglés, francés y portugu�
 | Outdoer | Marca "OUTDOER" en trámite en EE. UU. (Outdoer, LLC, ropa y retail outdoor); `.com` tomado |
 | Trailista, Trekanda | Descartados por el fundador |
 | Outrek | Descartado por el fundador |
+
+## 11. Evaluación de candidatos oficiales (preliminar, 2026-12-06)
+
+Evidencia: `V` verificado · `I` inferencia · `P` pendiente (puntaje provisional).
+"Prueba con personas" y "Convicción del fundador" (15 puntos) quedan sin puntuar: los aporta el
+fundador. El total se calcula sobre los 77 puntos restantes.
+
+### Filtros eliminatorios
+
+| Filtro | Bonpland Outdoor | Outdax |
+|---|---|---|
+| E1 Conflicto de marca | Pasa provisional (P): sin conflictos en búsqueda web; ron "Bonpland" en Alemania (clase 33); solicitud "BONPLAND" abandonada en EE. UU. (clase 33) | Pasa provisional (P): sin empresas ni marcas "Outdax" en búsqueda web |
+| E2 Significado negativo | Pasa (en francés suena a "bon plan"; se descuenta en asociaciones) | Pasa |
+| E3 Confusión de rubro | Pasa | Pasa ("DAX" es índice bursátil, otro rubro) |
+| E4 Restricción personal | Pasa | Pasa |
+| E5 Sensibilidad cultural | Pasa | Pasa |
+| E6 Dominio | Pasa (V): `bonplandoutdoor.com` y `.cl` libres | Pasa (V): `outdax.cl`, `getoutdax.com`, `outdaxapp.com` libres |
+
+### Criterios ponderados
+
+| Criterio | Peso | Bonpland Outdoor | Outdax |
+|---|---|---|---|
+| Pronunciación bilingüe | 8 | 4 (I) | 4 (I) |
+| Escritura al oído | 7 | 3 (I) — "Bomplan", "d" muda | 4 (I) — "out" conocido; "autdax" se cubre con redirección |
+| Brevedad y memoria | 5 | 3 (I) — 4 sílabas | 5 (I) — 2 sílabas |
+| Asociaciones no deseadas | 5 | 4 (I) — "bon plan" en francés | 3 (V) — índice DAX, Microsoft DAX, proyectos cripto similares |
+| Verbalizable | 8 | 2 (I) — solo "Bonplander" | 4 (I) — "outdaxer", "let's outdax" |
+| Encaje con el público | 8 | 4 (I) — "Outdoor" explícito | 3 (I) — "out" sugiere outdoor; guía solo vía relato |
+| Distintivo | 6 | 4 (I) | 4 (I) — prefijo "Out-" poblado (Outify, Outdoer) |
+| Relato de marca | 4 | 5 (V) — Bonpland, compañero de Humboldt | 3 (V) — "out" + inspirado en latín *dux*, "el que guía" |
+| Expansión futura | 3 | 5 (I) — Bonpland + vertical | 4 (I) |
+| Unicidad en buscadores | 6 | 4 (V) | 5 (V) — sin resultados |
+| Calidad del dominio | 3 | 4 (V) — `.com` exacto del nombre completo | 3 (V) — `outdax.com` tomado hasta 2034 |
+| Redes y tiendas de apps | 4 | 3 (P) | 3 (P) |
+| Registrabilidad | 8 | 4 (I) — apellido distintivo; "Outdoor" no protegible | 5 (I) — palabra inventada |
+| Disponibilidad por territorio | 7 | 3 (P) | 3 (P) |
+| Nombres protegidos | 3 | 4 (I) — persona histórica, lugares homónimos | 5 (I) |
+| **Total (sobre 77)** | | **61,6 (80 %)** | **66,2 (86 %)** |
+
+Pendientes que pueden cambiar el resultado: consulta formal de marcas (INAPI → USPTO → SAPI →
+OEPM/EUIPO), disponibilidad de redes sociales, prueba con personas y convicción del fundador.
 | Palabras de lenguas indígenas | Ninguna convenció; uso comercial sensible |
