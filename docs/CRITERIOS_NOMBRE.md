@@ -37,6 +37,11 @@ filtros.
   Bonplan, Outworld, Outland, Outdax, Ranger, Pathfinder, Azimut. Sirven como referencia de
   tono, **no son candidatos**.
 - **Recursos de nombre que le interesan**: oxímoron y juegos de palabras (2026-12-06).
+- **Estilo buscado** (2026-12-06): palabra de cualquier idioma, al estilo de *Sendatsu*, que evoque
+  cultura, filosofía, sentimientos o pasiones; no solo montaña u outdoor.
+- **Escritura simple** (2026-12-06): sílabas consonante + vocal. Sin *h* intercalada ni consonantes
+  dobles, salvo que su pronunciación sea natural (como *Sarah* o *Anna* en inglés). Sin grupos
+  ajenos al español o al inglés ("tsu", "sh", "ng", etc.).
 
 ## 2. Mercados y orden de prioridad
 
