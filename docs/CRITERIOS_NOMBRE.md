@@ -185,7 +185,7 @@ fundador. El total se calcula sobre los 77 puntos restantes.
 
 | Filtro | Bonpland Outdoor | Outdax |
 |---|---|---|
-| E1 Conflicto de marca | Pasa provisional (P): sin conflictos en búsqueda web; ron "Bonpland" en Alemania (clase 33); solicitud "BONPLAND" abandonada en EE. UU. (clase 33) | Pasa provisional (P): sin empresas ni marcas "Outdax" en búsqueda web |
+| E1 Conflicto de marca | Pasa provisional (P). **Chile (V):** INAPI solo muestra "BONPLAND" clase 33, The Sao Cola Company Inc., **caducado**. EE. UU.: solicitud "BONPLAND" abandonada, mismo titular, clase 33. Ron "Bonpland" en Alemania (clase 33) | Pasa provisional (P). **Chile (V):** INAPI sin resultados para "OUTDAX". Sin empresas ni marcas en búsqueda web |
 | E2 Significado negativo | Pasa (en francés suena a "bon plan"; se descuenta en asociaciones) | Pasa |
 | E3 Confusión de rubro | Pasa | Pasa ("DAX" es índice bursátil, otro rubro) |
 | E4 Restricción personal | Pasa | Pasa |
@@ -209,10 +209,14 @@ fundador. El total se calcula sobre los 77 puntos restantes.
 | Calidad del dominio | 3 | 4 (V) — `.com` exacto del nombre completo | 3 (V) — `outdax.com` tomado hasta 2034 |
 | Redes y tiendas de apps | 4 | 3 (P) | 3 (P) |
 | Registrabilidad | 8 | 4 (I) — apellido distintivo; "Outdoor" no protegible | 5 (I) — palabra inventada |
-| Disponibilidad por territorio | 7 | 3 (P) | 3 (P) |
+| Disponibilidad por territorio | 7 | 4 (V Chile / P resto) | 4 (V Chile / P resto) |
 | Nombres protegidos | 3 | 4 (I) — persona histórica, lugares homónimos | 5 (I) |
-| **Total (sobre 77)** | | **61,6 (80 %)** | **66,2 (86 %)** |
+| **Total (sobre 77)** | | **63,0 (82 %)** | **67,6 (88 %)** |
 
-Pendientes que pueden cambiar el resultado: consulta formal de marcas (INAPI → USPTO → SAPI →
-OEPM/EUIPO), disponibilidad de redes sociales, prueba con personas y convicción del fundador.
+Consulta INAPI (búsqueda por denominación exacta, hecha por el fundador, 2026-12-06): "OUTDAX" sin
+resultados; "BONPLAND" solo registro 614145, clase 33, caducado. Falta búsqueda por similitud
+("DAX", "OUTDOX", "AUTDAX", "BONPLAN").
+
+Pendientes que pueden cambiar el resultado: similitud en INAPI, USPTO → SAPI → OEPM/EUIPO,
+disponibilidad de redes sociales, prueba con personas y convicción del fundador.
 | Palabras de lenguas indígenas | Ninguna convenció; uso comercial sensible |
