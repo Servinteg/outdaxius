@@ -46,6 +46,28 @@ filtros.
   dobles, salvo que su pronunciación sea natural (como *Sarah* o *Anna* en inglés). Sin grupos
   ajenos al español o al inglés ("tsu", "sh", "ng", etc.).
 
+### Ficha de búsqueda (se aplica completa en cada ronda, 2026-12-06)
+
+1. **Evoca**: el nombre trae una imagen o una historia que la gente ya conoce o siente. Una palabra
+   correcta pero que "no evoca nada" se descarta (*Valedor*).
+2. **Varias capas** de significado a la vez (*Ranger*, *Outdax*). Nunca una sola vía.
+3. **Valores**: liderazgo, audacia, hermandad (también honor y aventura). Tiende a nombrar **a quien
+   guía o va adelante con distinción ganada** (*Adalid*, *Tribuno*, *Sendatsu*, *Pathfinder*),
+   con la comunidad dentro del liderazgo.
+4. **Registro noble o culto.** Nada coloquial, regional, político ni ideológico (*Camarada*,
+   *Rumbeador*).
+5. **Inglés como base**, pero no una palabra común; también se aceptan otros idiomas.
+6. **Escritura simple**: 2 a 3 sílabas, consonante + vocal, sin *h* intercalada ni dobles salvo
+   pronunciación natural; mejor si termina en consonante firme.
+7. **Sin malas lecturas** en Chile, EE. UU., Venezuela y España (obscenidades, drogas, fiesta,
+   política). P. ej. *Decurion*: suena obsceno.
+8. **El outdoor es el medio, no el fin.**
+9. **Dominio**: `.cl` + `get…`/`…app`/`…hq` `.com`.
+10. **Cada ronda mezcla varias vetas** (rol, mito o historia, palabra construida, otro idioma,
+    juego de palabras), no una sola.
+11. **Formato de cada ronda**: 1) lista, 2) descartados, 3) explicación de cada uno.
+12. **Método del fundador**: indica la que menos le disgusta y la que más, para encontrar el patrón.
+
 ## 2. Mercados y orden de prioridad
 
 | Prioridad | Mercado | Registro de marcas de referencia |
