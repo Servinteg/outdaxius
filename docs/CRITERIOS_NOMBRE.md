@@ -4,8 +4,10 @@ Documento de trabajo para evaluar candidatos a nombre de la plataforma (hoy "Out
 que se está reemplazando). Define **cómo** se decide; no registra aún la decisión final.
 
 - Estado: criterios aprobados. Decisión de nombre **pendiente**.
-- Candidato oficial en evaluación: **Bonpland Outdoor**. No es definitivo.
-  No se incorpora ningún otro candidato salvo indicación explícita del fundador.
+- Candidato oficial en evaluación: **Bonpland Outdoor** (preferido). No es definitivo.
+- Candidatos oficiales secundarios: **Sendatsu** y **Sendachi** (sección 12). Por decisión del
+  fundador quedan **por debajo de Bonpland Outdoor**, independientemente de su puntaje.
+- No se incorpora ningún otro candidato salvo indicación explícita del fundador.
 - Este documento no implica ningún cambio en el código, la infraestructura ni los dominios.
 
 ## 1. Contexto mínimo
@@ -199,6 +201,7 @@ Español (variantes de Chile, Venezuela y España), inglés, francés y portugu�
 | BonApp Hub | Evoca comida; rompe el vínculo con la marca |
 | Bonplan Hub | "Bon plan" = chollo en francés; "Hub" genérico y saturado |
 | Korda | Descartado por el fundador |
+| Palabras de lenguas indígenas | Ninguna convenció; uso comercial sensible |
 | Outdoer | Marca "OUTDOER" en trámite en EE. UU. (Outdoer, LLC, ropa y retail outdoor); `.com` tomado |
 | Trailista, Trekanda | Descartados por el fundador |
 | Outrek | Descartado por el fundador |
@@ -209,7 +212,9 @@ Español (variantes de Chile, Venezuela y España), inglés, francés y portugu�
 
 Evidencia: `V` verificado · `I` inferencia · `P` pendiente (puntaje provisional).
 "Prueba con personas" y "Convicción del fundador" (15 puntos) quedan sin puntuar: los aporta el
-fundador. El total se calcula sobre los 77 puntos restantes.
+fundador. El total se calcula sobre los **85 puntos** restantes.
+Corrección (2026-12-06): una versión anterior decía "sobre 77" (el total previo a añadir
+"Verbalizable"). Los puntajes no cambian; los porcentajes sí.
 
 ### Filtros eliminatorios
 
@@ -241,7 +246,7 @@ fundador. El total se calcula sobre los 77 puntos restantes.
 | Registrabilidad | 8 | 4 (I) — apellido distintivo; "Outdoor" no protegible | 5 (I) — palabra inventada |
 | Disponibilidad por territorio | 7 | 4 (V Chile y EE. UU. / P resto) | 2 (V Chile y EE. UU. / P resto) — "AUDAX" clase 41 en Chile; **"OUTDAX" vivo en EE. UU.** |
 | Nombres protegidos | 3 | 4 (I) — persona histórica, lugares homónimos | 5 (I) |
-| **Total (sobre 77)** | | **63,0 (82 %)** | **63,6 (83 %)** |
+| **Total (sobre 85)** | | **63,0 (74 %)** | **63,6 (75 %)** |
 
 Ajuste adicional en Outdax: "Unicidad en buscadores" baja de 5 a 4, porque existe una empresa
 estadounidense llamada Outdax Corp. (ver USPTO abajo).
@@ -273,4 +278,75 @@ Falta: páginas 2 y 3 de "DAX", y búsquedas de "AUTDAX" y "BONPLAN".
 
 Pendientes que pueden cambiar el resultado: similitud en INAPI, USPTO → SAPI → OEPM/EUIPO,
 disponibilidad de redes sociales, prueba con personas y convicción del fundador.
-| Palabras de lenguas indígenas | Ninguna convenció; uso comercial sensible |
+
+## 12. Candidatos secundarios: Sendatsu / Sendachi (2026-12-06)
+
+**Posición fijada por el fundador: opción inferior a Bonpland Outdoor.** El puntaje es informativo
+y no altera ese orden.
+
+Origen: 先達, palabra japonesa con dos lecturas válidas, *sendatsu* y *sendachi*. Significa guía,
+líder o pionero. Desde finales del período Heian designa a quien guía a los creyentes a las
+montañas sagradas (Shugendō). Hoy también la usan guías de montaña profesionales que no son monjes,
+p. ej. en el Monte Haguro (V: Encyclopedia of Shinto, Kokugakuin University). En español, la
+primera mitad se lee *senda* (camino).
+
+### Hechos verificados
+
+| Dato | Sendatsu | Sendachi |
+|---|---|---|
+| `.cl` / `get….com` / `…app.com` | Libres (V) | Libres (V) |
+| `.com` exacto | Tomado desde 2012, vence el 24-07-2027; DNS por defecto del registrador, probablemente estacionado (I) | Tomado desde 2014, vence el 16-12-2027; modificado el 24-11-2026 (V) |
+| Marcas USPTO | Ninguna (V) | Ninguna (V) |
+| Empresas o apps homónimas (web) | Ninguna (V) | Ninguna (V) |
+
+### Riesgos
+
+- **SENDA (Chile, mercado 1)**: sigla del *Servicio Nacional para la Prevención y Rehabilitación
+  del Consumo de Drogas y Alcohol* (Ley 20.502, 2011), muy conocida en Chile (V). Por escrito, las
+  cinco primeras letras coinciden con la sigla. Al oído, el acento ("sen-**DA**-…") la aleja (I).
+  Sendatsu suena más japonés y se aleja algo más que Sendachi (I). Posibles registros de "SENDA"
+  en INAPI (P). **El fundador no puede hacer la prueba con chilenos de confianza; queda sin
+  validar.**
+- **Equivalentes extranjeros (EE. UU.)**: la USPTO suele traducir palabras de idiomas modernos
+  comunes, y el japonés lo es. "Sendatsu" = "guide" podría considerarse descriptivo para servicios
+  de guiado (clases 39 y 41). En la clase 42 (software) el riesgo es menor (I; confirmar con
+  abogado de marcas).
+- **Origen religioso (Shugendō)**: el uso moderno es laico, pero roza el filtro E5 (I). Falta la
+  opinión de un hablante japonés (P).
+- **Doble romanización**: provoca búsquedas mal escritas (I).
+- **Sendachi en francés y portugués**: "ch" se lee "sh" (I).
+
+### Filtros eliminatorios
+
+| Filtro | Sendatsu | Sendachi |
+|---|---|---|
+| E1 Conflicto de marca | Pasa provisional (V EE. UU.; P Chile/SENDA, SAPI, OEPM-EUIPO) | Igual |
+| E2 Significado negativo | Pasa (V) | Pasa (V) |
+| E3 Confusión de rubro | Pasa provisional: SENDA no es competidor, pero es una asociación fuerte en Chile (I) | Igual |
+| E4 Restricción personal | Pasa | Pasa |
+| E5 Sensibilidad cultural | Pasa provisional (I) | Pasa provisional (I) |
+| E6 Dominio | Pasa (V) | Pasa (V) |
+
+### Criterios ponderados
+
+| Criterio | Peso | Bonpland Outdoor (sección 11) | Sendatsu | Sendachi |
+|---|---|---|---|---|
+| Pronunciación | 8 | 4 | 3 (I) — "tsu" ajena al español, conocida por *tsunami* | 4 (I) — sonidos nativos en español e inglés |
+| Escritura al oído | 7 | 3 | 2 (I) — "Sendatzu", "Sendazu"; doble romanización | 3 (I) — doble romanización |
+| Brevedad y memoria | 5 | 3 | 4 (I) — 3 sílabas | 4 (I) — 3 sílabas |
+| Asociaciones no deseadas | 5 | 4 | 2 (V/I) — SENDA en Chile | 2 (V/I) — SENDA en Chile |
+| Verbalizable | 8 | 2 | 3 (I) — "un sendatsu" = un guía; como verbo, débil | 3 (I) — igual |
+| Encaje con el público | 8 | 4 | 4 (V) — significa "guía", pero hay que contarlo | 4 (V) — igual |
+| Distintivo | 6 | 4 | 5 (V) | 5 (V) |
+| Relato de marca | 4 | 5 | 4 (V) — significado real + *senda*; no es personal | 4 (V) — igual |
+| Expansión futura | 3 | 5 | 4 (I) | 4 (I) |
+| Unicidad en buscadores | 6 | 4 | 5 (V) | 5 (V) |
+| Calidad del dominio | 3 | 4 | 3 (V) — `.com` probablemente estacionado | 3 (V) |
+| Redes y tiendas de apps | 4 | 3 | 3 (P) | 3 (P) |
+| Registrabilidad | 8 | 4 | 3 (I) — equivalentes extranjeros | 3 (I) — igual |
+| Disponibilidad por territorio | 7 | 4 | 3 (V EE. UU. / P resto; SENDA) | 3 (V EE. UU. / P resto; SENDA) |
+| Nombres protegidos | 3 | 4 | 3 (I) — sigla gubernamental | 3 (I) — igual |
+| **Total (sobre 85)** | | **63,0 (74 %)** | **57,4 (68 %)** | **60,4 (71 %)** |
+
+Pendientes: INAPI ("SENDA", "SENDATSU", "SENDACHI"), SAPI, TMview, redes sociales, opinión de un
+hablante japonés y consulta a un abogado de marcas sobre equivalentes extranjeros.
