@@ -42,6 +42,12 @@ filtros.
 - **Varias capas de significado** (2026-12-06): el nombre debe cargar varios sentidos a la vez,
   como *Ranger* (rango, terreno, guardián, élite con historia ganada) u *Outdax* (afuera + audaz +
   outdoor). Una palabra con un solo sentido es una "palabra vacía" y se descarta, aunque suene bien.
+  **Actualizado 2026-12-12:** las varias capas pasan de obligatorias a **deseables** (ver ficha,
+  regla 2).
+- **Palabras armadas** (decidido 2026-12-12): se aceptan palabras construidas siempre que tengan
+  una **raíz reconocible que cuente algo**, como *Outdax* (out + audaz), *Outworld* u *Outland*.
+  Se siguen descartando las armadas sin raíz reconocible ni historia (*Valdax*, *Outrunner*,
+  *Wayleader*).
 - **Escritura simple** (2026-12-06): sílabas consonante + vocal. Sin *h* intercalada ni consonantes
   dobles, salvo que su pronunciación sea natural (como *Sarah* o *Anna* en inglés). Sin grupos
   ajenos al español o al inglés ("tsu", "sh", "ng", etc.).
@@ -50,7 +56,10 @@ filtros.
 
 1. **Evoca**: el nombre trae una imagen o una historia que la gente ya conoce o siente. Una palabra
    correcta pero que "no evoca nada" se descarta (*Valedor*).
-2. **Varias capas** de significado a la vez (*Ranger*, *Outdax*). Nunca una sola vía.
+2. **Varias capas** de significado a la vez (*Ranger*, *Outdax*): **deseable, no obligatorio**
+   (cambio del 2026-12-12). Suma a favor, pero su ausencia ya no descarta un nombre.
+2b. **Palabras armadas aceptadas** (2026-12-12) si tienen raíz reconocible que cuente algo
+   (*Outdax* = out + audaz). Sin raíz reconocible se descartan (*Valdax*).
 3. **Valores**: liderazgo, audacia, hermandad (también honor y aventura). Tiende a nombrar **a quien
    guía o va adelante con distinción ganada** (*Adalid*, *Tribuno*, *Sendatsu*, *Pathfinder*),
    con la comunidad dentro del liderazgo.
