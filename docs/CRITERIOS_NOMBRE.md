@@ -250,6 +250,11 @@ Español (variantes de Chile, Venezuela y España), inglés, francés y portugu�
 | Outrek | Descartado por el fundador |
 | Outdax | Descartado por el fundador (2026-12-06): marca "OUTDAX" viva en EE. UU. (Outdax Corp., clase 19) y `outdax.com` en su poder; riesgo "AUDAX" clase 41 en Chile. Su evaluación queda en la sección 11 como referencia |
 | Todo lo que contenga *bold* (Outbold, Boldward, Rumbold, etc.) | Descartado por el fundador (2026-12-06) |
+| Outdare | Ya revisado y repetido por error (2026-12-12). "Be Outdare" es una app outdoor de alquiler de equipo con software para tiendas (mismo rubro, UE); marca viva OUTDARE GRAVITY en EE. UU. (clase 35); `getoutdare.com` tomado |
+| Compuestos *Out-* ya revisados: Outclan, Outlead, Outpoint, Outridge, Outfolk, Outpeak, Outrange, Outkin, Outrider, Outrove, Outfell, Outrunner | Outfolk: marca viva en EE. UU., clase 41, "expediciones outdoor guiadas". Outpeak y Outrange: marcas vivas. Outkin: marca viva (clase 13). Outrider: `get`, `app` y `hq` tomados. Los demás, por raíz débil o por no evocar los valores |
+| Outerary | Descartado por el fundador (2026-12-12): 4 sílabas, descriptivo; choca con OUTINERARY, marca viva en EE. UU., clase 41 |
+| Rondas del método "menos/más disgusta" (2026-12): Adalid, Tribuno, Valedor, Dioscuro, Telmo, Camarada, Rumbeador, Decurion, Valdax, Anakes, Borondón, Galaor, Brendan, Esplandián, Cordata, Firstfoot, Gonfalon, Senjin, Kashira, Agrani, Jasiri, Forerider, Toryo, Sakite, Nayaka, Signifer, Forekin, Goriki, Matagi | Ninguno hizo clic. Sirven para leer el patrón (ver prompt de búsqueda), no se vuelven a proponer |
+| Ronda 9 (otra IA): Shugo, Renshi, Auctor, Decanus, Custos, Praetor, Hoplite, Shihan | Descartada completa por el fundador (2026-12-12) |
 
 ## 11. Evaluación de candidatos oficiales (preliminar, 2026-12-06)
 
