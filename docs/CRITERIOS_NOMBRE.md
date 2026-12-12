@@ -49,8 +49,11 @@ filtros.
   Se siguen descartando las armadas sin raíz reconocible ni historia (*Valdax*, *Outrunner*,
   *Wayleader*).
 - **Escritura simple** (2026-12-06): sílabas consonante + vocal. Sin *h* intercalada ni consonantes
-  dobles, salvo que su pronunciación sea natural (como *Sarah* o *Anna* en inglés). Sin grupos
-  ajenos al español o al inglés ("tsu", "sh", "ng", etc.).
+  dobles, salvo que su pronunciación sea natural (como *Sarah* o *Anna* en inglés). Grupos de
+  sonidos (actualizado 2026-12-12):
+  - **"tsu"**: permitido (*Sendatsu*).
+  - **"sh"**: permitido al inicio o en medio (*Shugo*, *Kashira*), **nunca al final**.
+  - **"ng"**: prohibido.
 
 ### Ficha de búsqueda (se aplica completa en cada ronda, 2026-12-06)
 
@@ -67,7 +70,8 @@ filtros.
    *Rumbeador*).
 5. **Inglés como base**, pero no una palabra común; también se aceptan otros idiomas.
 6. **Escritura simple**: 2 a 3 sílabas, consonante + vocal, sin *h* intercalada ni dobles salvo
-   pronunciación natural; mejor si termina en consonante firme.
+   pronunciación natural; mejor si termina en consonante firme. "tsu" permitido; "sh" al inicio o
+   en medio, nunca al final; "ng" prohibido (2026-12-12).
 7. **Sin malas lecturas** en Chile, EE. UU., Venezuela y España (obscenidades, drogas, fiesta,
    política). P. ej. *Decurion*: suena obsceno.
 8. **El outdoor es el medio, no el fin.**
