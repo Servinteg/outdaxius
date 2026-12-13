@@ -53,7 +53,8 @@ filtros.
   sonidos (actualizado 2026-12-12):
   - **"tsu"**: permitido (*Sendatsu*).
   - **"sh"**: permitido al inicio o en medio (*Shugo*, *Kashira*), **nunca al final**.
-  - **"ng"**: prohibido.
+  - **"ng"**: prohibido en palabras de lenguas africanas (p. ej. *Ndugu*). El sufijo inglés **"-ing"** sí
+    está permitido (aclarado 2026-12-13).
 
 ### Ficha de búsqueda (se aplica completa en cada ronda, 2026-12-06)
 
@@ -71,7 +72,8 @@ filtros.
 5. **Inglés como base**, pero no una palabra común; también se aceptan otros idiomas.
 6. **Escritura simple**: 2 a 3 sílabas, consonante + vocal, sin *h* intercalada ni dobles salvo
    pronunciación natural; mejor si termina en consonante firme. "tsu" permitido; "sh" al inicio o
-   en medio, nunca al final; "ng" prohibido (2026-12-12).
+   en medio, nunca al final; "ng" prohibido solo en lenguas africanas, "-ing" inglés permitido
+   (2026-12-12, aclarado 2026-12-13).
 7. **Sin malas lecturas** en Chile, EE. UU., Venezuela y España (obscenidades, drogas, fiesta,
    política). P. ej. *Decurion*: suena obsceno.
 8. **El outdoor es el medio, no el fin.**
