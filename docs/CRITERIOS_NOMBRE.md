@@ -400,3 +400,76 @@ primera mitad se lee *senda* (camino).
 
 Pendientes: INAPI ("SENDA", "SENDATSU", "SENDACHI"), SAPI, TMview, redes sociales, opinión de un
 hablante japonés y consulta a un abogado de marcas sobre equivalentes extranjeros.
+
+## 13. Evaluación exploratoria: Duxering / Duxeering (2026-12-13)
+
+**No es candidato oficial.** Lo propuso el fundador y queda registrado solo como evaluación
+exploratoria, por decisión suya. Duxeering es una variante sugerida por Claude y se evaluó junto
+con Duxering.
+
+Origen: latín *dux*, "líder" o "el que guía" (de *ducere*, "conducir"), + sufijo inglés *-ing*.
+En la variante Duxeering el sufijo es *-eering*, como en *mountaineering* y *pioneering*.
+Es la misma raíz que inspiró Outdax. *Dux* se había descartado antes (en Outdux) por sonar como
+*ducks* en inglés y por recordar a *duce*.
+
+### Hechos verificados
+
+| Dato | Duxering | Duxeering |
+|---|---|---|
+| Dominios | `.cl`, `get`, `app`, `hq` y **`.com` exacto** libres (V) | Igual (V) |
+| Marcas USPTO del nombre completo | Ninguna (DUXERING, DUXER, DUXERS) (V) | Ninguna (V) |
+| Marcas USPTO de "DUX" | 13 vivas; relevantes: WBPRO, LLC (clases 9 y 42, software de inspección remota), Loop Payments (35), DUX Machinery (7, 9, 12, 40) (V) | Igual |
+| Web | Sin resultados; el buscador lo "corrige" a *doxxing* (V) | Igual (V) |
+| Pronunciación de *dux* | /dʌks/, homófono de *ducks* según los diccionarios (V) | Igual |
+
+### Análisis de "dux" (evidencia reunida 2026-12-13)
+
+- **"Ducks":** la lectura es segura. Prueba: la marca DUX WATERFOWL CO. (DUX BUX, LLC) vende
+  artículos para cazar patos (V). No es ofensivo; es un juego de palabras leve.
+- **Uso comercial:** 13 marcas DUX vivas en EE. UU. y Dux Gaming S.L. en España (V). La lectura
+  "patos" no ha impedido usarla.
+- **Commonwealth:** en el Reino Unido, Australia y Nueva Zelanda, *dux* es el título de honor del
+  mejor alumno de la promoción (V).
+- **"Dick":** sin evidencia de confusión; la vocal es distinta (/dʌks/ frente a /dɪk/) (V).
+- **"Duce" (Mussolini):** sin evidencia de asociación en marcas (V); riesgo bajo (I).
+- **Costo principal:** en EE. UU. se perderá el significado "líder"; hay que contarlo (I).
+
+### Filtros eliminatorios
+
+| Filtro | Duxering | Duxeering |
+|---|---|---|
+| E1 Conflicto de marca | Pasa provisional (V EE. UU.; P INAPI, SAPI, EUIPO). Riesgo: elemento DUX vivo en clases 9 y 42 | Igual |
+| E2 Significado negativo | Pasa (V) | Pasa (V) |
+| E3 Confusión de rubro | Pasa | Pasa |
+| E4 Restricción personal | Pasa | Pasa |
+| E5 Sensibilidad cultural | Pasa | Pasa |
+| E6 Dominio | Pasa (V) | Pasa (V) |
+
+### Criterios ponderados
+
+| Criterio | Peso | Bonpland Outdoor (sección 11) | Duxering | Duxeering |
+|---|---|---|---|---|
+| Pronunciación | 8 | 4 | 3 (I) — acento ambiguo | 4 (I) — como *mountaineering* |
+| Escritura al oído | 7 | 3 | 2 (I) — "Duckering", "Ducksering" | 2 (I) — "Duxiering", "Duxearing" |
+| Brevedad y memoria | 5 | 3 | 4 (I) — 3 sílabas | 4 (I) — 3 sílabas |
+| Asociaciones no deseadas | 5 | 4 | 2 (V/I) — *ducks*, cercanía con *doxxing* | 3 (V/I) — *ducks* |
+| Verbalizable | 8 | 2 | 4 (I) — *let's go duxering*, *a duxer* | 4 (I) — *let's go duxeering*, *a duxeer* |
+| Encaje con el público | 8 | 4 | 3 (I) | 4 (I) — eco de *mountaineering* |
+| Distintivo | 6 | 4 | 5 (V) | 5 (V) |
+| Relato de marca | 4 | 5 | 3 (V/I) | 4 (V/I) |
+| Expansión futura | 3 | 5 | 4 (I) | 4 (I) |
+| Unicidad en buscadores | 6 | 4 | 4 (V) — corrección a *doxxing* | 4 (V) |
+| Calidad del dominio | 3 | 4 | 5 (V) — `.com` exacto libre | 5 (V) |
+| Redes y tiendas de apps | 4 | 3 | 3 (P) | 3 (P) |
+| Registrabilidad | 8 | 4 | 5 (I) — palabra inventada | 5 (I) |
+| Disponibilidad por territorio | 7 | 4 | 3 (V EE. UU. / P resto) — elemento DUX | 3 (igual) |
+| Nombres protegidos | 3 | 4 | 4 (I) | 4 (I) |
+| **Total (sobre 85)** | | **63,0 (74 %)** | **60,4 (71 %)** | **65,4 (77 %)** |
+
+Lectura: Duxeering supera a Duxering en todo lo que cambia entre ambos. Su ventaja sobre Bonpland
+Outdoor (2,4 puntos) se apoya sobre todo en inferencias; lo verificado es lo digital y lo legal en
+EE. UU. Debilidades reales: escritura al oído y el elemento DUX registrado en software.
+
+Pendientes: INAPI ("DUX", "DUXERING", "DUXEERING" en clases 9, 39, 41, 42), SAPI, TMview, usuario
+en redes sociales, prueba con angloparlantes (¿oyen *ducks* o *doxxing*?, ¿cómo lo escriben?) y
+consulta a un abogado de marcas sobre el elemento DUX.
