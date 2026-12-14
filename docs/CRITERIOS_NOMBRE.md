@@ -11,9 +11,8 @@ que se está reemplazando). Define **cómo** se decide; no registra aún la deci
 - Candidato oficial en evaluación: **Bonpland Outdoor** (preferido). No es definitivo.
 - Orden de candidatos oficiales (decisión del fundador, independiente del puntaje):
   1. **Bonpland Outdoor** (preferido, sección 11).
-  2. **Outdaxer** (sección 14), incorporado el 2026-12-14.
-  - **Outdaz** (sección 16), incorporado el 2026-12-14. Posición en el orden pendiente de
-    decisión del fundador; hoy tiene el mayor puntaje v2 (66,2).
+  2. **Outdaz** (sección 16), incorporado el 2026-12-14. Mayor puntaje v2 (66,2).
+  3. **Outdaxer** (sección 14), incorporado el 2026-12-14.
 - No se incorpora ningún otro candidato salvo indicación explícita del fundador.
 - Este documento no implica ningún cambio en el código, la infraestructura ni los dominios.
 
