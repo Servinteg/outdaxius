@@ -41,13 +41,14 @@ filtros.
   cultura, filosofía, sentimientos o pasiones; no solo montaña u outdoor.
 - **Varias capas de significado** (2026-12-06): el nombre debe cargar varios sentidos a la vez,
   como *Ranger* (rango, terreno, guardián, élite con historia ganada) u *Outdax* (afuera + audaz +
-  outdoor). Una palabra con un solo sentido es una "palabra vacía" y se descarta, aunque suene bien.
+  outdoor). Una palabra con un solo sentido es una "palabra vacía".
   **Actualizado 2026-12-12:** las varias capas pasan de obligatorias a **deseables** (ver ficha,
-  regla 2).
-- **Palabras armadas** (decidido 2026-12-12): se aceptan palabras construidas siempre que tengan
-  una **raíz reconocible que cuente algo**, como *Outdax* (out + audaz), *Outworld* u *Outland*.
-  Se siguen descartando las armadas sin raíz reconocible ni historia (*Valdax*, *Outrunner*,
-  *Wayleader*).
+  regla 2). **Actualizado 2026-12-14:** evitar palabras vacías es una **sugerencia**, no un motivo
+  de descarte.
+- **Palabras armadas e inventadas** (decidido 2026-12-12, actualizado 2026-12-14): se aceptan.
+  Se **sugiere** que tengan una raíz reconocible que cuente algo, como *Outdax* (out + audaz),
+  *Outworld* u *Outland*, pero no es obligatorio: un nombre inventado o sin raíz reconocible ya no
+  se descarta por eso; se evalúa con la matriz como cualquier otro.
 - **Escritura simple** (2026-12-06): sílabas consonante + vocal. Sin *h* intercalada ni consonantes
   dobles, salvo que su pronunciación sea natural (como *Sarah* o *Anna* en inglés). Grupos de
   sonidos (actualizado 2026-12-12):
@@ -58,12 +59,14 @@ filtros.
 
 ### Ficha de búsqueda (se aplica completa en cada ronda, 2026-12-06)
 
-1. **Evoca**: el nombre trae una imagen o una historia que la gente ya conoce o siente. Una palabra
-   correcta pero que "no evoca nada" se descarta (*Valedor*).
+1. **Evoca** (sugerencia, no obligatorio desde 2026-12-14): conviene que el nombre traiga una
+   imagen o una historia que la gente ya conoce o siente (*Valedor* "no evoca nada"). No evocar
+   resta en la matriz, pero no descarta.
 2. **Varias capas** de significado a la vez (*Ranger*, *Outdax*): **deseable, no obligatorio**
    (cambio del 2026-12-12). Suma a favor, pero su ausencia ya no descarta un nombre.
-2b. **Palabras armadas aceptadas** (2026-12-12) si tienen raíz reconocible que cuente algo
-   (*Outdax* = out + audaz). Sin raíz reconocible se descartan (*Valdax*).
+2b. **Palabras armadas o inventadas aceptadas** (2026-12-12, actualizado 2026-12-14). Se
+   **sugiere** raíz reconocible que cuente algo (*Outdax* = out + audaz), pero no es obligatorio:
+   ya no se descartan nombres por ser inventados o "vacíos".
 3. **Valores**: liderazgo, audacia, hermandad (también honor y aventura). Tiende a nombrar **a quien
    guía o va adelante con distinción ganada** (*Adalid*, *Tribuno*, *Sendatsu*, *Pathfinder*),
    con la comunidad dentro del liderazgo.
@@ -82,6 +85,14 @@ filtros.
     juego de palabras), no una sola.
 11. **Formato de cada ronda**: 1) lista, 2) descartados, 3) explicación de cada uno.
 12. **Método del fundador**: indica la que menos le disgusta y la que más, para encontrar el patrón.
+13. **Método por insumos** (vigente desde 2026-12-14): el fundador entrega palabras, raíces o
+    sufijos (p. ej. *iter*, *dux*, *out*, *-er*). Claude:
+    1. Genera las combinaciones posibles con esos insumos.
+    2. Aplica los filtros eliminatorios (sección 4) y la ficha (2 a 3 sílabas, sin malas lecturas).
+    3. Puntúa con la matriz (sección 5), incluido el mercado chileno salvo indicación contraria.
+    4. **Muestra solo los nombres que igualan o superan al mejor candidato oficial** (hoy Bonpland
+       Outdoor, 63,0 sobre 85).
+    5. Registra los demás en la sección 10 sin mostrarlos al fundador.
 
 ## 2. Mercados y orden de prioridad
 
@@ -257,6 +268,11 @@ Español (variantes de Chile, Venezuela y España), inglés, francés y portugu�
 | Outerary | Descartado por el fundador (2026-12-12): 4 sílabas, descriptivo; choca con OUTINERARY, marca viva en EE. UU., clase 41 |
 | Rondas del método "menos/más disgusta" (2026-12): Adalid, Tribuno, Valedor, Dioscuro, Telmo, Camarada, Rumbeador, Decurion, Valdax, Anakes, Borondón, Galaor, Brendan, Esplandián, Cordata, Firstfoot, Gonfalon, Senjin, Kashira, Agrani, Jasiri, Forerider, Toryo, Sakite, Nayaka, Signifer, Forekin, Goriki, Matagi | Ninguno hizo clic. Sirven para leer el patrón (ver prompt de búsqueda), no se vuelven a proponer |
 | Ronda 9 (otra IA): Shugo, Renshi, Auctor, Decanus, Custos, Praetor, Hoplite, Shihan | Descartada completa por el fundador (2026-12-12) |
+| Rondas 2026-12-13: Kinvant, Pathkin, Senkin, Alfiere, Vodnik, Shidosha, Gabay, Pemandu | Sin respuesta del fundador; no se volvieron a proponer |
+| Audaxeer | Descartado por el fundador (2026-12-14). Evaluado en 63,4 (empate técnico con Bonpland Outdoor) |
+| Combinaciones con *Audax* (2026-12-14, sin mercado chileno): Audaxia, Audaxer, Audaxio, Audaxa, Audaxly, Audaxo, Audaxis, Audaxon, Audaxen, Audaxity, Audaxkin, Kinaudax, Audaxway, Audaxpath, Pathaudax, Trailaudax, Audaxtrail, Terraudax, Montaudax, Altaudax, Vertaudax, Audaxtrek, Trekaudax, Audaxcrew, Audaxtribe, Audaxclan, Audaxguide, Audaxland, Audaxworld, Outaudax, Bonaudax, Audaxlead, Goaudax, Audaxum, Audaxus, Audaxian, Audaxeering, Audaxpeak, Audaxroute, Audaxcamp, Audaxventure, Audaxbound, Audaxsur, Audaxnorte, Audaxsierra | Bajo el umbral de Bonpland Outdoor (63,0), 4+ sílabas, o marca viva (AUDAXO, Boehringer, clase 42). *Audax* es muy usado: Audax Group (finanzas, EE. UU.), Audax Renovables (España), ciclismo de larga distancia (Audax UK, Audax Club Parisien), Audax Labs (software, EE. UU.) |
+| Combinaciones *iter* / *dux* / *out* / *-er* bajo el umbral (2026-12-14): Duxiter, Duxer, Iterer, Iterout, Duxout | Puntaje menor a 63,0. Duxiter además se lee *duck-sitter* en inglés y tiene el `.cl` tomado |
+| Combinaciones *iter* / *dux* / *out* / *-er* de 4+ sílabas (2026-12-14): Iterduxer, Outiterer, Duxiterer, Iterouter | Regla 6 de la ficha (2 a 3 sílabas) |
 
 ## 11. Evaluación de candidatos oficiales (preliminar, 2026-12-06)
 
