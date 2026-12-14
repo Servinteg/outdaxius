@@ -5,10 +5,10 @@ que se está reemplazando). Define **cómo** se decide; no registra aún la deci
 
 - Estado: criterios aprobados. Decisión de nombre **pendiente**.
 - Candidato oficial en evaluación: **Bonpland Outdoor** (preferido). No es definitivo.
-- Candidatos oficiales secundarios: **Sendatsu** y **Sendachi** (sección 12). Por decisión del
-  fundador quedan **por debajo de Bonpland Outdoor**, independientemente de su puntaje.
-- Candidato oficial: **Outdaxer** (sección 14), incorporado por el fundador el 2026-12-14.
-  Bonpland Outdoor sigue siendo el preferido.
+- Orden de candidatos oficiales (decisión del fundador, independiente del puntaje):
+  1. **Bonpland Outdoor** (preferido, sección 11).
+  2. **Outdaxer** (sección 14), incorporado el 2026-12-14.
+  3. **Sendatsu** y **Sendachi** (sección 12), secundarios.
 - No se incorpora ningún otro candidato salvo indicación explícita del fundador.
 - Este documento no implica ningún cambio en el código, la infraestructura ni los dominios.
 
@@ -507,12 +507,19 @@ Lectura: "el que sale audaz". Pronunciación: "aut-dák-ser", 3 sílabas.
 - USPTO: sin marcas "OUTDAXER". **"OUTDAX" registro 5118780, VIVO**, Outdax Corp. (Nueva York),
   clase 19 (refugios no metálicos). Outdaxer contiene esa marca completa.
 - Búsqueda web: sin resultados para "outdaxer".
+- **INAPI (consulta del fundador, 2026-12-14):** "OUTDAXER" y "OUTDAX" sin registros. "AUDAX"
+  arroja 15 coincidencias; las vigentes relevantes son todas de **Audax Italiano La Florida SADP**
+  (club de fútbol): "AUDAX" registros 1413956 (clases 35 y 41) y 835171 (clases 35, 36 y 41),
+  "AUDAX ITALIANO" 835167 y "AUDAX ITALIANO LA FLORIDA SADP" 835172 (35, 36, 41), "FORZA AUDAX"
+  1397160 (35). BMW tiene "AUDAX" en trámite en clase 12 (vehículos, ajeno). Ninguna "AUDAX"
+  vigente en clases 9, 39 ni 42. El resto está caducado, vencido, abandonado o denegado.
 
 ### Riesgos
 
 - **Hereda los conflictos por los que se descartó Outdax** (sección 10): la marca OUTDAX viva en
   EE. UU. (clase distinta, pero mismo elemento dominante) y la cercanía fonética con "AUDAX"
-  clase 41 en Chile (I, sin verificar en INAPI).
+  en Chile. Ese "AUDAX" (V) es de un club de fútbol conocido, vigente en clases 35, 36 y 41, sin
+  presencia en 9, 39 ni 42. Riesgo concentrado en clase 41 (I).
 - Asociaciones con DAX (índice bursátil alemán, lenguaje de fórmulas de Microsoft).
 - Su puntaje supera al umbral por lo digital (dominio y unicidad), no por menor riesgo legal.
 
@@ -544,13 +551,16 @@ Lectura: "el que sale audaz". Pronunciación: "aut-dák-ser", 3 sílabas.
 | Calidad del dominio | 3 | 4 | 5 (V) — `.com` exacto libre |
 | Redes y tiendas de apps | 4 | 3 | 3 (P) |
 | Registrabilidad | 8 | 4 | 5 (I) — palabra inventada |
-| Disponibilidad por territorio | 7 | 4 | 2 (V EE. UU. / P resto) — OUTDAX vivo; AUDAX en Chile |
+| Disponibilidad por territorio | 7 | 4 | 2 (V Chile y EE. UU. / P resto) — OUTDAX vivo en EE. UU.; AUDAX 35/41 en Chile |
 | Nombres protegidos | 3 | 4 | 5 (I) |
 | **Total (sobre 85)** | | **63,0 (74 %)** | **63,8 (75 %)** |
 
 Lectura: empate técnico con Bonpland Outdoor (0,8 puntos). La debilidad real es legal y es la misma
 de Outdax.
 
-Pendientes: INAPI ("OUTDAXER", "OUTDAX", "AUDAX" en clases 9, 39, 41, 42), SAPI, TMview, usuario
-en redes sociales, y consulta a un abogado de marcas sobre la coexistencia con OUTDAX (clase 19,
-EE. UU.).
+Estrategia sugerida (I): registrar primero en clases 42, 9 y 39, donde no hay "AUDAX" vigente;
+consultar a un abogado antes de pedir clase 41. Si el abogado confirma que la coexistencia es
+viable, "Disponibilidad por territorio" podría subir a 3 (total 65,2).
+
+Pendientes: SAPI, TMview, usuario en redes sociales, y consulta a un abogado de marcas sobre la
+coexistencia con OUTDAX (clase 19, EE. UU.) y con AUDAX (clase 41, Chile).
