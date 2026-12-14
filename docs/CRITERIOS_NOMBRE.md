@@ -4,11 +4,16 @@ Documento de trabajo para evaluar candidatos a nombre de la plataforma (hoy "Out
 que se está reemplazando). Define **cómo** se decide; no registra aún la decisión final.
 
 - Estado: criterios aprobados. Decisión de nombre **pendiente**.
+- **Enfoque vigente (2026-12-14): dominio primero.** Objetivo inmediato: un nombre con `.com`
+  exacto libre para comprarlo, publicar la plataforma y lanzar un MVP con un par de empresas o
+  guías individuales. Prioridades: 1) dominio, 2) dominio + marca, 3) razón social (sección 3).
+  La matriz vigente es la **v2** (sección 5); el recálculo de candidatos está en la sección 15.
 - Candidato oficial en evaluación: **Bonpland Outdoor** (preferido). No es definitivo.
 - Orden de candidatos oficiales (decisión del fundador, independiente del puntaje):
   1. **Bonpland Outdoor** (preferido, sección 11).
   2. **Outdaxer** (sección 14), incorporado el 2026-12-14.
-  3. **Sendatsu** y **Sendachi** (sección 12), secundarios.
+  3. **Sendatsu** y **Sendachi** (sección 12), secundarios. **No pasan el filtro E6 v2**
+     (`.com` exacto tomado); siguen listados hasta que el fundador decida.
 - No se incorpora ningún otro candidato salvo indicación explícita del fundador.
 - Este documento no implica ningún cambio en el código, la infraestructura ni los dominios.
 
@@ -82,7 +87,8 @@ filtros.
 7. **Sin malas lecturas** en Chile, EE. UU., Venezuela y España (obscenidades, drogas, fiesta,
    política). P. ej. *Decurion*: suena obsceno.
 8. **El outdoor es el medio, no el fin.**
-9. **Dominio**: `.cl` + `get…`/`…app`/`…hq` `.com`.
+9. **Dominio** (actualizado 2026-12-14): **`.com` exacto libre para registro normal**, sin
+   compra en mercado secundario. El `.cl` exacto suma, pero no es obligatorio.
 10. **Cada ronda mezcla varias vetas** (rol, mito o historia, palabra construida, otro idioma,
     juego de palabras), no una sola.
 11. **Formato de cada ronda**: 1) lista, 2) descartados, 3) explicación de cada uno.
@@ -91,10 +97,11 @@ filtros.
     sufijos (p. ej. *iter*, *dux*, *out*, *-er*). Claude:
     1. Genera las combinaciones posibles con esos insumos.
     2. Aplica los filtros eliminatorios (sección 4) y la ficha (2 a 3 sílabas, sin malas lecturas).
-    3. Puntúa con la matriz (sección 5), incluido el mercado chileno salvo indicación contraria.
-    4. **Muestra solo los nombres que igualan o superan al mejor candidato oficial** (hoy Bonpland
-       Outdoor, 63,0 sobre 85).
-    5. Registra los demás en la sección 10 sin mostrarlos al fundador.
+    3. Revisa **primero el `.com` exacto**; si está tomado, el nombre se descarta sin seguir.
+    4. Puntúa con la matriz v2 (sección 5), incluido el mercado chileno salvo indicación contraria.
+    5. **Muestra solo los nombres que igualan o superan al umbral** (desde 2026-12-14, provisional:
+       Bonpland Outdoor con matriz v2, 60,6 sobre 85).
+    6. Registra los demás en la sección 10 sin mostrarlos al fundador.
 
 ## 2. Mercados y orden de prioridad
 
@@ -108,6 +115,23 @@ filtros.
 Un conflicto en un mercado de mayor prioridad pesa más que uno de menor prioridad.
 
 ## 3. Método de evaluación
+
+### Prioridades (decidido 2026-12-14)
+
+| Orden | Qué | Rol en la evaluación |
+|---|---|---|
+| 1 | **Dominio** | Eliminatorio: `.com` exacto libre para registro normal (E6). Es lo que permite comprar, publicar y lanzar el MVP |
+| 2 | **Dominio + marca** | Se puntúa. No hace falta registrar la marca para el MVP, pero el nombre no debe chocar con una marca viva que obligue a cambiarlo después (E1 de uso) |
+| 3 | **Razón social** | No se puntúa. Depende del país donde se constituya la empresa y tiene más holgura (sección 8) |
+
+Razón del fundador: la plataforma puede operar sin marca registrada hasta posicionarse y poder
+asumir el costo económico y legal de registrarla en cada mercado.
+
+Advertencia (I): operar sin marca registrada es legal, pero no protege. Si otro registra el nombre
+antes, puede reclamarlo. Conviene registrar al menos en Chile y en la clase 42 apenas el MVP
+muestre tracción.
+
+### Cálculo
 
 1. **Filtros eliminatorios (sección 4)**: pasa / no pasa. Un candidato que falla uno se descarta,
    sin importar su puntaje.
@@ -125,40 +149,51 @@ Guía orientativa de lectura del total (ajustable): ≥ 75 fuerte · 60–74 ace
 
 | # | Filtro | Se descarta si… | Lección de origen |
 |---|---|---|---|
-| E1 | Conflicto de marca | Existe marca registrada igual o confundible en las clases relevantes (sección 6) en alguno de los mercados de la sección 2 | *Rumbo* (agencia de viajes homónima) |
+| E1 | Conflicto de uso (actualizado 2026-12-14) | Existe marca **viva** igual o muy confundible en las clases de la sección 6 **en Chile o EE. UU.** (mercados del MVP), de modo que usar el nombre arriesgue un reclamo y un cambio forzado. Los conflictos en Venezuela, España o en otras clases restan en la matriz, pero no descartan | *Rumbo* (agencia de viajes homónima) |
 | E2 | Significado negativo | Es vulgar, ofensivo o tiene mala connotación en los idiomas evaluados (sección 7) | *Apuna* (mal de altura en Chile), *Bonplan* ("chollo" en francés) |
 | E3 | Confusión de rubro | Se confunde con un competidor directo u otra categoría muy marcada | *BonApp* (comida) |
 | E4 | Restricción personal o ética | Hay un compromiso personal o relación que lo impide | *Ranger* |
 | E5 | Sensibilidad cultural alta | Usa términos sagrados o de alta carga cultural | *Apu*, *Tepuy* |
-| E6 | Dominio imposible | No está disponible el `.cl` exacto **ni** un `.com` con prefijo o sufijo aceptable (`get…`, `…app`, `…hq`) | — |
+| E6 | Dominio (actualizado 2026-12-14) | El **`.com` exacto** no está libre para registro normal (RDAP de Verisign distinto de 404). No se compra en mercado secundario | Política anterior (`.cl` + `get…`) no permitía lanzar con un dominio propio limpio |
 
-### Política de dominio (decidida)
+### Política de dominio (actualizada 2026-12-14)
 
-No se exige el `.com` exacto: prácticamente todo nombre corto y pronunciable ya está registrado.
-Se acepta **`.cl` exacto + `.com` con prefijo o sufijo** (p. ej. `getnombre.com`, `nombreapp.com`),
-como hicieron en su inicio Uber (`ubercab.com`), Dropbox (`getdropbox.com`) o Facebook
-(`thefacebook.com`). La marca es definitiva; el `.com` exacto se compra más adelante si el negocio
-lo justifica.
+- **Obligatorio:** `.com` exacto libre, al precio normal de registro (unos USD 10 a 15 al año).
+- **No se acepta** comprar un dominio ya registrado en mercado secundario.
+- **Suma:** `.cl` exacto libre; nombre corto; que se escriba bien al oírlo.
+- Consecuencia esperada (I): los nombres corrientes quedan fuera casi siempre; los inventados o
+  compuestos son los que suelen pasar.
+
+Política anterior (2026-12-06, reemplazada): `.cl` exacto + `.com` con prefijo o sufijo
+(`get…`, `…app`, `…hq`).
 
 ## 5. Criterios ponderados
 
-### Lingüísticos — 25
+**Matriz v2 (vigente desde 2026-12-14).** Pesos ajustados al enfoque dominio primero: sube
+"Calidad del dominio" (3 → 10), "Escritura al oído" (7 → 8, porque el dominio se escribe de
+oídas), "Brevedad" (5 → 6) y "Redes" (4 → 5); bajan los legales, porque la marca se registra
+después (Registrabilidad 8 → 4, Disponibilidad 7 → 6, Nombres protegidos 3 → 2), y algunos de
+significado (Verbalizable 8 → 7, Distintivo 6 → 5, Relato 4 → 3) y Pronunciación (8 → 7).
+El total puntuable sigue siendo 85 (15 de validación humana aparte). Los puntajes anteriores a
+esta fecha (secciones 11 a 14) se calcularon con la matriz v1.
+
+### Lingüísticos — 26
 
 | Criterio | Peso | Qué mide | Lección de origen |
 |---|---|---|---|
-| Pronunciación | 8 | Se dice bien en inglés (idioma base). En español basta con que tenga una pronunciación local natural, como *outdoor* o *trekking* (ver sección 7) | *Outdaxius* |
-| Escritura al oído | 7 | Quien lo escucha lo escribe bien | *Azimut/azimuth*, *Bomplan* |
-| Brevedad y memoria | 5 | Se recuerda tras oírlo una vez | — |
+| Pronunciación | 7 | Se dice bien en inglés (idioma base). En español basta con que tenga una pronunciación local natural, como *outdoor* o *trekking* (ver sección 7) | *Outdaxius* |
+| Escritura al oído | 8 | Quien lo escucha lo escribe bien (y teclea bien el dominio) | *Azimut/azimuth*, *Bomplan* |
+| Brevedad y memoria | 6 | Se recuerda tras oírlo una vez | — |
 | Asociaciones no deseadas | 5 | No evoca algo incómodo o ajeno | *Humboldt* (cannabis en EE. UU.), *Hub* |
 
-### Significado y posicionamiento — 29
+### Significado y posicionamiento — 26
 
 | Criterio | Peso | Qué mide | Lección de origen |
 |---|---|---|---|
-| **Verbalizable** | 8 | Puede volverse verbo o sustantivo de la actividad (como *googlear*, *youtuber*, "pedir un Uber"). Ver prueba abajo | *Outdoer* |
+| **Verbalizable** | 7 | Puede volverse verbo o sustantivo de la actividad (como *googlear*, *youtuber*, "pedir un Uber"). Ver prueba abajo | *Outdoer* |
 | Encaje con el público | 8 | Habla a guías y operadores outdoor | — |
-| Distintivo, no genérico | 6 | No se pierde entre palabras comunes | *Hub* |
-| Relato de marca | 4 | Tiene una historia que contar | *Bonpland* |
+| Distintivo, no genérico | 5 | No se pierde entre palabras comunes | *Hub* |
+| Relato de marca | 3 | Tiene una historia que contar | *Bonpland* |
 | Expansión futura | 3 | No bloquea otros verticales | Evaluación multimarca |
 
 **Prueba de verbalización** — completar las cuatro frases; se puntúa según cuántas suenan naturales:
@@ -168,21 +203,21 @@ lo justifica.
 3. "Soy ___er" (español, persona)
 4. "I'm a ___er" (inglés, persona)
 
-### Digitales — 13
+### Digitales — 21
 
 | Criterio | Peso | Qué mide | Lección de origen |
 |---|---|---|---|
 | Unicidad en buscadores | 6 | Pocos resultados que compitan | *Humboldt*, *Bonpland* a secas |
-| Calidad del dominio | 3 | `.cl` exacto + `.com` con prefijo/sufijo corto según la política de dominio | — |
-| Redes y tiendas de apps | 4 | Usuario disponible; nombre no se corta bajo el ícono | *BonApp* |
+| Calidad del dominio | 10 | Con `.com` exacto libre (E6): 5 = también `.cl` exacto libre, ≤ 10 letras y sin dudas de escritura; 4 = falta una de esas tres; 3 = faltan dos o tiene 15 letras o más; 2 = `.com` tomado (no pasa E6, solo para comparar) | — |
+| Redes y tiendas de apps | 5 | Usuario disponible; nombre no se corta bajo el ícono | *BonApp* |
 
-### Legales — 18
+### Legales — 12
 
 | Criterio | Peso | Qué mide |
 |---|---|---|
-| Registrabilidad | 8 | Distintivo y no descriptivo (p. ej. "Outdoor" no es protegible; "Bonpland" sí) |
-| Disponibilidad por territorio | 7 | Libre en los mercados de la sección 2, en su orden de prioridad |
-| Nombres protegidos | 3 | Sin conflicto con nombres de personas, lugares o instituciones |
+| Registrabilidad | 4 | Distintivo y no descriptivo (p. ej. "Outdoor" no es protegible; "Bonpland" sí) |
+| Disponibilidad por territorio | 6 | Libre en los mercados de la sección 2, en su orden de prioridad |
+| Nombres protegidos | 2 | Sin conflicto con nombres de personas, lugares o instituciones |
 
 > Nota legal sobre la verbalización: si una marca se vuelve genérica puede perder su protección
 > (casos "escalator" y "aspirin" en EE. UU.). Es un riesgo de éxito, a gestionar más adelante.
@@ -232,28 +267,31 @@ Español (variantes de Chile, Venezuela y España), inglés, francés y portugu�
 - Nombres geográficos coincidentes (pueblos, cumbres): en general no impiden registrar una marca
   de software, pero se revisan con el abogado.
 - La razón social de la empresa en Chile se revisa por separado de la marca comercial.
+- **Razón social: tercera prioridad (2026-12-14).** No se puntúa en la matriz. Depende del país
+  donde se constituya la empresa (Chile, EE. UU. u otro), puede ser distinta del nombre comercial
+  y suele tener más holgura que la marca. Se revisa al momento de constituir la empresa.
 - Todo lo anterior es orientativo; la validación legal la hace INAPI o un abogado de marcas.
 
 ## 9. Plantilla de evaluación por candidato
 
 | Bloque | Criterio | Peso | Puntaje (1–5) | Evidencia | Nota |
 |---|---|---|---|---|---|
-| Eliminatorio | E1–E6 | — | pasa / no pasa | | |
-| Lingüístico | Pronunciación bilingüe | 8 | | | |
-| Lingüístico | Escritura al oído | 7 | | | |
-| Lingüístico | Brevedad y memoria | 5 | | | |
+| Eliminatorio | E6 (`.com` exacto libre) primero, luego E1–E5 | — | pasa / no pasa | | |
+| Lingüístico | Pronunciación bilingüe | 7 | | | |
+| Lingüístico | Escritura al oído | 8 | | | |
+| Lingüístico | Brevedad y memoria | 6 | | | |
 | Lingüístico | Asociaciones no deseadas | 5 | | | |
-| Significado | Verbalizable | 8 | | | |
+| Significado | Verbalizable | 7 | | | |
 | Significado | Encaje con el público | 8 | | | |
-| Significado | Distintivo, no genérico | 6 | | | |
-| Significado | Relato de marca | 4 | | | |
+| Significado | Distintivo, no genérico | 5 | | | |
+| Significado | Relato de marca | 3 | | | |
 | Significado | Expansión futura | 3 | | | |
 | Digital | Unicidad en buscadores | 6 | | | |
-| Digital | Calidad del dominio | 3 | | | |
-| Digital | Redes y tiendas de apps | 4 | | | |
-| Legal | Registrabilidad | 8 | | | |
-| Legal | Disponibilidad por territorio | 7 | | | |
-| Legal | Nombres protegidos | 3 | | | |
+| Digital | Calidad del dominio | 10 | | | |
+| Digital | Redes y tiendas de apps | 5 | | | |
+| Legal | Registrabilidad | 4 | | | |
+| Legal | Disponibilidad por territorio | 6 | | | |
+| Legal | Nombres protegidos | 2 | | | |
 | Validación | Prueba con personas | 8 | | | |
 | Validación | Convicción del fundador | 7 | | | |
 
@@ -607,3 +645,44 @@ abogado confirma que la coexistencia es viable, "Disponibilidad por territorio" 
 Pendientes: SAPI, TMview, usuario en redes sociales, revisión de la causa de denegación de la
 solicitud 1523972 en INAPI, y consulta a un abogado de marcas sobre la coexistencia con OUTDAX
 (clase 19, EE. UU.) y con AUDAX (clase 35, Chile).
+
+## 15. Recálculo de candidatos oficiales con la matriz v2 (2026-12-14)
+
+Dominios reverificados el 2026-12-14 (NIC Chile y RDAP de Verisign):
+
+| Nombre | `.com` exacto | `.cl` exacto | E6 v2 |
+|---|---|---|---|
+| Bonpland Outdoor | `bonplandoutdoor.com` libre (V) | libre (V) | Pasa |
+| Outdaxer | `outdaxer.com` libre (V) | libre (V) | Pasa |
+| Sendatsu | `sendatsu.com` tomado (V) | libre (V) | **No pasa** |
+| Sendachi | `sendachi.com` tomado (V) | libre (V) | **No pasa** |
+
+Nota: `bonpland.com` y `bonpland.cl` están tomados (V). La arquitectura "marca madre + vertical"
+(*Bonpland Events*) exigiría otro `.com` compuesto para cada vertical (I).
+
+Los puntajes por criterio se mantienen de las secciones 11, 12 y 14; solo cambian los pesos y
+"Calidad del dominio", que se repuntúa con la escala nueva.
+
+| Criterio | Peso v2 | Bonpland Outdoor | Outdaxer | Sendatsu | Sendachi |
+|---|---|---|---|---|---|
+| Pronunciación | 7 | 4 | 4 | 3 | 4 |
+| Escritura al oído | 8 | 3 | 4 | 2 | 3 |
+| Brevedad y memoria | 6 | 3 | 4 | 4 | 4 |
+| Asociaciones no deseadas | 5 | 4 | 3 | 2 | 2 |
+| Verbalizable | 7 | 2 | 4 | 3 | 3 |
+| Encaje con el público | 8 | 4 | 3 | 4 | 4 |
+| Distintivo | 5 | 4 | 4 | 5 | 5 |
+| Relato de marca | 3 | 5 | 3 | 4 | 4 |
+| Expansión futura | 3 | 5 | 4 | 4 | 4 |
+| Unicidad en buscadores | 6 | 4 | 4 | 5 | 5 |
+| Calidad del dominio | 10 | 3 (V) — 15 letras; "d" muda ("bonplanoutdoor") | 5 (V) — 8 letras, `.com` y `.cl` libres | 2 (V) — `.com` tomado | 2 (V) — `.com` tomado |
+| Redes y tiendas de apps | 5 | 3 | 3 | 3 | 3 |
+| Registrabilidad | 4 | 4 | 5 | 3 | 3 |
+| Disponibilidad por territorio | 6 | 4 | 2 | 3 | 3 |
+| Nombres protegidos | 2 | 4 | 5 | 3 | 3 |
+| **Total v2 (sobre 85)** | | **60,6 (71 %)** | **64,6 (76 %)** | **54,8 (64 %)** | **57,8 (68 %)** |
+| Total v1 (referencia) | | 63,0 | 63,8 | 57,4 | 60,4 |
+
+Lectura: con la matriz v2, Outdaxer queda primero por puntaje y Bonpland Outdoor baja por la
+longitud y la escritura de su dominio. El orden de preferencia sigue siendo el que fijó el
+fundador (sección inicial). Umbral provisional del método por insumos: 60,6 (Bonpland Outdoor v2).
