@@ -7,6 +7,8 @@ que se está reemplazando). Define **cómo** se decide; no registra aún la deci
 - Candidato oficial en evaluación: **Bonpland Outdoor** (preferido). No es definitivo.
 - Candidatos oficiales secundarios: **Sendatsu** y **Sendachi** (sección 12). Por decisión del
   fundador quedan **por debajo de Bonpland Outdoor**, independientemente de su puntaje.
+- Candidato oficial: **Outdaxer** (sección 14), incorporado por el fundador el 2026-12-14.
+  Bonpland Outdoor sigue siendo el preferido.
 - No se incorpora ningún otro candidato salvo indicación explícita del fundador.
 - Este documento no implica ningún cambio en el código, la infraestructura ni los dominios.
 
@@ -490,3 +492,65 @@ EE. UU. Debilidades reales: escritura al oído y el elemento DUX registrado en s
 Pendientes: INAPI ("DUX", "DUXERING", "DUXEERING" en clases 9, 39, 41, 42), SAPI, TMview, usuario
 en redes sociales, prueba con angloparlantes (¿oyen *ducks* o *doxxing*?, ¿cómo lo escriben?) y
 consulta a un abogado de marcas sobre el elemento DUX.
+
+## 14. Candidato oficial: Outdaxer (2026-12-14)
+
+Incorporado como candidato oficial por decisión explícita del fundador (2026-12-14). Bonpland
+Outdoor sigue siendo el preferido.
+
+Origen: *out* + *dax* (de *audaz*, raíz de Outdax) + sufijo inglés *-er* (persona que hace algo).
+Lectura: "el que sale audaz". Pronunciación: "aut-dák-ser", 3 sílabas.
+
+### Hechos verificados (2026-12-14)
+
+- Dominios: `outdaxer.cl`, `outdaxer.com`, `getoutdaxer.com` y `outdaxerapp.com` libres.
+- USPTO: sin marcas "OUTDAXER". **"OUTDAX" registro 5118780, VIVO**, Outdax Corp. (Nueva York),
+  clase 19 (refugios no metálicos). Outdaxer contiene esa marca completa.
+- Búsqueda web: sin resultados para "outdaxer".
+
+### Riesgos
+
+- **Hereda los conflictos por los que se descartó Outdax** (sección 10): la marca OUTDAX viva en
+  EE. UU. (clase distinta, pero mismo elemento dominante) y la cercanía fonética con "AUDAX"
+  clase 41 en Chile (I, sin verificar en INAPI).
+- Asociaciones con DAX (índice bursátil alemán, lenguaje de fórmulas de Microsoft).
+- Su puntaje supera al umbral por lo digital (dominio y unicidad), no por menor riesgo legal.
+
+### Filtros eliminatorios
+
+| Filtro | Outdaxer |
+|---|---|
+| E1 Conflicto de marca | Pasa provisional (V EE. UU.; P INAPI, SAPI, EUIPO). Riesgo: OUTDAX vivo clase 19 en EE. UU.; AUDAX clase 41 en Chile |
+| E2 Significado negativo | Pasa |
+| E3 Confusión de rubro | Pasa ("DAX" es índice bursátil, otro rubro) |
+| E4 Restricción personal | Pasa |
+| E5 Sensibilidad cultural | Pasa |
+| E6 Dominio | Pasa (V): `.cl` y `.com` exacto libres |
+
+### Criterios ponderados
+
+| Criterio | Peso | Bonpland Outdoor (sección 11) | Outdaxer |
+|---|---|---|---|
+| Pronunciación | 8 | 4 | 4 (I) |
+| Escritura al oído | 7 | 3 | 4 (I) — igual que Outdax |
+| Brevedad y memoria | 5 | 3 | 4 (I) — 3 sílabas |
+| Asociaciones no deseadas | 5 | 4 | 3 (V) — DAX |
+| Verbalizable | 8 | 2 | 4 (I) — "soy outdaxer", *an outdaxer* |
+| Encaje con el público | 8 | 4 | 3 (I) — "out" sugiere outdoor; guía solo vía relato |
+| Distintivo | 6 | 4 | 4 (I) |
+| Relato de marca | 4 | 5 | 3 (I) — out + audaz |
+| Expansión futura | 3 | 5 | 4 (I) |
+| Unicidad en buscadores | 6 | 4 | 4 (V) — existe Outdax Corp. |
+| Calidad del dominio | 3 | 4 | 5 (V) — `.com` exacto libre |
+| Redes y tiendas de apps | 4 | 3 | 3 (P) |
+| Registrabilidad | 8 | 4 | 5 (I) — palabra inventada |
+| Disponibilidad por territorio | 7 | 4 | 2 (V EE. UU. / P resto) — OUTDAX vivo; AUDAX en Chile |
+| Nombres protegidos | 3 | 4 | 5 (I) |
+| **Total (sobre 85)** | | **63,0 (74 %)** | **63,8 (75 %)** |
+
+Lectura: empate técnico con Bonpland Outdoor (0,8 puntos). La debilidad real es legal y es la misma
+de Outdax.
+
+Pendientes: INAPI ("OUTDAXER", "OUTDAX", "AUDAX" en clases 9, 39, 41, 42), SAPI, TMview, usuario
+en redes sociales, y consulta a un abogado de marcas sobre la coexistencia con OUTDAX (clase 19,
+EE. UU.).
