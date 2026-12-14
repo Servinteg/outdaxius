@@ -12,6 +12,8 @@ que se está reemplazando). Define **cómo** se decide; no registra aún la deci
 - Orden de candidatos oficiales (decisión del fundador, independiente del puntaje):
   1. **Bonpland Outdoor** (preferido, sección 11).
   2. **Outdaxer** (sección 14), incorporado el 2026-12-14.
+  - **Outdaz** (sección 16), incorporado el 2026-12-14. Posición en el orden pendiente de
+    decisión del fundador; hoy tiene el mayor puntaje v2 (66,2).
 - No se incorpora ningún otro candidato salvo indicación explícita del fundador.
 - Este documento no implica ningún cambio en el código, la infraestructura ni los dominios.
 
@@ -98,7 +100,7 @@ filtros.
     3. Revisa **primero el `.com` exacto**; si está tomado, el nombre se descarta sin seguir.
     4. Puntúa con la matriz v2 (sección 5), incluido el mercado chileno salvo indicación contraria.
     5. **Muestra solo los nombres que igualan o superan al umbral**: el mayor puntaje v2 entre los
-       candidatos oficiales (hoy **Outdaxer, 64,6 sobre 85**, fijado 2026-12-14). Si un candidato
+       candidatos oficiales (hoy **Outdaz, 66,2 sobre 85**, actualizado 2026-12-14). Si un candidato
        oficial nuevo lo supera, el umbral sube con él.
     6. Registra los demás en la sección 10 sin mostrarlos al fundador.
 
@@ -694,6 +696,56 @@ fundador (sección inicial). Sendatsu y Sendachi quedaron descartados el 2026-12
 
 Umbrales (actualizados 2026-12-14):
 - **Método por insumos:** se muestra un nombre solo si iguala o supera el mayor puntaje v2 entre
-  los candidatos oficiales: hoy **64,6 (Outdaxer)**.
+  los candidatos oficiales: hoy **66,2 (Outdaz)**; antes 64,6 (Outdaxer).
 - **Guía de lectura del total** (sección 3), ahora sobre 85 puntuables: ≥ 68 (80 %) fuerte ·
   59,5–67,9 (70–79 %) aceptable · < 59,5 débil.
+
+## 16. Candidato oficial: Outdaz (2026-12-14)
+
+Incorporado como candidato oficial por decisión explícita del fundador (2026-12-14), tras
+preguntar qué cambiaba al reemplazar la "x" de Outdax por "z".
+
+Origen: *out* + *daz* (de *audaz*, literal en español). Lectura: "salir con audacia". 2 sílabas.
+Pronunciación: inglés "out-DAZ" (como *jazz*); Chile y Venezuela "aut-DÁS" (seseo); España
+"aut-DÁZ".
+
+### Hechos verificados (2026-12-14)
+
+- Dominios: `outdaz.com`, `outdaz.cl`, `getoutdaz.com` y `outdazapp.com` libres. Variante de
+  escritura al oído `outdas.com` y `outdas.cl` libres; `outdazz.com` libre.
+- USPTO: sin marcas "OUTDAZ" ni "OUTDAS". "OUTDAX" (Outdax Corp., clase 19) sigue viva y difiere
+  en una letra. "DAZ" de Daz Productions (DAZ 3D, software gráfico) viva en clases 9 y 42.
+- Búsqueda web: sin resultados para "outdaz".
+
+### Riesgos
+
+- A una letra de OUTDAX (EE. UU., clase 19): menos que Outdaxer, que la contenía completa, pero
+  visualmente casi igual (I).
+- Escritura al oído en Chile y Venezuela: "outdas" por el seseo (I). Mitigación: comprar
+  `outdas.com` y redirigir.
+- DAZ 3D (software) y Daz (detergente en Reino Unido): lejanos, inicio distinto (I).
+- AUDAX (Audax Italiano, clase 35 en Chile): parecido menor que con Outdax, sin la "x" final (I).
+
+### Criterios ponderados (matriz v2)
+
+| Criterio | Peso | Outdaxer (sección 14) | Outdaz |
+|---|---|---|---|
+| Pronunciación | 7 | 4 | 4 (I) |
+| Escritura al oído | 8 | 4 | 3 (I) — "outdas" por seseo |
+| Brevedad y memoria | 6 | 4 | 5 (I) — 2 sílabas |
+| Asociaciones no deseadas | 5 | 3 | 4 (I) — sin DAX; DAZ 3D y Daz lejanos |
+| Verbalizable | 7 | 4 | 4 (I) — "soy outdazer", *let's outdaz* |
+| Encaje con el público | 8 | 3 | 3 (I) |
+| Distintivo | 5 | 4 | 4 (I) |
+| Relato de marca | 3 | 3 | 4 (I) — out + audaz literal |
+| Expansión futura | 3 | 4 | 4 (I) |
+| Unicidad en buscadores | 6 | 4 | 5 (V) — sin resultados |
+| Calidad del dominio | 10 | 5 | 4 (V) — 6 letras, `.com` y `.cl` libres; dudas de escritura |
+| Redes y tiendas de apps | 5 | 3 | 3 (P) |
+| Registrabilidad | 4 | 5 | 5 (I) |
+| Disponibilidad por territorio | 6 | 2 | 3 (V EE. UU. / P resto) — a una letra de OUTDAX |
+| Nombres protegidos | 2 | 5 | 5 (I) |
+| **Total v2 (sobre 85)** | | **64,6 (76 %)** | **66,2 (78 %)** |
+
+Pendientes: INAPI ("OUTDAZ" y "OUTDAS", que compara por sonido), SAPI, TMview, usuario en redes
+sociales y consulta a un abogado sobre la coexistencia con OUTDAX en EE. UU.
