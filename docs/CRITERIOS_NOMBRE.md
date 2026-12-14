@@ -273,6 +273,7 @@ Español (variantes de Chile, Venezuela y España), inglés, francés y portugu�
 | Combinaciones con *Audax* (2026-12-14, sin mercado chileno): Audaxia, Audaxer, Audaxio, Audaxa, Audaxly, Audaxo, Audaxis, Audaxon, Audaxen, Audaxity, Audaxkin, Kinaudax, Audaxway, Audaxpath, Pathaudax, Trailaudax, Audaxtrail, Terraudax, Montaudax, Altaudax, Vertaudax, Audaxtrek, Trekaudax, Audaxcrew, Audaxtribe, Audaxclan, Audaxguide, Audaxland, Audaxworld, Outaudax, Bonaudax, Audaxlead, Goaudax, Audaxum, Audaxus, Audaxian, Audaxeering, Audaxpeak, Audaxroute, Audaxcamp, Audaxventure, Audaxbound, Audaxsur, Audaxnorte, Audaxsierra | Bajo el umbral de Bonpland Outdoor (63,0), 4+ sílabas, o marca viva (AUDAXO, Boehringer, clase 42). *Audax* es muy usado: Audax Group (finanzas, EE. UU.), Audax Renovables (España), ciclismo de larga distancia (Audax UK, Audax Club Parisien), Audax Labs (software, EE. UU.) |
 | Combinaciones *iter* / *dux* / *out* / *-er* bajo el umbral (2026-12-14): Duxiter, Duxer, Iterer, Iterout, Duxout | Puntaje menor a 63,0. Duxiter además se lee *duck-sitter* en inglés y tiene el `.cl` tomado |
 | Combinaciones *iter* / *dux* / *out* / *-er* de 4+ sílabas (2026-12-14): Iterduxer, Outiterer, Duxiterer, Iterouter | Regla 6 de la ficha (2 a 3 sílabas) |
+| Outdaxiter (2026-12-14) | Regla 6 de la ficha (4 sílabas) y puntaje 62,4, bajo el umbral. Contiene "Outdax" completo: hereda el conflicto con la marca OUTDAX viva en EE. UU. y el parecido con AUDAX en Chile |
 
 ## 11. Evaluación de candidatos oficiales (preliminar, 2026-12-06)
 
