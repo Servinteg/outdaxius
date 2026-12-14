@@ -196,10 +196,21 @@ lo justifica.
 
 ## 6. Clases de Niza a revisar (confirmar con INAPI o abogado de marcas)
 
+Actualizado 2026-12-14 por decisión del fundador: la plataforma es solo un medio de difusión y
+reserva; las actividades las ejecutan terceros (los operadores). Por eso se registra en las clases
+de lo que ofrece la plataforma, no de lo que ofrecen sus clientes.
+
+- **42** — software como servicio (SaaS), plataforma en línea (principal)
 - **9** — software / app descargable
-- **39** — organización de viajes y tours
-- **41** — actividades deportivas, guiadas y organización de eventos
-- **42** — software como servicio (SaaS)
+- **35** — mercado en línea que conecta compradores y vendedores de servicios; publicidad para terceros
+- **39** — organización y reserva de viajes y excursiones
+
+**Clase 41 excluida** (actividades deportivas, recreativas y educativas): las prestan los
+operadores, no la plataforma. Que no se registre en 41 no elimina el riesgo de oposición: INAPI
+analiza si los servicios están relacionados, no solo el número de clase (I).
+
+Las evaluaciones anteriores a esta fecha que citan "clases 9, 39, 41, 42" quedan como registro
+histórico.
 
 ## 7. Idiomas para el filtro E2
 
@@ -519,7 +530,8 @@ Lectura: "el que sale audaz". Pronunciación: "aut-dák-ser", 3 sílabas.
 - **Hereda los conflictos por los que se descartó Outdax** (sección 10): la marca OUTDAX viva en
   EE. UU. (clase distinta, pero mismo elemento dominante) y la cercanía fonética con "AUDAX"
   en Chile. Ese "AUDAX" (V) es de un club de fútbol conocido, vigente en clases 35, 36 y 41, sin
-  presencia en 9, 39 ni 42. Riesgo concentrado en clase 41 (I).
+  presencia en 9, 39 ni 42. Con las clases actualizadas (sección 6), el cruce queda en
+  **clase 35**, donde el club tiene "AUDAX" y "FORZA AUDAX" vigentes (V).
 - Asociaciones con DAX (índice bursátil alemán, lenguaje de fórmulas de Microsoft).
 - Su puntaje supera al umbral por lo digital (dominio y unicidad), no por menor riesgo legal.
 
@@ -527,7 +539,7 @@ Lectura: "el que sale audaz". Pronunciación: "aut-dák-ser", 3 sílabas.
 
 | Filtro | Outdaxer |
 |---|---|
-| E1 Conflicto de marca | Pasa provisional (V EE. UU.; P INAPI, SAPI, EUIPO). Riesgo: OUTDAX vivo clase 19 en EE. UU.; AUDAX clase 41 en Chile |
+| E1 Conflicto de marca | Pasa provisional (V EE. UU. y Chile; P SAPI, EUIPO). Riesgo: OUTDAX vivo clase 19 en EE. UU.; AUDAX clase 35 en Chile |
 | E2 Significado negativo | Pasa |
 | E3 Confusión de rubro | Pasa ("DAX" es índice bursátil, otro rubro) |
 | E4 Restricción personal | Pasa |
@@ -558,9 +570,28 @@ Lectura: "el que sale audaz". Pronunciación: "aut-dák-ser", 3 sílabas.
 Lectura: empate técnico con Bonpland Outdoor (0,8 puntos). La debilidad real es legal y es la misma
 de Outdax.
 
-Estrategia sugerida (I): registrar primero en clases 42, 9 y 39, donde no hay "AUDAX" vigente;
-consultar a un abogado antes de pedir clase 41. Si el abogado confirma que la coexistencia es
-viable, "Disponibilidad por territorio" podría subir a 3 (total 65,2).
+### Historial de oposiciones de Audax Italiano (búsqueda 2026-12-14)
 
-Pendientes: SAPI, TMview, usuario en redes sociales, y consulta a un abogado de marcas sobre la
-coexistencia con OUTDAX (clase 19, EE. UU.) y con AUDAX (clase 41, Chile).
+- Búsqueda web (prensa, boletines de jurisprudencia marcaria del TDPI, INAPI): **sin evidencia
+  pública** de que el club haya presentado oposiciones o demandas de marca, en ninguna clase (V
+  de la búsqueda; ausencia de evidencia no es evidencia de ausencia: INAPI no es consultable
+  desde aquí y los boletines del TDPI son una selección de fallos).
+- **Clase 39:** el club no tiene ningún registro "AUDAX" en clase 39, vigente ni histórico (V,
+  lista INAPI del fundador). Sin evidencia de conflictos en esa clase.
+- Señal a considerar (I): "Club Social y Deportivo Audax Italiano Patín Carrera" (solicitud
+  1523972, clase 41, otro titular) figura **denegada**. No se sabe si fue por oposición del club o
+  rechazo de oficio; además usaba el nombre completo del club.
+- El club defiende la marca como activo: su memoria 2020 registra "derechos de marca" recibidos
+  del Audax Club Sportivo Italiano, y en la venta del club (US$ 7 millones) la marca fue parte
+  del traspaso (V).
+- "AUDAX" convivió con registros de terceros en clases 2, 16, 17, 20 y 38, y BMW tiene "AUDAX" en
+  trámite en clase 12 (V): el término no ha funcionado como exclusivo fuera del rubro del club (I).
+
+Estrategia sugerida (I): registrar en clases 42, 9 y 39, donde no hay "AUDAX" vigente; consultar a
+un abogado antes de pedir clase 35, la única de la sección 6 donde el club tiene registros. Si el
+abogado confirma que la coexistencia es viable, "Disponibilidad por territorio" podría subir a 3
+(total 65,2).
+
+Pendientes: SAPI, TMview, usuario en redes sociales, revisión de la causa de denegación de la
+solicitud 1523972 en INAPI, y consulta a un abogado de marcas sobre la coexistencia con OUTDAX
+(clase 19, EE. UU.) y con AUDAX (clase 35, Chile).
