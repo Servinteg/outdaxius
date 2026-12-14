@@ -326,6 +326,7 @@ Español (variantes de Chile, Venezuela y España), inglés, francés y portugu�
 | Combinaciones *iter* / *dux* / *out* / *-er* bajo el umbral (2026-12-14): Duxiter, Duxer, Iterer, Iterout, Duxout | Puntaje menor a 63,0. Duxiter además se lee *duck-sitter* en inglés y tiene el `.cl` tomado |
 | Combinaciones *iter* / *dux* / *out* / *-er* de 4+ sílabas (2026-12-14): Iterduxer, Outiterer, Duxiterer, Iterouter | Regla 6 de la ficha (2 a 3 sílabas) |
 | Sendatsu y Sendachi | Descartados por el fundador (2026-12-14): `sendatsu.com` y `sendachi.com` tomados, no pasan E6 v2 (dominio primero). Matriz v2: 54,8 y 57,8. Su evaluación queda en la sección 12 como referencia |
+| Outdazer (2026-12-14) | Matriz v2: 62,6, bajo el umbral de 64,6. En inglés se lee "out-DAY-zer" (*daze* = aturdir); escritura inestable por el seseo ("outdaser") |
 | Outdaxiter (2026-12-14) | Regla 6 de la ficha (4 sílabas) y puntaje 62,4, bajo el umbral. Contiene "Outdax" completo: hereda el conflicto con la marca OUTDAX viva en EE. UU. y el parecido con AUDAX en Chile |
 
 ## 11. Evaluación de candidatos oficiales (preliminar, 2026-12-06)
