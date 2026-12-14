@@ -12,8 +12,6 @@ que se está reemplazando). Define **cómo** se decide; no registra aún la deci
 - Orden de candidatos oficiales (decisión del fundador, independiente del puntaje):
   1. **Bonpland Outdoor** (preferido, sección 11).
   2. **Outdaxer** (sección 14), incorporado el 2026-12-14.
-  3. **Sendatsu** y **Sendachi** (sección 12), secundarios. **No pasan el filtro E6 v2**
-     (`.com` exacto tomado); siguen listados hasta que el fundador decida.
 - No se incorpora ningún otro candidato salvo indicación explícita del fundador.
 - Este documento no implica ningún cambio en el código, la infraestructura ni los dominios.
 
@@ -99,8 +97,9 @@ filtros.
     2. Aplica los filtros eliminatorios (sección 4) y la ficha (2 a 3 sílabas, sin malas lecturas).
     3. Revisa **primero el `.com` exacto**; si está tomado, el nombre se descarta sin seguir.
     4. Puntúa con la matriz v2 (sección 5), incluido el mercado chileno salvo indicación contraria.
-    5. **Muestra solo los nombres que igualan o superan al umbral** (desde 2026-12-14, provisional:
-       Bonpland Outdoor con matriz v2, 60,6 sobre 85).
+    5. **Muestra solo los nombres que igualan o superan al umbral**: el mayor puntaje v2 entre los
+       candidatos oficiales (hoy **Outdaxer, 64,6 sobre 85**, fijado 2026-12-14). Si un candidato
+       oficial nuevo lo supera, el umbral sube con él.
     6. Registra los demás en la sección 10 sin mostrarlos al fundador.
 
 ## 2. Mercados y orden de prioridad
@@ -143,7 +142,9 @@ muestre tracción.
 
 Escala de puntaje: 1 = muy malo · 2 = malo · 3 = aceptable · 4 = bueno · 5 = excelente.
 
-Guía orientativa de lectura del total (ajustable): ≥ 75 fuerte · 60–74 aceptable · < 60 débil.
+Guía orientativa de lectura del total (actualizada 2026-12-14, sobre los 85 puntos puntuables, sin
+validación humana): ≥ 68 (80 %) fuerte · 59,5–67,9 (70–79 %) aceptable · < 59,5 débil. Anterior:
+≥ 75 fuerte · 60–74 aceptable · < 60 débil (sobre 100).
 
 ## 4. Filtros eliminatorios
 
@@ -324,6 +325,7 @@ Español (variantes de Chile, Venezuela y España), inglés, francés y portugu�
 | Combinaciones con *Audax* (2026-12-14, sin mercado chileno): Audaxia, Audaxer, Audaxio, Audaxa, Audaxly, Audaxo, Audaxis, Audaxon, Audaxen, Audaxity, Audaxkin, Kinaudax, Audaxway, Audaxpath, Pathaudax, Trailaudax, Audaxtrail, Terraudax, Montaudax, Altaudax, Vertaudax, Audaxtrek, Trekaudax, Audaxcrew, Audaxtribe, Audaxclan, Audaxguide, Audaxland, Audaxworld, Outaudax, Bonaudax, Audaxlead, Goaudax, Audaxum, Audaxus, Audaxian, Audaxeering, Audaxpeak, Audaxroute, Audaxcamp, Audaxventure, Audaxbound, Audaxsur, Audaxnorte, Audaxsierra | Bajo el umbral de Bonpland Outdoor (63,0), 4+ sílabas, o marca viva (AUDAXO, Boehringer, clase 42). *Audax* es muy usado: Audax Group (finanzas, EE. UU.), Audax Renovables (España), ciclismo de larga distancia (Audax UK, Audax Club Parisien), Audax Labs (software, EE. UU.) |
 | Combinaciones *iter* / *dux* / *out* / *-er* bajo el umbral (2026-12-14): Duxiter, Duxer, Iterer, Iterout, Duxout | Puntaje menor a 63,0. Duxiter además se lee *duck-sitter* en inglés y tiene el `.cl` tomado |
 | Combinaciones *iter* / *dux* / *out* / *-er* de 4+ sílabas (2026-12-14): Iterduxer, Outiterer, Duxiterer, Iterouter | Regla 6 de la ficha (2 a 3 sílabas) |
+| Sendatsu y Sendachi | Descartados por el fundador (2026-12-14): `sendatsu.com` y `sendachi.com` tomados, no pasan E6 v2 (dominio primero). Matriz v2: 54,8 y 57,8. Su evaluación queda en la sección 12 como referencia |
 | Outdaxiter (2026-12-14) | Regla 6 de la ficha (4 sílabas) y puntaje 62,4, bajo el umbral. Contiene "Outdax" completo: hereda el conflicto con la marca OUTDAX viva en EE. UU. y el parecido con AUDAX en Chile |
 
 ## 11. Evaluación de candidatos oficiales (preliminar, 2026-12-06)
@@ -397,7 +399,9 @@ Falta: páginas 2 y 3 de "DAX", y búsquedas de "AUTDAX" y "BONPLAN".
 Pendientes que pueden cambiar el resultado: similitud en INAPI, USPTO → SAPI → OEPM/EUIPO,
 disponibilidad de redes sociales, prueba con personas y convicción del fundador.
 
-## 12. Candidatos secundarios: Sendatsu / Sendachi (2026-12-06)
+## 12. Candidatos secundarios: Sendatsu / Sendachi (2026-12-06) — descartados 2026-12-14
+
+Descartados por el fundador el 2026-12-14 (ver sección 10). Se conserva como referencia.
 
 **Posición fijada por el fundador: opción inferior a Bonpland Outdoor.** El puntaje es informativo
 y no altera ese orden.
@@ -685,4 +689,10 @@ Los puntajes por criterio se mantienen de las secciones 11, 12 y 14; solo cambia
 
 Lectura: con la matriz v2, Outdaxer queda primero por puntaje y Bonpland Outdoor baja por la
 longitud y la escritura de su dominio. El orden de preferencia sigue siendo el que fijó el
-fundador (sección inicial). Umbral provisional del método por insumos: 60,6 (Bonpland Outdoor v2).
+fundador (sección inicial). Sendatsu y Sendachi quedaron descartados el 2026-12-14.
+
+Umbrales (actualizados 2026-12-14):
+- **Método por insumos:** se muestra un nombre solo si iguala o supera el mayor puntaje v2 entre
+  los candidatos oficiales: hoy **64,6 (Outdaxer)**.
+- **Guía de lectura del total** (sección 3), ahora sobre 85 puntuables: ≥ 68 (80 %) fuerte ·
+  59,5–67,9 (70–79 %) aceptable · < 59,5 débil.
