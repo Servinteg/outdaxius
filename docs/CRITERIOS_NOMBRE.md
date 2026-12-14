@@ -570,6 +570,18 @@ Lectura: "el que sale audaz". Pronunciación: "aut-dák-ser", 3 sílabas.
 Lectura: empate técnico con Bonpland Outdoor (0,8 puntos). La debilidad real es legal y es la misma
 de Outdax.
 
+### Resumen por mercado (2026-12-14)
+
+| Mercado | Marcas | Dominios | Pronunciación y asociaciones |
+|---|---|---|---|
+| 1. Chile | INAPI (fundador): "OUTDAXER" y "OUTDAX" sin registros (V). "AUDAX" del club Audax Italiano vigente en 35, 36 y 41; nada en 9, 39, 42 (V) | `outdaxer.cl` libre (V) | "aut-dák-ser"; cercanía con AUDAX (I) |
+| 2. EE. UU. | USPTO: sin "OUTDAXER", "DAXER" ni "OUTDOX" (V). "OUTDAX" vivo clase 19 (V). "AUDAX" de Audax Group (fondo de inversión) vivo en 35 y 36 (V); en inglés "aw-dax" se aleja de "out-dax" (I) | `outdaxer.com`, `getoutdaxer.com`, `outdaxerapp.com`, `outdaxer.net` libres (V) | *an outdaxer*; DAX = índice bursátil y lenguaje de Microsoft (V) |
+| 3. Venezuela | SAPI no consultable desde aquí (P). Búsqueda web sin marcas ni empresas "Outdax/Outdaxer/Audax" locales (V de la búsqueda) | `.com.ve` no consultable (P) | Igual que Chile (I) |
+| 4. España | TMview y OEPM no consultables desde aquí (P). Búsqueda web sin "OUTDAX/OUTDAXER" (V de la búsqueda). Existe Audax Renovables (energía) (V) | `.es` no consultable (P) | "out" conocido por *outdoor* (I) |
+
+Pendientes del fundador: SAPI, Localizador OEPM, eSearch plus (EUIPO), TMview, dominios `.es` y
+`.com.ve`, y usuario en redes sociales.
+
 ### Historial de oposiciones de Audax Italiano (búsqueda 2026-12-14)
 
 - Búsqueda web (prensa, boletines de jurisprudencia marcaria del TDPI, INAPI): **sin evidencia
