@@ -722,6 +722,7 @@ Pronunciación: inglés "out-DAZ" (como *jazz*); Chile y Venezuela "aut-DÁS" (s
 - USPTO: sin marcas "OUTDAZ" ni "OUTDAS". "OUTDAX" (Outdax Corp., clase 19) sigue viva y difiere
   en una letra. "DAZ" de Daz Productions (DAZ 3D, software gráfico) viva en clases 9 y 42.
 - Búsqueda web: sin resultados para "outdaz".
+- **INAPI (consulta del fundador, 2026-12-15):** "OUTDAZ" sin resultados.
 
 ### Riesgos
 
@@ -749,9 +750,9 @@ Pronunciación: inglés "out-DAZ" (como *jazz*); Chile y Venezuela "aut-DÁS" (s
 | Calidad del dominio | 10 | 5 | 4 (V) — 6 letras, `.com` y `.cl` libres; dudas de escritura |
 | Redes y tiendas de apps | 5 | 3 | 3 (P) |
 | Registrabilidad | 4 | 5 | 5 (I) |
-| Disponibilidad por territorio | 6 | 2 | 3 (V EE. UU. / P resto) — a una letra de OUTDAX |
+| Disponibilidad por territorio | 6 | 2 | 3 (V Chile y EE. UU. / P resto) — a una letra de OUTDAX |
 | Nombres protegidos | 2 | 5 | 5 (I) |
 | **Total v2 (sobre 85)** | | **64,6 (76 %)** | **66,2 (78 %)** |
 
-Pendientes: INAPI ("OUTDAZ" y "OUTDAS", que compara por sonido), SAPI, TMview, usuario en redes
-sociales y consulta a un abogado sobre la coexistencia con OUTDAX en EE. UU.
+Pendientes: INAPI "OUTDAS" (variante por seseo), SAPI, TMview, usuario en redes sociales y
+consulta a un abogado sobre la coexistencia con OUTDAX en EE. UU. antes de entrar a ese mercado.
