@@ -11,7 +11,7 @@ que se está reemplazando). Define **cómo** se decide; no registra aún la deci
 - Candidato oficial en evaluación: **Bonpland Outdoor** (preferido). No es definitivo.
 - Orden de candidatos oficiales (decisión del fundador, independiente del puntaje):
   1. **Bonpland Outdoor** (preferido, sección 11).
-  2. **Outdaz** (sección 16), incorporado el 2026-12-14. Mayor puntaje v2 (66,2).
+  2. **Outdaz** (sección 16), incorporado el 2026-12-14. Mayor puntaje v2 (65,0).
   3. **Outdaxer** (sección 14), incorporado el 2026-12-14.
 - No se incorpora ningún otro candidato salvo indicación explícita del fundador.
 - Este documento no implica ningún cambio en el código, la infraestructura ni los dominios.
@@ -99,7 +99,7 @@ filtros.
     3. Revisa **primero el `.com` exacto**; si está tomado, el nombre se descarta sin seguir.
     4. Puntúa con la matriz v2 (sección 5), incluido el mercado chileno salvo indicación contraria.
     5. **Muestra solo los nombres que igualan o superan al umbral**: el mayor puntaje v2 entre los
-       candidatos oficiales (hoy **Outdaz, 66,2 sobre 85**, actualizado 2026-12-14). Si un candidato
+       candidatos oficiales (hoy **Outdaz, 65,0 sobre 85**, actualizado 2026-12-15). Si un candidato
        oficial nuevo lo supera, el umbral sube con él.
     6. Registra los demás en la sección 10 sin mostrarlos al fundador.
 
@@ -702,7 +702,7 @@ fundador (sección inicial). Sendatsu y Sendachi quedaron descartados el 2026-12
 
 Umbrales (actualizados 2026-12-14):
 - **Método por insumos:** se muestra un nombre solo si iguala o supera el mayor puntaje v2 entre
-  los candidatos oficiales: hoy **66,2 (Outdaz)**; antes 64,6 (Outdaxer).
+  los candidatos oficiales: hoy **65,0 (Outdaz)**; antes 66,2 (Outdaz) y 64,6 (Outdaxer).
 - **Guía de lectura del total** (sección 3), ahora sobre 85 puntuables: ≥ 68 (80 %) fuerte ·
   59,5–67,9 (70–79 %) aceptable · < 59,5 débil.
 
@@ -723,6 +723,10 @@ Pronunciación: inglés "out-DAZ" (como *jazz*); Chile y Venezuela "aut-DÁS" (s
   en una letra. "DAZ" de Daz Productions (DAZ 3D, software gráfico) viva en clases 9 y 42.
 - Búsqueda web: sin resultados para "outdaz".
 - **INAPI (consulta del fundador, 2026-12-15):** "OUTDAZ" sin resultados.
+- **OutDazl** (señalado por el fundador, 2026-12-15): tienda multimarca de moda *resort* en
+  Alderley Edge, Cheshire (Reino Unido), con venta en línea en `outdazl.com` (V). Nombre leído
+  como *out-dazzle*. USPTO: sin marcas "OUTDAZL" ni "OUTDAZZLE" (V). Registro en Reino Unido o
+  EUIPO no verificado (P).
 
 ### Riesgos
 
@@ -731,6 +735,9 @@ Pronunciación: inglés "out-DAZ" (como *jazz*); Chile y Venezuela "aut-DÁS" (s
 - Escritura al oído en Chile y Venezuela: "outdas" por el seseo (I). Mitigación: comprar
   `outdas.com` y redirigir.
 - DAZ 3D (software) y Daz (detergente en Reino Unido): lejanos, inicio distinto (I).
+- OutDazl (moda, Reino Unido): a una letra de Outdaz. Rubro distinto (venta de ropa frente a
+  software para operadores de aventura) y mercado fuera de los cuatro objetivos; el Reino Unido no
+  está cubierto por la marca de la UE. Riesgo principal: competencia en buscadores en inglés (I).
 - AUDAX (Audax Italiano, clase 35 en Chile): parecido menor que con Outdax, sin la "x" final (I).
 
 ### Criterios ponderados (matriz v2)
@@ -746,13 +753,13 @@ Pronunciación: inglés "out-DAZ" (como *jazz*); Chile y Venezuela "aut-DÁS" (s
 | Distintivo | 5 | 4 | 4 (I) |
 | Relato de marca | 3 | 3 | 4 (I) — out + audaz literal |
 | Expansión futura | 3 | 4 | 4 (I) |
-| Unicidad en buscadores | 6 | 4 | 5 (V) — sin resultados |
+| Unicidad en buscadores | 6 | 4 | 4 (V) — OutDazl, tienda de moda en Reino Unido (ajustado 2026-12-15) |
 | Calidad del dominio | 10 | 5 | 4 (V) — 6 letras, `.com` y `.cl` libres; dudas de escritura |
 | Redes y tiendas de apps | 5 | 3 | 3 (P) |
 | Registrabilidad | 4 | 5 | 5 (I) |
 | Disponibilidad por territorio | 6 | 2 | 3 (V Chile y EE. UU. / P resto) — a una letra de OUTDAX |
 | Nombres protegidos | 2 | 5 | 5 (I) |
-| **Total v2 (sobre 85)** | | **64,6 (76 %)** | **66,2 (78 %)** |
+| **Total v2 (sobre 85)** | | **64,6 (76 %)** | **65,0 (76 %)** (antes 66,2) |
 
-Pendientes: INAPI "OUTDAS" (variante por seseo), SAPI, TMview, usuario en redes sociales y
+Pendientes: INAPI "OUTDAS" (variante por seseo), TMview/EUIPO y UKIPO ("OUTDAZ", "OUTDAZL"), SAPI, usuario en redes sociales y
 consulta a un abogado sobre la coexistencia con OUTDAX en EE. UU. antes de entrar a ese mercado.
