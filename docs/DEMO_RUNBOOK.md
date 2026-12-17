@@ -394,6 +394,42 @@ hedging about it reads as an unfinished product.
 
 ---
 
+## Pending product rule — activities inside a program must not overlap (added 2026-12-17)
+
+Requested by the founder. A program schedule is a travel itinerary: each activity scheduled inside
+it has its own precise time slot, and **no two activities of the same program schedule may
+overlap**. Being inside the program's window is not enough.
+
+**Current state (verified in code, 2026-12-17):**
+
+- `POST /activity-schedules` (`backend/app/api/activity_schedules.py`, `create_activity_schedule`)
+  only checks that a child activity schedule falls **inside the parent program schedule window**
+  (`parent.start_time <= start/end <= parent.end_time`). It does **not** check overlap with
+  sibling activity schedules of the same `program_schedule_id`.
+- The only overlap check in the codebase is per guide: `check_schedule_conflict` in
+  `backend/app/services/assignments.py` (a guide cannot hold two accepted assignments at the same
+  time). It does not cover activities of a program among themselves.
+- The frontend has no overlap validation either.
+- There is no update (PUT/PATCH) route for activity schedules today, so creation is the only entry
+  point to guard.
+
+**What to build:**
+
+- On creation of a child activity schedule, reject (400) if any existing activity schedule with the
+  same `program_schedule_id` satisfies `existing.start_time < new.end_time AND existing.end_time >
+  new.start_time` (touching boundaries, e.g. one ends 10:00 and the next starts 10:00, is allowed).
+- Put the check in a service function, not inline in the router (see CLAUDE.md §3).
+- Show the error clearly in the frontend form that schedules activities inside a program.
+- Add a test in `backend/tests/` for overlap rejected / back-to-back allowed.
+- Standalone activity schedules (no `program_schedule_id`) are out of this rule.
+
+**Before shipping (impact):** existing data may already contain overlapping activities inside a
+program schedule, both in local and in Neon (demo data from `seed_demo.py`). The new rule only
+guards new rows, but the seeder and any demo program would fail or look inconsistent if they
+overlap. Query both databases first and decide whether to fix the existing rows.
+
+---
+
 ## Sequencing and honest scope
 
 ```
