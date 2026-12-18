@@ -7,7 +7,8 @@ que se está reemplazando). Define **cómo** se decidió y registra la decisión
   Decisión del fundador. La búsqueda de nombre queda cerrada.
   - Esta decisión **no** incluye comprar dominios, registrar marcas ni renombrar "Outdaxius" en
     el código; cada una de esas acciones es un paso aparte.
-  - Pendiente: buscar "OUTDAS" en INAPI (variante por seseo).
+  - INAPI (consulta del fundador): sin resultados para "OUTDAZ" (2026-12-15) ni "OUTDAS"
+    (2026-12-18).
 - Estado: criterios aprobados. Nombre **decidido: Outdaz**.
 - **Enfoque vigente (2026-12-14): dominio primero.** Objetivo inmediato: un nombre con `.com`
   exacto libre para comprarlo, publicar la plataforma y lanzar un MVP con un par de empresas o
@@ -721,7 +722,7 @@ informado desde otra conversación del fundador (no reverificado en esta sesión
   registro en who.is.
 - Después se probaron tres vías más (exploración, lugares ficticios y mitología) y ningún nombre
   superó a Outdaz.
-- Pendiente: buscar "OUTDAS" en INAPI.
+- INAPI (consulta del fundador, 2026-12-18): "OUTDAS" sin resultados.
 - Fuera de esta decisión: compra de dominios, registro de marcas y renombrar "Outdaxius" en el
   código.
 
@@ -739,7 +740,8 @@ Pronunciación: inglés "out-DAZ" (como *jazz*); Chile y Venezuela "aut-DÁS" (s
 - USPTO: sin marcas "OUTDAZ" ni "OUTDAS". "OUTDAX" (Outdax Corp., clase 19) sigue viva y difiere
   en una letra. "DAZ" de Daz Productions (DAZ 3D, software gráfico) viva en clases 9 y 42.
 - Búsqueda web: sin resultados para "outdaz".
-- **INAPI (consulta del fundador, 2026-12-15):** "OUTDAZ" sin resultados.
+- **INAPI (consulta del fundador):** "OUTDAZ" sin resultados (2026-12-15); "OUTDAS" sin
+  resultados (2026-12-18).
 - **OutDazl** (señalado por el fundador, 2026-12-15): tienda multimarca de moda *resort* en
   Alderley Edge, Cheshire (Reino Unido), con venta en línea en `outdazl.com` (V). Nombre leído
   como *out-dazzle*. USPTO: sin marcas "OUTDAZL" ni "OUTDAZZLE" (V). Registro en Reino Unido o
@@ -778,5 +780,5 @@ Pronunciación: inglés "out-DAZ" (como *jazz*); Chile y Venezuela "aut-DÁS" (s
 | Nombres protegidos | 2 | 5 | 5 (I) |
 | **Total v2 (sobre 85)** | | **64,6 (76 %)** | **65,0 (76 %)** (antes 66,2) |
 
-Pendientes: INAPI "OUTDAS" (variante por seseo), TMview/EUIPO y UKIPO ("OUTDAZ", "OUTDAZL"), SAPI, usuario en redes sociales y
+Pendientes: TMview/EUIPO y UKIPO ("OUTDAZ", "OUTDAZL"), SAPI, usuario en redes sociales y
 consulta a un abogado sobre la coexistencia con OUTDAX en EE. UU. antes de entrar a ese mercado.
