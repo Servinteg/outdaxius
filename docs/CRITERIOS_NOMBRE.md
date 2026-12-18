@@ -1,15 +1,19 @@
 # Criterios de decisión — nombre de marca
 
 Documento de trabajo para evaluar candidatos a nombre de la plataforma (hoy "Outdaxius", nombre
-que se está reemplazando). Define **cómo** se decide; no registra aún la decisión final.
+que se está reemplazando). Define **cómo** se decidió y registra la decisión final.
 
-- Estado: criterios aprobados. Decisión de nombre **pendiente**.
+- **DECISIÓN FINAL (2026-12-18): el nombre definitivo de la marca es Outdaz** (sección 16).
+  Decisión del fundador. La búsqueda de nombre queda cerrada.
+  - Esta decisión **no** incluye comprar dominios, registrar marcas ni renombrar "Outdaxius" en
+    el código; cada una de esas acciones es un paso aparte.
+  - Pendiente: buscar "OUTDAS" en INAPI (variante por seseo).
+- Estado: criterios aprobados. Nombre **decidido: Outdaz**.
 - **Enfoque vigente (2026-12-14): dominio primero.** Objetivo inmediato: un nombre con `.com`
   exacto libre para comprarlo, publicar la plataforma y lanzar un MVP con un par de empresas o
   guías individuales. Prioridades: 1) dominio, 2) dominio + marca, 3) razón social (sección 3).
   La matriz vigente es la **v2** (sección 5); el recálculo de candidatos está en la sección 15.
-- Candidato oficial en evaluación: **Bonpland Outdoor** (preferido). No es definitivo.
-- Orden de candidatos oficiales (decisión del fundador, independiente del puntaje):
+- Orden de candidatos oficiales al momento de la decisión (histórico):
   1. **Bonpland Outdoor** (preferido, sección 11).
   2. **Outdaz** (sección 16), incorporado el 2026-12-14. Mayor puntaje v2 (65,0).
   3. **Outdaxer** (sección 14), incorporado el 2026-12-14.
@@ -708,7 +712,18 @@ Umbrales (actualizados 2026-12-14):
 - **Guía de lectura del total** (sección 3), ahora sobre 85 puntuables: ≥ 68 (80 %) fuerte ·
   59,5–67,9 (70–79 %) aceptable · < 59,5 débil.
 
-## 16. Candidato oficial: Outdaz (2026-12-14)
+## 16. Nombre definitivo: Outdaz (candidato desde 2026-12-14, decidido 2026-12-18)
+
+**Decisión del fundador (2026-12-18): Outdaz es el nombre definitivo de la marca.** Contexto
+informado desde otra conversación del fundador (no reverificado en esta sesión):
+
+- El 2026-12-17, `outdaz.com`, `outdaz.cl`, `outdaz.app`, `outdas.com` y `outdas.cl` figuraban sin
+  registro en who.is.
+- Después se probaron tres vías más (exploración, lugares ficticios y mitología) y ningún nombre
+  superó a Outdaz.
+- Pendiente: buscar "OUTDAS" en INAPI.
+- Fuera de esta decisión: compra de dominios, registro de marcas y renombrar "Outdaxius" en el
+  código.
 
 Incorporado como candidato oficial por decisión explícita del fundador (2026-12-14), tras
 preguntar qué cambiaba al reemplazar la "x" de Outdax por "z".
